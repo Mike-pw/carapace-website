@@ -1,0 +1,11 @@
+node_modules
+dist
+.astro
+*.tgz
+.carapace
+.env*
+!.env.example
+.DS_Store
+.playwright-mcp
+.wrangler
+fixtures-tmp*
