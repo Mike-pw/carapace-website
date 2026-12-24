@@ -1,23 +1,47 @@
 ---
 title: Pricing
-description: Carapace is free and MIT licensed. A paid Claude plan makes setup and changes easier and is optional. Hosting is free on the default path.
+description: Carapace is free and MIT licensed. The planned Carapace guard has two plans, where Free protects and Pro adds flexibility. Hosting is free on the default path.
 ---
 
 # Pricing
 
-Carapace is free and MIT licensed. No tiers, no seats, no feature gates. There is nothing to sign up for, because Carapace has no server and no account of its own. One optional service is planned beside it, the Carapace guard, and it is at the end of this page.
+Carapace is free and MIT licensed. The package, the blocks, the checks and the starter have no tiers, no seats and no feature gates. There is nothing to sign up for, because Carapace has no server and no account of its own.
 
-What you pay for is around it. Here's the honest list.
+One optional service is planned beside it, the Carapace guard. It has two plans, and the rule between them is simple. Free protects, and Pro adds flexibility.
 
-{% grid columns=3 %}
+{% grid columns=2 %}
 {% card %}
-### Carapace
+### Free
 
-{% icon name="check" /%} Free, MIT licensed.
+{% icon name="check" /%} **$0, on any number of sites.**
 
-The integration, the blocks, the checks and the starter. Your site is yours.
+- Carapace itself: the package, the blocks, the checks and the starter.
+- The guard's whole protection, when it ships. A change that only touches content passes on its own. Anything else is held until you sign in and say yes.
+- Never capped by sites, people or use, so no site loses its protection by reaching a limit.
 {% /card %}
 
+{% card %}
+### Pro, planned
+
+{% icon name="sparkles" /%} **Priced by the number of sites. No price is set.**
+
+- **Your own rules.** Open a folder the guard holds, or hold a page it would pass, such as your pricing or your terms.
+- **More people who can say yes**, by folder. A client approves their own pages, and a developer the code.
+- **Being told.** A message with the link when a change is waiting.
+{% /card %}
+{% /grid %}
+
+Neither plan of the guard is live yet. Pro is for agencies and small teams, and nothing in it gets built until people ask. If you'd use it, [tell us in an issue](https://github.com/Mike-pw/carapace-cms/issues/new?title=Guard+Pro%3A+I%27d+want+this). Say how many sites you look after and what you'd want it to do.
+
+Some things no plan can open: the files that decide how your site is built and checked are always held. Pro sells flexibility, never a way to switch the protection off.
+
+The guard's code is open source too, so you can run your own copy and pay nothing. What Pro sells is the service, with no app or server of your own to look after. The guard needs branch protection, which means a public repository or a paid GitHub plan.
+
+## What you pay for around it
+
+Carapace costs nothing, and the things around it can. Here's the honest list.
+
+{% grid columns=3 %}
 {% card %}
 ### An AI agent
 
@@ -61,16 +85,7 @@ Your site starts on a free address from your host. A custom domain is optional, 
 ## Optional extras
 
 - **The independent check on every pull request**, a second agent that reviews each preview, needs an Anthropic API key as a repo secret. Without it, the checks still run.
-- **Forms** need an endpoint to post to. Carapace v0.1 ships no form backend.
-
-## The Carapace guard, planned
-
-Not built yet. The guard is an optional GitHub app that reviews every change before it lands. A change that only touches content passes on its own. Anything else is held until you sign in and say yes. It needs branch protection, so a public repository or a paid GitHub plan.
-
-- **Free protects.** The guard's protection is free on every site, with no limit on how many.
-- **Pro adds flexibility.** Planned extras for agencies and small teams: your own rules for which folders are open and which are held, more people who can say yes, and a message when a change is waiting. It will be priced by the number of sites. No price is set.
-
-The guard's code is open source too, so you can run your own copy. If Pro is something you'd use, [tell us in an issue](https://github.com/Mike-pw/carapace-cms/issues/new?title=Guard+Pro%3A+I%27d+want+this). Say how many sites you look after and what you'd want it to do. Nothing in Pro gets built until people ask for it.
+- **Forms** need an endpoint to post to. Carapace ships no form backend.
 
 {% callout type="note" %}
 Carapace v2 is in development. The package is on npm and the starter is built on it, so the list above is what the [getting-started path](/get-started/) needs today. More is planned, and each docs page marks what is built.
