@@ -337,6 +337,23 @@ a.card-accent h3::after {
   content: '→';
 }
 
+/* The third link at the top is plain words, so the three read as first, second and third. */
+.home > .section-accent:first-child .stack-row > p:nth-child(3) > a {
+  background: none;
+  border-color: transparent;
+  padding-inline: 0.5rem;
+  color: rgb(255 255 255 / 80%);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-color: rgb(255 255 255 / 35%);
+}
+
+.home > .section-accent:first-child .stack-row > p:nth-child(3) > a:hover {
+  color: #fff;
+  text-decoration-color: #fff;
+  transform: none;
+}
+
 .home > .section-plain + .section-plain {
   border-top: 1px solid var(--line);
 }
