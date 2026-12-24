@@ -8,5 +8,13 @@ export default defineConfig({
   site: 'https://carapace-cms.com',
   // One CSS file for the whole site, never inlined into a page.
   build: { inlineStylesheets: 'never' },
-  integrations: [markdoc(), carapace({ layout: './src/layouts/Page.astro' }), sitemap()],
+  integrations: [
+    markdoc(),
+    carapace({
+      layout: './src/layouts/Page.astro',
+      // Cloudflare Web Analytics. The token is public: it is in every page's HTML.
+      analytics: { cloudflare: '4e4d87b6f6b54a068f5c622c5436ed66' },
+    }),
+    sitemap(),
+  ],
 });
