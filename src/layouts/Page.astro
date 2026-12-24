@@ -7,7 +7,14 @@
 import Default from '@carapace-cms/astro/layouts/Default.astro';
 // The heading and logo face. The stylesheet names the same file, so this is its built address.
 import headingFont from '../assets/fonts/manrope-latin-wght-normal.woff2?url';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import nav from '../data/nav.json';
+
+// The Carapace version this site is built on, read from the installed package at build time.
+const carapaceVersion = JSON.parse(
+  readFileSync(path.join(process.cwd(), 'node_modules/@carapace-cms/astro/package.json'), 'utf8'),
+).version;
 
 const { page, headings = [] } = Astro.props;
 const { title, description, seoTitle, noindex, date, updated } = page.data;
@@ -118,7 +125,7 @@ const shareImage = new URL('/share-image-1200x630.png', Astro.site).href;
       <div>
         <p class="footer-brand">Carapace</p>
         <p class="footer-tag">The AI-native CMS. No server. No database. No admin.</p>
-        <p class="footer-small">MIT licensed. This site is built with Carapace, from Markdoc in git.</p>
+        <p class="footer-small">MIT licensed. This site is built with Carapace {carapaceVersion}, from Markdoc in git.</p>
       </div>
       <ul class="footer-links">
         <li><a href="/get-started/">Get started</a></li>
