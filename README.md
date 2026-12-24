@@ -21,11 +21,11 @@ Pages are the `.mdoc` files in `content/`. The layout is `src/layouts/Page.astro
 
 ## Deploy
 
-By hand for now, to the Cloudflare Worker `carapace-website`.
+A merge into `main` deploys. Cloudflare builds this repo (`npm run build`, then `npx wrangler deploy`) into the Worker `carapace-website`. A pull request gets a preview address.
+
+To check the live site from the outside after a deploy:
 
 ```sh
-npm run build
-npx wrangler deploy
 node scripts/verify-deploy.mjs https://carapace-cms.com --live
 ```
 
