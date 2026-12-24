@@ -19,6 +19,10 @@ Pages are the `.mdoc` files in `content/`. The layout is `src/layouts/Page.astro
 
 `content/docs/blocks.mdoc` and `content/demo/index.mdoc` are written by a script from the block registry of the installed package. After moving to a new Carapace version, run `npm run blocks`.
 
+## Brand
+
+The logo, favicon, avatars and share image are in `brand/`, with notes on where each file goes. The site serves its own copies from `public/`, and nothing in `brand/` is built into the site.
+
 ## Deploy
 
 A merge into `main` deploys. Cloudflare builds this repo (`npm run build`, then `npx wrangler deploy`) into the Worker `carapace-website`. A pull request gets a preview address.
