@@ -21,6 +21,8 @@ Two steps. You put the site online with one button, and then you pick the agent 
 
 No account yet? The form lets you make them along the way.
 
+To change the site by asking, you also need **a coding agent that can make changes on GitHub**. A chat window that can only read your repository won't do. At most companies that agent is part of a paid plan. You don't need one to put the site online, or to change it by hand.
+
 ## Step 1. Put it online
 
 Change the name if you like, click Deploy and leave the rest as it is. Cloudflare creates the site and its repository in your own accounts. The first build takes about a minute.
@@ -35,7 +37,7 @@ Not comfortable with the form? [Claude can fill it in for you](/get-started/with
 
 ## Step 2. Pick your agent
 
-Your site is plain files in your own repository, so any agent that can open a pull request on GitHub can change it. The agent connects to GitHub through its own connection. Carapace never sees your accounts.
+Your site is plain files in your own repository, so any agent that can open a pull request on GitHub can change it. The agent asks you for that permission itself, through its own GitHub connection. Carapace never asks for it and never sees your accounts.
 
 {% grid columns=3 %}
 {% card %}
@@ -49,7 +51,7 @@ It needs a Claude plan with Claude Code. This is the path we have run from start
 {% card href="/docs/any-agent/" %}
 ### Another agent
 
-Codex, Jules, Copilot, Cursor and others. Give the agent your repository and paste the message below.
+Codex, Copilot, Cursor, Gemini CLI and others. Give the agent your repository and paste the message below.
 
 The rules it needs are in the repository, in a file every one of them reads.
 {% /card %}
