@@ -1,13 +1,11 @@
 ---
-title: Set up with Claude
-description: Set up a Carapace website with Claude in two steps. You sign in and approve each step, and Claude does the rest.
+title: Let Claude do the clicks
+description: An optional way to set up a Carapace website. Claude fills in the Cloudflare form in your own browser, and you sign in and approve each step.
 ---
 
-# Set up with Claude
+# Let Claude do the clicks
 
-Claude sets up your website with you. You sign in and approve each step, and Claude does the rest. In our last run the setup took about 5 minutes, and a five-page site took about 17 more.
-
-Rather not have an AI in your browser? [Set it up by hand](/get-started/by-hand/) and get the same site.
+This path is optional. Most people [click one button themselves](/get-started/) and get the same site. Here Claude fills in the form for you. You sign in and approve each step, and Claude does the rest. In our last run the setup took about 5 minutes, and a five-page site took about 17 more.
 
 ## Before you start
 
@@ -52,7 +50,7 @@ This opens Claude with a short message already written. Press Enter to start. Cl
 - **What stays with you.** Every password and code. Never give one to Claude.
 - **Stay and watch.** An AI can make mistakes. To stop it, close the tab.
 
-This step is optional. The [by hand path](/get-started/by-hand/) sets up the same site by hand, with no AI. Claude in Chrome is Anthropic's product, and Carapace never sees your accounts.
+This step is optional. The [main path](/get-started/) sets up the same site with one button you click yourself, and no AI. Claude in Chrome is Anthropic's product, and Carapace never sees your accounts.
 {% /callout %}
 
 Claude puts the site online first. Then it asks what your site is for and builds it in the same chat, when it is able to save changes to your new site. When it isn't, it helps you give it access on GitHub, or points you to the **Build it with Claude** button on your new site.
@@ -85,3 +83,15 @@ I'll choose "Only select repositories" and pick the new site's repository. Then 
 7. Show me a preview before anything goes live. I'll click Merge myself.
 ```
 {% /details %}
+
+## The trade-off, plainly
+
+|                                  | Claude does the clicks                        | You click Deploy yourself |
+| -------------------------------- | --------------------------------------------- | ------------------------- |
+| Who fills in the Cloudflare form | Claude, after you say yes                     | You                       |
+| What can act in your accounts    | You, and Claude on the pages it opens         | Only you                  |
+| Who types passwords and codes    | You                                           | You                       |
+| What you need                    | Chrome on a computer, and Claude Pro or above | Any browser               |
+| What it costs                    | Your Claude plan                              | Nothing                   |
+
+Letting an AI drive your browser is new, and it is fair to be careful with it. An AI can make mistakes, and a web page can try to mislead it. If your Cloudflare account already holds other sites, click Deploy yourself, or use a new account.

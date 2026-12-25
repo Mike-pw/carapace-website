@@ -1,50 +1,85 @@
 ---
 title: Get started
-description: Two ways to set up a Carapace website. Claude does the clicking, or you fill in one Cloudflare form yourself. Both end with the same site.
+description: Set up a Carapace website in two steps. Put it online with one Cloudflare button, then pick the AI agent that changes it for you.
 ---
 
 # Get started
 
-There are two ways to set up your site, and both end with the same one. Pick the one you are comfortable with.
+Two steps. You put the site online with one button, and then you pick the agent that changes it for you.
+
+## Before you start
 
 {% grid columns=2 %}
-{% card href="/get-started/with-claude/" %}
-### Claude does the clicking
-
-You sign in and say yes, and Claude fills in the form. In our last run this took about 5 minutes.
-
-The trade-off is that an AI works in your own browser, signed in as you.
+{% card %}
+{% icon name="github" /%} **A GitHub account.** Free. Your site's files live here.
 {% /card %}
 
-{% card href="/get-started/by-hand/" %}
-### You do it by hand
-
-You fill in one Cloudflare form and click Deploy. No AI takes part, and nothing but you touches your accounts.
-
-The trade-off is that the clicks are yours.
+{% card %}
+{% icon name="cloud" /%} **A Cloudflare account.** Free. It puts your site online.
 {% /card %}
 {% /grid %}
 
-## The trade-off, plainly
+No account yet? The form lets you make them along the way.
 
-|                                  | With Claude                                   | By hand                      |
-| -------------------------------- | --------------------------------------------- | ---------------------------- |
-| Who fills in the Cloudflare form | Claude, after you say yes                     | You                          |
-| What can act in your accounts    | You, and Claude on the pages it opens         | Only you                     |
-| Who types passwords and codes    | You                                           | You                          |
-| What you need                    | Chrome on a computer, and Claude Pro or above | Any browser                  |
-| What it costs                    | Your Claude plan                              | Nothing                      |
-| How you change the site later    | By asking Claude                              | Any coding agent, or by hand |
+## Step 1. Put it online
 
-Letting an AI drive your browser is new, and it is fair to be careful with it. An AI can make mistakes, and a web page can try to mislead it. If your Cloudflare account already holds other sites, set up by hand, or use a new account.
+Change the name if you like, click Deploy and leave the rest as it is. Cloudflare creates the site and its repository in your own accounts. The first build takes about a minute.
 
-You can switch later. A site set up by hand can still be changed by asking Claude, and a site Claude set up is still plain files you own.
+{% stack direction="row" gap="sm" %}
+[Deploy to Cloudflare](https://deploy.workers.cloudflare.com/?url=https://github.com/Mike-pw/carapace-cms/tree/main/starter)
+{% /stack %}
+
+No AI takes part in this step, and nothing but you touches your accounts.
+
+Not comfortable with the form? [Claude can fill it in for you](/get-started/with-claude/). That path needs Chrome and a paid Claude plan, and it lets an AI work in your browser.
+
+## Step 2. Pick your agent
+
+Your site is plain files in your own repository, so any agent that can open a pull request on GitHub can change it. The agent connects to GitHub through its own connection. Carapace never sees your accounts.
+
+{% grid columns=3 %}
+{% card %}
+### Claude
+
+Your new site opens with a box that says **Next: build your site with Claude**. Pick what the site is for, and Claude builds it.
+
+It needs a Claude plan with Claude Code. This is the path we have run from start to finish.
+{% /card %}
+
+{% card href="/docs/any-agent/" %}
+### Another agent
+
+Codex, Jules, Copilot, Cursor and others. Give the agent your repository and paste the message below.
+
+The rules it needs are in the repository, in a file every one of them reads.
+{% /card %}
+
+{% card href="/docs/any-agent/" %}
+### No agent
+
+Change the pages yourself, in GitHub's editor or on your own computer. The same checks run either way.
+{% /card %}
+{% /grid %}
+
+The message for another agent. Finish the last sentence yourself:
+
+```text
+Build my website. Read AGENTS.md first and follow the
+build-site instructions in this repo. Open a pull request
+for each change and leave the merge to me.
+My site is for:
+```
+
+{% callout type="note" %}
+We have run the whole path with Claude. A guide for each other agent is published once that agent has been tested from start to finish. A chat window that can't reach your repository can still talk you through step 1.
+{% /callout %}
 
 ## What you end up with
 
 - **A live website** at its own address, on your Cloudflare account. Free to run.
 - **Your own copy of the site** in your GitHub account. Carapace never has access to it.
-- **A way to change it by asking.** Claude makes each change as a pull request with a preview link, and leaves the Merge click to you.
+- **A way to change it by asking.** The agent makes each change as a pull request with a preview link, and leaves the Merge click to you.
+- **No AI inside the site.** It is an ordinary repository. Take every AI away and it still builds and is still yours.
 - **Strict security from the first page**, with no JavaScript sent to visitors.
 
 Already have an Astro site? See [Existing Astro sites](/docs/existing-astro-sites/).
