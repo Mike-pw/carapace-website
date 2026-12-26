@@ -133,6 +133,8 @@ The guard closes that. It runs outside your repository, reads only the list of c
 
 So the claim is in two parts. Without the guard, Merge is a promise your agent keeps, backed by a rule that makes every change show up as a pull request first. With the guard, a change outside your content can't merge until you approve it.
 
+One limit sits outside both. Your host builds a preview of a change before you approve it, and that build runs the change's code. On Cloudflare it runs with a token that is allowed to deploy (measured 25 December 2026). The guard holds the merge, not the preview build. [The guard's page](/docs/guard/#what-it-cant-stop) says what you can do about it today.
+
 The line that holds without any promise is the one between content and code: content can't run code at build, in a check or in a visitor's browser. That includes an image. An SVG file can carry a script, so `check` reads every `.svg` and refuses one that holds a script, and the guard holds any change to one.
 
 ### Turning the rules on
