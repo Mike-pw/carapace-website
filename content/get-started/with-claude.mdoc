@@ -5,7 +5,11 @@ description: An optional way to set up a Carapace website. Claude fills in the C
 
 # Let Claude do the clicks
 
-This path is optional. The main path is [one command you run yourself](/get-started/), which also turns on the rules for your repository. Here Claude fills in Cloudflare's Deploy form for you, and the rules are yours to turn on afterwards with `npx carapace harden`. You sign in and approve each step, and Claude does the rest. In our last run the setup took about 5 minutes, and a five-page site took about 17 more.
+This path is optional. The main path is [one command you run yourself](/get-started/), which also turns on the rules for your repository. Here Claude fills in Cloudflare's Deploy form for you. You sign in and approve each step, and Claude does the rest. In our last run the setup took about 5 minutes, and a five-page site took about 17 more.
+
+{% callout type="warning" %}
+A site made this way is not fully protected until you run `npx carapace harden` in it. Until then it is good for trying Carapace out, and not recommended for a real site.
+{% /callout %}
 
 ## Before you start
 
