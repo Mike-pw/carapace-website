@@ -7,6 +7,7 @@
     { "label": "Plugins", "href": "/docs/plugins/" },
     { "label": "Security model", "href": "/docs/security-model/" },
     { "label": "Any agent, or none", "href": "/docs/any-agent/" },
+    { "label": "Recommended connectors", "href": "/docs/connectors/" },
     { "label": "Hosting", "href": "/docs/hosting/" },
     { "label": "Existing Astro sites", "href": "/docs/existing-astro-sites/" },
     { "label": "Moving from another CMS", "href": "/docs/moving-from-another-cms/" },
