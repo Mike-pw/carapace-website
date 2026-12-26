@@ -1,19 +1,61 @@
 ---
 title: Get started
-description: Set up a Carapace website with one command. It makes your site, puts it on GitHub with its rules on, and opens Cloudflare so it goes live. Then your coding agent builds it.
+description: Set up a Carapace website with one command. It makes your site, puts it on GitHub with protection on, and takes you through putting it live on Cloudflare.
 ---
 
 # Get started
 
-One command makes your site, puts it on GitHub with its rules on, and opens Cloudflare so it goes live. Then you build it by asking your coding agent. It takes about ten minutes.
+One command makes your site, puts it on GitHub with protection on, and takes you through putting it live on Cloudflare. About ten minutes.
 
 ```sh
 npm create carapace
 ```
 
-## Prompt for coding agents
+## Required
 
-Prefer to have your agent take you through it? Give it this. Any coding agent that can run a terminal command will do. Finish the last line first.
+- [Node.js](https://nodejs.org) 22 or later
+- A terminal. Terminal on a Mac, PowerShell on Windows.
+- A [GitHub](https://github.com/signup) account. Free.
+- A [Cloudflare](https://dash.cloudflare.com/sign-up) account. Free.
+- A coding agent, such as Claude Code, Codex, Copilot, Cursor or Gemini CLI. [No agent?](/docs/any-agent/)
+
+## Steps
+
+### 1. Run the command
+
+```sh
+npm create carapace
+```
+
+Choose **Full install** and give your site a name. It says what it is doing at each step, and tells you what to click before it opens a page.
+
+- **GitHub's sign-in**, if this terminal isn't signed in yet.
+- **Carapace Guard.** Choose "Only select repositories", pick your site, click Install.
+- **Cloudflare.** Click Continue with GitHub, pick your site, click Next, then Deploy.
+
+It ends with your site's address and a prompt for your agent, copied to your clipboard.
+
+### 2. Give your agent the repository
+
+- **Claude.** Open your new site and use the **Next: build your site with Claude** box on its first page.
+- **An agent in the cloud**, such as Codex or Copilot. Connect it to GitHub and choose only that repository.
+- **An agent on your computer**, such as Cursor or Gemini CLI. Clone the repository and open the folder.
+
+Paste the prompt and say what the site is for.
+
+{% details summary="The agent says it can't save changes" %}
+It needs write access to that one repository. For Claude, open [Claude's page on GitHub](https://github.com/apps/claude/installations/new), choose "Only select repositories", and pick your site. For another agent, give its own GitHub connection access to the repository.
+{% /details %}
+
+### 3. Check the preview and merge
+
+Every pull request gets a preview link from Cloudflare. When it looks right, click Merge on GitHub. The change is live about a minute later.
+
+From then on, change the site the same way. Say what you want in plain words.
+
+## Have your agent run it
+
+Any coding agent that can run a terminal command. Finish the last line first.
 
 ```text
 Help me set up a Carapace website, then build it.
@@ -32,88 +74,11 @@ Help me set up a Carapace website, then build it.
 My site is for:
 ```
 
-## Required
+## Other ways to install
 
-- [Node.js](https://nodejs.org) 22 or later. It brings `npm`, which runs the command.
-- A terminal. Terminal on a Mac, PowerShell on Windows.
-- A [GitHub](https://github.com/signup) account, for your site's files. Free.
-- A [Cloudflare](https://dash.cloudflare.com/sign-up) account, to put the site online. Free.
-- A coding agent that can change the files in your repository. Claude Code, Codex, Copilot, Cursor, Gemini CLI or another. [No agent?](#no-agent) You can still change the site by hand.
-
-The command also uses [git](https://git-scm.com/downloads) and GitHub's own tool, [gh](https://cli.github.com). If either is missing, it says what it is and offers to install it.
-
-## 1. Create your site
-
-Open a terminal and run the command.
-
-```sh
-npm create carapace
-```
-
-It asks for an installation type and a name. Choose Full install. It then works through four steps and says each one as it goes.
-
-1. **Makes your site** in a folder with that name.
-1. **Puts it on GitHub**, in a new repository in your account.
-1. **Turns on the rules**, so every change is checked before it goes live.
-1. **Opens Cloudflare**, where you connect the repository.
-
-Your browser opens up to three times along the way. Each time, the command first says what to click and waits for you to press Enter.
-
-- **GitHub's sign-in**, if this terminal isn't signed in yet.
-- **Carapace Guard's install page.** Choose "Only select repositories", pick your site and click Install. [What the guard does](/docs/guard/).
-- **Cloudflare.** Click Continue with GitHub, pick your site, click Next, then Deploy. Leave every setting as it is.
-
-The first build takes about a minute. You then have a live website at its own address, and its files in your GitHub account. Carapace never has access to either account.
+- [Easy install with Claude](/get-started/with-claude/). No terminal. Claude runs your browser. Needs hardening before it is a real site.
+- [Manual install](/get-started/manual/). Just the files. Bring your own git host and static host.
 
 {% callout type="note" %}
-We have run the command on a Mac. Windows and Linux are not run yet.
+We have run the command on a Mac, and the whole path with Claude. Windows, Linux and other agents are not run yet.
 {% /callout %}
-
-## 2. Give your agent the repository
-
-Your site is a repository named after it, in your GitHub account.
-
-- **Claude.** Open your new site. Its first page has a box that says **Next: build your site with Claude**. Click what your site is for, and Claude opens with the site selected.
-- **An agent in the cloud**, such as Codex or Copilot. Connect it to GitHub and choose only that repository.
-- **An agent on your computer**, such as Cursor or Gemini CLI. Clone the repository and open the folder in the agent.
-
-{% details summary="The agent says it can't save changes" %}
-It needs write access to that one repository. For Claude, open [Claude's page on GitHub](https://github.com/apps/claude/installations/new), choose "Only select repositories", and pick your site. For another agent, give its own GitHub connection access to the repository. Then tell it to try again.
-{% /details %}
-
-## 3. Ask for your site
-
-Tell your agent to read `AGENTS.md` in the repository and say what the site is for. The command ends with a prompt you can paste. The agent reads the site's rules, asks you a few questions, builds your pages and opens a pull request.
-
-From then on, change the site the same way. Say what you want in plain words.
-
-## 4. Check the preview and merge
-
-Every pull request gets a preview link from Cloudflare. Open it. When it looks right, click Merge on GitHub, and the change is live about a minute later.
-
-The agent leaves the Merge click to you. If a page breaks a rule, the build fails and says which file, which line and how to fix it, and the agent fixes it.
-
-{% callout type="note" %}
-We have run this whole path with Claude, and not yet with another agent. The rules an agent needs are in the repository, in a file these agents read.
-{% /callout %}
-
-## No agent?
-
-You can change the site by hand, in GitHub's own editor. It is always free, and you can bring in an agent later.
-
-1. Open your site's repository on GitHub. The pages are the `.mdoc` files in the `content` folder.
-1. Open a page and click the pencil to edit it.
-1. When you save, choose to create a new branch and start a pull request.
-1. Open the preview. When it looks right, click Merge.
-
-[Writing content](/docs/writing-content/) has what a page can hold.
-
-## More
-
-- Another host, or no GitHub? Choose Local only, or run `npm create carapace my-site -- --local`. It makes the folder and stops, and where it goes is yours to set up. See [Hosting](/docs/hosting/).
-- Already have an Astro site? See [Existing Astro sites](/docs/existing-astro-sites/).
-- Which plans include what, and how the checks keep any agent inside the rules: [Any agent, or none](/docs/any-agent/).
-
-## Comfortable letting Claude run your browser?
-
-[Easy install with Claude](/get-started/with-claude/) sets a site up with no terminal. Paid Claude plans only. It is a quick way to try Carapace, and the site needs hardening before it is a real one.

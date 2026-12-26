@@ -5,37 +5,22 @@ description: The quickest way to try Carapace, with no terminal. Claude fills in
 
 # Easy install with Claude
 
-The quickest way to see Carapace work, with no terminal. Claude fills in Cloudflare's Deploy form in your own browser. You sign in and approve each step, and Claude does the rest. In our last run the setup took about 5 minutes, and a five-page site took about 17 more.
+No terminal. Claude fills in Cloudflare's form in your own browser, and you approve each step. About five minutes.
 
 {% callout type="warning" %}
-**Good for a proof of concept, not yet for a real site.** A site made this way has no protection on. Before you rely on it, [harden it](#step-3-harden-it-before-its-a-real-site). For a site that is protected from the start, use [the one command](/get-started/).
+**Good for a proof of concept, not yet for a real site.** A site made this way has no protection on until you [harden it](#3-harden-it-before-its-a-real-site).
 {% /callout %}
 
-## Before you start
+## Required
 
-It needs four things.
+- Chrome on a computer. Not a phone or tablet.
+- Claude Pro or above, for Claude's Chrome extension.
+- A [GitHub](https://github.com/signup) account. Free.
+- A [Cloudflare](https://dash.cloudflare.com/sign-up) account. Free.
 
-{% grid columns=2 %}
-{% card %}
-{% icon name="chrome" /%} **Chrome on a computer.** Not a phone or tablet.
-{% /card %}
+## Steps
 
-{% card %}
-{% icon name="sparkles" /%} **Claude Pro or above.** Only for this guided path. Claude's Chrome extension needs a paid plan. Carapace itself is free.
-{% /card %}
-
-{% card %}
-{% icon name="github" /%} **A GitHub account.** Free. Your site's files live here.
-{% /card %}
-
-{% card %}
-{% icon name="cloud" /%} **A Cloudflare account.** Free. It puts your site online, and later it is where you add your own domain and visitor counts.
-{% /card %}
-{% /grid %}
-
-No GitHub or Cloudflare account yet? You can make them along the way.
-
-## Step 1. Add Claude to Chrome
+### 1. Add Claude to Chrome
 
 Click "Add to Chrome" on the Chrome Web Store, then sign in. Already have it? Skip this step.
 
@@ -43,7 +28,7 @@ Click "Add to Chrome" on the Chrome Web Store, then sign in. Already have it? Sk
 [Get Claude in Chrome](https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn)
 {% /stack %}
 
-## Step 2. Let Claude set it up
+### 2. Let Claude set it up
 
 This opens Claude with a short message already written. Press Enter to start. Claude shows a caution notice on any pre-written message, and that's normal.
 
@@ -88,7 +73,7 @@ I'll choose "Only select repositories" and pick the new site's repository. Then 
 ```
 {% /details %}
 
-## Step 3. Harden it before it's a real site
+### 3. Harden it before it's a real site
 
 The easy install copies the starter, and a copy leaves three things behind.
 
@@ -108,14 +93,7 @@ npx carapace harden
 
 That turns on the rule and Carapace Guard. The check on every pull request is a file, `.github/workflows/check.yml`. Copy it from [the starter](https://github.com/Mike-pw/carapace-cms/blob/main/starter/.github/workflows/check.yml) into your repository, then run `npx carapace harden` once more so the rule asks for it.
 
-## The trade-off, plainly
+## Other ways to install
 
-|                               | Easy install with Claude                      | The one command        |
-| ----------------------------- | --------------------------------------------- | ---------------------- |
-| Protection                    | Off until you harden it                       | On from the start      |
-| What you need                 | Chrome on a computer, and Claude Pro or above | Node.js and a terminal |
-| What can act in your accounts | You, and Claude on the pages it opens         | Only you               |
-| Who types passwords and codes | You                                           | You                    |
-| What it costs                 | Your Claude plan                              | Nothing                |
-
-Letting an AI drive your browser is new, and it is fair to be careful with it. An AI can make mistakes, and a web page can try to mislead it. If your Cloudflare account already holds other sites, use the command, or a new account.
+- [Full install](/get-started/). One command. Recommended.
+- [Manual install](/get-started/manual/). Just the files. Bring your own git host and static host.
