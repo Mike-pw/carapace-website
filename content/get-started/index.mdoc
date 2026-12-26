@@ -50,14 +50,14 @@ Open a terminal and run the command.
 npm create carapace
 ```
 
-It asks for a name and an installation type. Quick install takes the defaults, a public repository with Carapace Guard. Then it works through four steps and says each one as it goes.
+It asks for an installation type and a name. Choose Full install. It then works through four steps and says each one as it goes.
 
 1. **Makes your site** in a folder with that name.
 1. **Puts it on GitHub**, in a new repository in your account.
 1. **Turns on the rules**, so every change is checked before it goes live.
 1. **Opens Cloudflare**, where you connect the repository.
 
-Your browser opens up to three times along the way.
+Your browser opens up to three times along the way. Each time, the command first says what to click and waits for you to press Enter.
 
 - **GitHub's sign-in**, if this terminal isn't signed in yet.
 - **Carapace Guard's install page.** Choose "Only select repositories", pick your site and click Install. [What the guard does](/docs/guard/).
@@ -110,7 +110,7 @@ You can change the site by hand, in GitHub's own editor. It is always free, and 
 
 ## More
 
-- Another host, or no GitHub? Copy the starter with `npm create astro@latest my-site -- --template Mike-pw/carapace-cms/starter` and push it wherever you like. See [Hosting](/docs/hosting/).
+- Another host, or no GitHub? Choose Local only, or run `npm create carapace my-site -- --local`. It makes the folder and stops, and where it goes is yours to set up. See [Hosting](/docs/hosting/).
 - Already have an Astro site? See [Existing Astro sites](/docs/existing-astro-sites/).
 - Which plans include what, and how the checks keep any agent inside the rules: [Any agent, or none](/docs/any-agent/).
 
