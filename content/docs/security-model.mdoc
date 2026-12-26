@@ -113,21 +113,43 @@ For anything else, an agent can write a behaviour for you, and your Merge is the
 
 The limits are worth knowing. A script hash in the policy stops code that the build didn't make. It doesn't stop a script an agent was tricked into writing, which is what the one folder, the statement and the limits are for. And a script that passes every rule can still change what its own page shows and where it sends a visitor. A Carapace site has no logins and holds no visitor data, which limits the harm.
 
-The rules themselves are protected. `content/` is open to agents and authors. The config, `plugins/`, `behaviours/` and `tokens.json` are protected places. A change there can be proposed, by an agent too, and it is named on the pull request so your yes is given knowing it. Content is checked by the main branch's own copy of the checks, so a change that switches a check off is still judged by the old rules. Switching off a preset plugin is allowed, but every check run says so out loud.
+The rules themselves are protected. `content/` is open to agents and authors. Everything else is a protected place: the config, `plugins/`, `behaviours/`, the checks and what the site installs. A change there can be proposed, by an agent too, and it is named on the pull request so your yes is given knowing it. Switching off a preset plugin is allowed, but every check run says so out loud.
 
-These rules rest on two layers.
+## What holds the rules
+
+Three layers, and it matters which one does what.
 
 1. **The build gate.** Your host's build runs the same checks, so a change that breaks the rules fails the deploy and the live site stays on the last good version. This needs no setup.
-1. **Branch protection on `main`.** A GitHub ruleset requires a pull request and a passing check, and refuses a force push. This is what stops a push straight to `main`, so every change has a pull request and a preview before anyone can merge it. GitHub offers it on a public repository, and on a private one only with a paid account. A private repository on a free account has the build gate alone.
+1. **A rule on `main`.** A GitHub ruleset requires a pull request and a passing check, and refuses a force push. So every change has a pull request and a preview before anyone can merge it.
+1. **The Carapace guard.** An optional GitHub app. A change that only touches content passes by itself. Anything else is held until you sign in and approve it. [The guard's page](/docs/guard/) has the steps.
 
-You turn the second layer on yourself, because nothing in a repository can. The starter ships the ruleset as a file. Claude in Chrome can import it for you while you watch, `npx carapace harden` applies it with your own `gh` sign-in, or you can import it by hand on your repository's Rules page. Until it is on, `check` warns with the link.
+### The checks stop a mistake. The guard is the hard stop.
 
-Claude on the web couldn't change a repository's rules when we tested it. Its GitHub app can read those settings and can't write them, and the call that creates a rule was refused. So the agent that edits your content can't remove its own guardrails. A tool that acts as you, such as Claude in Chrome, has your rights, which is why it asks first.
+The first two layers run from files inside your repository, and from the change's own copy of them. So a change that edits the checks is judged by its own edited copy. That is fine for a mistake, which is what most bad changes are. It isn't enough for an agent that has been talked into getting past them.
 
-What we don't claim. Claude leaves the Merge click to you, and that is how it is built to work. GitHub can't force it for a person working alone. A Claude Code session acts on GitHub as you, and when we tested it on 2026-12-23 it could merge a pull request with one call, and GitHub recorded the merge as yours. A required check didn't stop it either. The session could put a passing check of its own in the real one's place. So the check catches a mistake, and it is not a lock. The rule that takes pull requests only did hold, and so did the refusal to change the rules. So today Merge is a promise the agent keeps, backed by a rule that makes every change show up as a pull request first. The line that holds without any promise is the one between content and code: content can't run code at build, in a check or in a visitor's browser. One gap in that line is known and being closed. The check doesn't read inside an SVG image file yet, so one with a script in it would be copied to the site as it is. A browser doesn't run it inside a page, only when someone opens the image's own address. Branch protection needs a public repository or a paid GitHub plan, so pick whichever suits you.
+We measured this on 23 December 2026. A Claude Code session acts on GitHub as you. It could merge a pull request with one call, and GitHub recorded the merge as yours. It could also put a passing check of its own in the real one's place.
+
+The guard closes that. It runs outside your repository, reads only the list of changed paths, and GitHub is told to take the check from the guard's app and from nothing else. On 25 December 2026, with the guard's rule on, a merge from the command line was refused, a fake check of the same name didn't count, and a push straight to `main` was refused.
+
+So the claim is in two parts. Without the guard, Merge is a promise your agent keeps, backed by a rule that makes every change show up as a pull request first. With the guard, a change outside your content can't merge until you approve it.
+
+The line that holds without any promise is the one between content and code: content can't run code at build, in a check or in a visitor's browser. That includes an image. An SVG file can carry a script, so `check` reads every `.svg` and refuses one that holds a script, and the guard holds any change to one.
+
+### Turning the rules on
+
+You turn the rule and the guard on yourself, because nothing in a repository can. Both need a public repository, or a paid GitHub plan for a private one. A private repository on a free plan has the build gate alone.
+
+```sh
+npx carapace harden          # the rule on main
+npx carapace harden --guard  # the guard's rule, after you install the app
+```
+
+Run these on your own computer, with your own GitHub sign-in. You can also import each rule by hand on your repository's Rules page. Until a rule is on, `check` warns in CI with the link.
+
+The agent that edits your content can't do this for you, and that is deliberate. When we tested Claude on the web, its GitHub app could read a repository's rules and couldn't write them, so it can't remove its own guardrails.
 
 {% callout type="note" %}
-Planned for v0.2. The guardrail files (CODEOWNERS, the CI workflow, the ruleset file), `carapace harden`, the warning in `check`, checks that run from the main branch, behaviours, and the statement on the pull request.
+`carapace harden`, the warning in `check`, the SVG check and the statement on the pull request are in Carapace 0.1.6. The starter's own check workflow and ruleset files follow it. Behaviours are planned for v0.2.
 {% /callout %}
 
 ## Who this protects, and from what
@@ -138,7 +160,9 @@ One case is worth knowing about. An agent that drives your own signed-in browser
 
 ## Agents never hold your credentials
 
-You sign in to your own accounts, in your own browser. An agent's sandbox has no logins, so anything that signs in or deploys is your click. Carapace has no app of its own asking for access to your GitHub. The only apps you approve are Cloudflare's, to deploy, and Claude's, to save its work to your repository.
+You sign in to your own accounts, in your own browser. An agent's sandbox has no logins, so anything that signs in or deploys is your click. Carapace itself has no server and never holds a token.
+
+The apps you approve are your host's, to deploy, and your agent's, to save its work to your repository. The guard is a third if you choose it. It can read which files a pull request changes and post its check, and it can't read or write your code. [Privacy](/privacy/) lists what it sees.
 
 ## Every mistake can be undone
 
