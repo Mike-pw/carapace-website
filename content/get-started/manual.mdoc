@@ -1,0 +1,76 @@
+---
+title: Manual install
+description: Make a Carapace site as a folder on your computer, then put it on the git host and static host you choose.
+---
+
+# Manual install
+
+Just the files. You bring the git host and the static host, and set up protection yourself.
+
+```sh
+npm create carapace my-site -- --local
+```
+
+## Required
+
+- [Node.js](https://nodejs.org) 22 or later
+- A terminal
+- A git host. Any will do.
+- A static host. Any will do.
+
+## Steps
+
+### 1. Make the site
+
+```sh
+npm create carapace my-site -- --local
+cd my-site
+```
+
+### 2. See it run
+
+```sh
+npm run dev
+```
+
+Check it the way your agent will.
+
+```sh
+npm run check
+```
+
+### 3. Push it to your git host
+
+Make an empty repository there, then:
+
+```sh
+git init --initial-branch main
+git add --all
+git commit --message "A new Carapace site"
+git remote add origin <your repository's address>
+git push --set-upstream origin main
+```
+
+### 4. Connect your static host
+
+Point it at the repository with these settings. [Hosting](/docs/hosting/) has each host.
+
+| Setting       | Value           |
+| ------------- | --------------- |
+| Build command | `npm run build` |
+| Output folder | `dist`          |
+
+### 5. Turn on protection
+
+On GitHub, one command turns on the rule for your main branch and Carapace Guard.
+
+```sh
+npx carapace harden
+```
+
+On another git host, set its own rule so that every change to `main` arrives as a pull request. [The security model](/docs/security-model/) says what each part protects.
+
+## Other ways to install
+
+- [Recommended install](/get-started/). One command, with GitHub, Cloudflare and full protection.
+- [Easy install with Claude](/get-started/with-claude/). No terminal. Claude runs your browser. Needs hardening before it is a real site.
