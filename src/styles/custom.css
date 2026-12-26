@@ -97,6 +97,16 @@ a.card-accent h3::after {
   border-radius: 999px;
 }
 
+/* The menu and the header's button at the size of the words on the page. */
+.site-nav a {
+  font-size: 1.0625rem;
+}
+
+.header-actions .button-small {
+  padding: 0.6rem 1.15rem;
+  font-size: 1.0625rem;
+}
+
 .header-github:hover {
   color: var(--ink);
 }
