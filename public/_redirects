@@ -74,3 +74,13 @@
 # Get started. The by-hand page became the main Get started page (2026-12-24).
 /get-started/by-hand /get-started/ 301
 /get-started/by-hand/ /get-started/ 301
+
+# Get started became one page (2026-12-25). The pick-your-agent pages are sections of it.
+/get-started/agent /get-started/ 301
+/get-started/agent/ /get-started/ 301
+/get-started/agent/claude /get-started/ 301
+/get-started/agent/claude/ /get-started/ 301
+/get-started/agent/other /get-started/ 301
+/get-started/agent/other/ /get-started/ 301
+/get-started/agent/none /get-started/ 301
+/get-started/agent/none/ /get-started/ 301
