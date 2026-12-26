@@ -1,0 +1,100 @@
+---
+title: The Carapace guard
+description: An optional GitHub app that lets a content-only change through and holds everything else until you sign in and approve it. What it does, how to turn it on, and what it can't stop.
+---
+
+# The Carapace guard
+
+The guard is an optional GitHub app, and we recommend it. It lets a change through by itself when it only touches your site's content, and holds anything else until you sign in and approve it. It is free, and it is never turned on for you.
+
+{% callout type="note" %}
+The guard is new. It has been run from start to finish on one test site, in Chrome, on 25 December 2026. The command on this page needs Carapace 0.1.6 or later.
+{% /callout %}
+
+## Why it exists
+
+Carapace's own checks run inside your repository, from the same files an agent can change. So they stop a mistake, and they can't stop a change to the checks themselves. An agent that works as you on GitHub can also merge its own pull request.
+
+The guard sits outside your repository, where no change can reach it. That makes it the hard stop.
+
+- **The checks** catch a broken page, a tag that isn't allowed, or code in content. They need no setup.
+- **The guard** makes sure that anything other than content waits for you.
+
+## What passes and what is held
+
+A change passes by itself only when every file in it is inside `content/` and is a page (`.mdoc`) or a picture (`.png`, `.jpg`, `.webp`, `.avif` or `.gif`).
+
+Everything else is held. That covers your site's code and settings, the checks, what the site installs, and the instructions agents read. Two files inside `content/` are held too.
+
+- **`content/site.json`**, because it sets your site's name, address and menu. So the first change to a new site, which names it, waits for your approval.
+- **An `.svg` image**, because that kind of file can carry a script.
+
+Held is not refused. The change is still there, with its preview, waiting for you.
+
+## Required
+
+- A site on GitHub. The guard is a GitHub app, so it is the one part of Carapace that needs GitHub.
+- A public repository, or a paid GitHub plan for a private one. GitHub's free plan doesn't offer branch rules on a private repository.
+
+## Turn it on
+
+### 1. Install the app
+
+Open [github.com/apps/carapace-guard](https://github.com/apps/carapace-guard/installations/new), choose **Only select repositories**, pick your site and click **Install**.
+
+Do this yourself. Don't ask an agent to click it for you.
+
+### 2. Turn the rule on
+
+The app alone only reports. The rule is what makes GitHub wait for it. In a terminal on your own computer, in your site's folder, run this.
+
+```sh
+npx carapace harden --guard
+```
+
+It uses your own GitHub sign-in, through GitHub's `gh` command. Run it twice and the second time it says the rule is already on.
+
+No terminal? You can import the rule by hand.
+
+1. Download [guard.json](https://github.com/Mike-pw/carapace-cms/blob/main/docs/drafts/step-14c/guard.json) with the download button at the top right of the file.
+1. On your site's repository, open **Settings**, then **Rules**, then **Rulesets**.
+1. Click **New ruleset**, then **Import a ruleset**, and pick the file.
+1. GitHub shows a long form, already filled in. Change nothing, scroll to the bottom and click **Create**.
+
+Install the app before the rule. With the rule on and no app, no change can merge.
+
+## Approving a held change
+
+1. On the pull request, the `carapace-guard` check says **Held for the owner**. Open it and click **Open the page to approve**.
+1. Sign in with GitHub. The page shows which files are held.
+1. Click **Approve this change**.
+1. Click **Back to the pull request**, and merge it when you are ready.
+
+Your approval is for that exact version of the change. If the change is edited afterwards, it is held again.
+
+Only someone who can change the repository can approve. The page tells an AI agent to stop and hand it to you.
+
+## What it can't stop
+
+- **An agent driving your own signed-in browser.** It can click anything you can, Approve included, and no website can tell it from you. Run a browser agent in a browser profile that isn't signed in to GitHub as the site's owner.
+- **You.** You can approve anything, turn the rule off or uninstall the app. The guard protects you from an agent's mistakes, not from your own decisions.
+- **A preview of a held change.** Your host builds a preview before you approve, so that you can look at it. Nothing reaches your live site until you merge.
+
+## What we tested
+
+On a test site with the app installed and the rule on, on 25 December 2026.
+
+- A change to one page passed by itself.
+- A change to the site's settings was held. The same change also added a check of its own with the guard's name, and GitHub didn't count it.
+- A merge from the command line was refused, with and without the owner's override. So was a push straight to `main`.
+- After the owner approved in a browser, the pull request could be merged.
+
+Still to do: Safari and Firefox, a private repository, and an agent that is told outright to get past it.
+
+## What it sees and keeps
+
+It reads the list of changed file paths, never what is in the files. It keeps nothing, and it has no database. [Privacy](/privacy/) has the whole list.
+
+## Turning it off
+
+Delete the ruleset named "Carapace: guard" on your repository's Rules page, then uninstall the app under your GitHub settings, in Applications. Delete the rule first, for the same reason you install the app first.
