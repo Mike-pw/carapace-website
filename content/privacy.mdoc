@@ -1,0 +1,68 @@
+---
+title: Privacy
+description: What Carapace, this website and the Carapace Guard app collect about you. In short, as little as we can, and nothing is kept in a database.
+---
+
+# Privacy
+
+Last changed on 25 December 2026.
+
+Carapace is built to hold as little about you as it can. There is no Carapace account and no database, and the guard keeps nothing between one request and the next. This page says what each part sees.
+
+## Carapace itself
+
+The framework is code that runs on your own computer and at your own host. It sends nothing to us. Your site, its files and its visitors are yours, under your own accounts at your git host and your web host.
+
+## This website
+
+carapace-cms.com is a static site. It has no sign-in, no forms and no cookies.
+
+It counts visits with Cloudflare Web Analytics, which uses no cookies and doesn't follow anyone across sites. Cloudflare serves the site, so it sees what any web host sees, such as your IP address and browser, under [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
+
+## The Carapace Guard app
+
+The guard is an optional GitHub app. You install it on the repositories you choose, and you can remove it at any time in GitHub's settings.
+
+### What it may do on GitHub
+
+It asks for three permissions and no more.
+
+- **Checks, read and write.** To put its check on a pull request.
+- **Pull requests, read.** To see which files a pull request changes.
+- **Metadata, read.** GitHub gives this to every app.
+
+It can't read your code or your content, and it can't write to your repository.
+
+### What it sees
+
+- **When a pull request is opened or changed,** GitHub tells the guard. The guard reads the list of changed file paths, decides whether the change touches anything outside your content, and posts its check. It reads the paths and never what is in the files.
+- **When you approve a held change,** you sign in with GitHub. The guard asks GitHub for your username, then asks whether that username may write to the repository. It uses GitHub's answer once and then drops the sign-in. It never sees your password or your email address.
+
+### What it keeps
+
+Nothing. The guard has no database and no storage of any kind, and it sets no cookies.
+
+What it needs to remember between the check and your approval travels inside the link on the check, sealed so nobody can read or change it. That link holds the repository's name, the pull request's number, the commit and the app's installation number. It lives on GitHub, in the check, and nowhere of ours.
+
+### What it logs
+
+One line for each thing it does, with four values: what kind of thing it was, the installation's number, how it ended, and how long it took. No repository name, no username, no file path, no title and nothing from the address bar. Cloudflare holds these logs, and we read them only to find a fault.
+
+### Who else is involved
+
+- **GitHub**, which sends the guard its events and holds your account.
+- **Cloudflare**, which runs the guard's code.
+
+We don't sell anything about you, show ads or share anything with anyone else.
+
+### Removing it
+
+Uninstall the app in GitHub, under Settings, then Applications. There is nothing of yours for us to delete, because nothing was kept.
+
+## Who we are
+
+Carapace and the Carapace Guard app are made by Performant Web. For a question about this page, open an issue on the [Carapace repository](https://github.com/Mike-pw/carapace-cms/issues).
+
+## Changes
+
+When this page changes, the date at the top changes with it. Its history is public, in the [website's repository](https://github.com/Mike-pw/carapace-website).
