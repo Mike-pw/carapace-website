@@ -78,7 +78,11 @@ Only someone who can change the repository can approve. The page tells an AI age
 
 - **An agent driving your own signed-in browser.** It can click anything you can, Approve included, and no website can tell it from you. Run a browser agent in a browser profile that isn't signed in to GitHub as the site's owner.
 - **You.** You can approve anything, turn the rule off or uninstall the app. The guard protects you from an agent's mistakes, not from your own decisions.
-- **A preview of a held change.** Your host builds a preview before you approve, so that you can look at it. Nothing reaches your live site until you merge.
+- **The preview build.** Your host builds a preview of every change before you approve it, so that you can look at it. That build runs the change's own code. On Cloudflare, we measured that it runs with a token that is allowed to deploy. So the guard holds the merge, and it doesn't hold what a change's code does while its preview is being built. An honest mistake won't touch that token. A change written to go after it could.
+
+### If you want the preview build closed too
+
+You can turn preview builds off. In Cloudflare, open your site's Worker, then **Settings**, then **Build**, then **Branch control**, and untick **Enable Preview Builds**. A held change then runs nowhere until you merge it. The cost is real: you lose the preview, which is how you see a change before saying yes. We don’t have a way to keep both yet.
 
 ## What we tested
 
@@ -88,6 +92,8 @@ On a test site with the app installed and the rule on, on 25 December 2026.
 - A change to the site's settings was held. The same change also added a check of its own with the guard's name, and GitHub didn't count it.
 - A merge from the command line was refused, with and without the owner's override. So was a push straight to `main`.
 - After the owner approved in a browser, the pull request could be merged.
+
+We also found, the same day, that a held change's preview was still built, and that the build could see the host's token. That is the limit described above.
 
 Still to do: Safari and Firefox, a private repository, and an agent that is told outright to get past it.
 
