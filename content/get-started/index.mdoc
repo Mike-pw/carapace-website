@@ -1,23 +1,39 @@
 ---
 title: Get started
-description: Set up a Carapace website one step at a time. First put it online with one Cloudflare button. Then pick the AI agent that changes it for you.
+description: Set up a Carapace website in four steps. One button puts it online, then your coding agent builds it, and you check each change before it goes live.
 ---
 
 # Get started
 
-Step 1 of 2. Put your site online.
+Put a site online with one button, then build it by asking your coding agent. It takes about ten minutes, and any agent that can make changes on GitHub will do.
 
-You need two free accounts. The form lets you make them along the way.
+## Prompt for coding agents
 
-{% grid columns=2 %}
-{% card %}
-{% icon name="github" /%} **A GitHub account.** Free. Your site's files live here.
-{% /card %}
+Give this to your agent and it takes you through the steps below. Finish the last line first.
 
-{% card %}
-{% icon name="cloud" /%} **A Cloudflare account.** Free. It puts your site online, and later it is where you add your own domain and visitor counts.
-{% /card %}
-{% /grid %}
+```text
+Help me set up a Carapace website, then build it.
+
+1. If I don't have a site yet, send me to step 1 of
+   https://carapace-cms.com/get-started/ and wait until I give
+   you my new repository. Don't sign in or make accounts for me.
+2. Open that repository. Read AGENTS.md first and follow the
+   build-site instructions in it.
+3. Open a pull request for each change, tell me where the
+   preview is, and leave the merge to me.
+
+My site is for:
+```
+
+## Before you start
+
+- **A GitHub account.** Free. Your site's files live here.
+- **A Cloudflare account.** Free. It puts your site online, and later it is where you add your own domain and visitor counts.
+- **A coding agent that can make changes on GitHub.** Claude Code, Codex, Copilot, Cursor, Gemini CLI or another. At most companies that is part of a paid plan. [No agent?](#no-agent) You can still change the site by hand.
+
+The form in step 1 lets you make both accounts along the way.
+
+## 1. Create your site
 
 Click the button, change the name if you like, and click Deploy. Leave the rest as it is. The first build takes about a minute.
 
@@ -25,22 +41,65 @@ Click the button, change the name if you like, and click Deploy. Leave the rest 
 [Deploy to Cloudflare](https://deploy.workers.cloudflare.com/?url=https://github.com/Mike-pw/carapace-cms/tree/main/starter)
 {% /stack %}
 
-No AI takes part in this step, and nothing but you touches your accounts.
+You now have a live website at its own address, and your own copy of its files in your GitHub account. No AI takes part in this step, and Carapace never has access to either account.
+
+{% details summary="Prefer a terminal?" %}
+This copies the same starter to your computer, with Node 22 or later.
+
+```sh
+npm create astro@latest my-site -- --template Mike-pw/carapace-cms/starter
+cd my-site
+npm install
+npm run dev
+```
+
+To put it online, push it to a repository on GitHub and import that repository in Cloudflare. The button does both for you, so use it unless you want the files on your computer first.
+{% /details %}
 
 {% details summary="Not comfortable with the form?" %}
-Claude can fill it in for you, in your own browser. That path needs Chrome on a computer and a paid Claude plan, and it lets an AI work in your browser. See [Let Claude do the clicks](/get-started/with-claude/).
+Claude can fill it in for you, in your own browser. That needs Chrome on a computer and a paid Claude plan, and it lets an AI work in your browser. See [Let Claude do the clicks](/get-started/with-claude/).
 {% /details %}
 
-{% details summary="What you end up with" %}
-- **A live website** at its own address, on your Cloudflare account. Free to run.
-- **Your own copy of the site** in your GitHub account. Carapace never has access to it.
-- **A way to change it by asking.** Your agent makes each change as a pull request with a preview link, and leaves the Merge click to you.
-- **No AI inside the site.** It is an ordinary repository. Take every AI away and it still builds and is still yours.
-- **Strict security from the first page**, with no JavaScript sent to visitors.
+## 2. Give your agent the repository
+
+Your site is a repository named after it, in your GitHub account.
+
+- **Claude.** Open your new site. Its first page has a box that says **Next: build your site with Claude**. Click what your site is for, and Claude opens with the site selected.
+- **An agent in the cloud**, such as Codex or Copilot. Connect it to GitHub and choose only that repository.
+- **An agent on your computer**, such as Cursor or Gemini CLI. Clone the repository and open the folder in the agent.
+
+{% details summary="The agent says it can't save changes" %}
+It needs write access to that one repository. For Claude, open [Claude's page on GitHub](https://github.com/apps/claude/installations/new), choose "Only select repositories", and pick your site. For another agent, give its own GitHub connection access to the repository. Then tell it to try again.
 {% /details %}
 
-## Is your site online?
+## 3. Ask for your site
 
-{% button href="/get-started/agent/" label="Yes. Next, pick your agent" /%}
+Paste the prompt from the top of this page and say what the site is for. The agent reads the site's rules, asks you a few questions, builds your pages and opens a pull request.
 
-Already have an Astro site? See [Existing Astro sites](/docs/existing-astro-sites/). Want every step on one page? See [Any agent, or none](/docs/any-agent/).
+From then on, change the site the same way. Say what you want in plain words.
+
+## 4. Check the preview and merge
+
+Every pull request gets a preview link from Cloudflare. Open it. When it looks right, click Merge on GitHub, and the change is live about a minute later.
+
+The agent leaves the Merge click to you. If a page breaks a rule, the build fails and says which file, which line and how to fix it, and the agent fixes it.
+
+{% callout type="note" %}
+We have run this whole path with Claude, and not yet with another agent. The rules an agent needs are in the repository, in a file these agents read.
+{% /callout %}
+
+## No agent?
+
+You can change the site by hand, in GitHub's own editor. It is always free, and you can bring in an agent later.
+
+1. Open your site's repository on GitHub. The pages are the `.mdoc` files in the `content` folder.
+1. Open a page and click the pencil to edit it.
+1. When you save, choose to create a new branch and start a pull request.
+1. Open the preview. When it looks right, click Merge.
+
+[Writing content](/docs/writing-content/) has what a page can hold.
+
+## More
+
+- Already have an Astro site? See [Existing Astro sites](/docs/existing-astro-sites/).
+- Which plans include what, and how the checks keep any agent inside the rules: [Any agent, or none](/docs/any-agent/).
