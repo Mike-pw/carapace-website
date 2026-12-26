@@ -1,14 +1,14 @@
 ---
-title: Let Claude do the clicks
-description: An optional way to set up a Carapace website. Claude fills in the Cloudflare form in your own browser, and you sign in and approve each step.
+title: Easy install with Claude
+description: The quickest way to try Carapace, with no terminal. Claude fills in the Cloudflare form in your own browser. The site needs hardening before it is a real one.
 ---
 
-# Let Claude do the clicks
+# Easy install with Claude
 
-This path is optional. The main path is [one command you run yourself](/get-started/), which also turns on the rules for your repository. Here Claude fills in Cloudflare's Deploy form for you. You sign in and approve each step, and Claude does the rest. In our last run the setup took about 5 minutes, and a five-page site took about 17 more.
+The quickest way to see Carapace work, with no terminal. Claude fills in Cloudflare's Deploy form in your own browser. You sign in and approve each step, and Claude does the rest. In our last run the setup took about 5 minutes, and a five-page site took about 17 more.
 
 {% callout type="warning" %}
-A site made this way is not fully protected until you run `npx carapace harden` in it. Until then it is good for trying Carapace out, and not recommended for a real site.
+**Good for a proof of concept, not yet for a real site.** A site made this way has no protection on. Before you rely on it, [harden it](#step-3-harden-it-before-its-a-real-site). For a site that is protected from the start, use [the one command](/get-started/).
 {% /callout %}
 
 ## Before you start
@@ -54,7 +54,7 @@ This opens Claude with a short message already written. Press Enter to start. Cl
 - **What stays with you.** Every password and code. Never give one to Claude.
 - **Stay and watch.** An AI can make mistakes. To stop it, close the tab.
 
-This step is optional. The [main path](/get-started/) sets up the site with one command you run yourself, and no AI. Claude in Chrome is Anthropic's product, and Carapace never sees your accounts.
+This path is optional. The [main path](/get-started/) sets up the site with one command you run yourself, and no AI. Claude in Chrome is Anthropic's product, and Carapace never sees your accounts.
 {% /callout %}
 
 Claude puts the site online first. Then it asks what your site is for and builds it in the same chat, when it is able to save changes to your new site. When it isn't, it helps you give it access on GitHub, or points you to the **Next: build your site with Claude** box on your new site.
@@ -88,14 +88,34 @@ I'll choose "Only select repositories" and pick the new site's repository. Then 
 ```
 {% /details %}
 
+## Step 3. Harden it before it's a real site
+
+The easy install copies the starter, and a copy leaves three things behind.
+
+- **The rule on your main branch.** Without it, a change can go live with no pull request and no preview.
+- **The check on every pull request.** Cloudflare's form drops that file when it copies.
+- **Carapace Guard**, which holds any change to code or settings until you approve it.
+
+There are two ways to get them.
+
+1. **Start again with the command.** Run `npm create carapace` from [Get started](/get-started/), then ask your agent to move your pages across. This is the surest way, and it takes about ten minutes.
+1. **Harden the site you have.** On a computer with [Node.js](https://nodejs.org) and GitHub's [gh](https://cli.github.com), clone your repository and run this in its folder.
+
+```sh
+npm install
+npx carapace harden
+```
+
+That turns on the rule and Carapace Guard. The check on every pull request is a file, `.github/workflows/check.yml`. Copy it from [the starter](https://github.com/Mike-pw/carapace-cms/blob/main/starter/.github/workflows/check.yml) into your repository, then run `npx carapace harden` once more so the rule asks for it.
+
 ## The trade-off, plainly
 
-|                                  | Claude does the clicks                        | You click Deploy yourself |
-| -------------------------------- | --------------------------------------------- | ------------------------- |
-| Who fills in the Cloudflare form | Claude, after you say yes                     | You                       |
-| What can act in your accounts    | You, and Claude on the pages it opens         | Only you                  |
-| Who types passwords and codes    | You                                           | You                       |
-| What you need                    | Chrome on a computer, and Claude Pro or above | Any browser               |
-| What it costs                    | Your Claude plan                              | Nothing                   |
+|                               | Easy install with Claude                      | The one command        |
+| ----------------------------- | --------------------------------------------- | ---------------------- |
+| Protection                    | Off until you harden it                       | On from the start      |
+| What you need                 | Chrome on a computer, and Claude Pro or above | Node.js and a terminal |
+| What can act in your accounts | You, and Claude on the pages it opens         | Only you               |
+| Who types passwords and codes | You                                           | You                    |
+| What it costs                 | Your Claude plan                              | Nothing                |
 
-Letting an AI drive your browser is new, and it is fair to be careful with it. An AI can make mistakes, and a web page can try to mislead it. If your Cloudflare account already holds other sites, click Deploy yourself, or use a new account.
+Letting an AI drive your browser is new, and it is fair to be careful with it. An AI can make mistakes, and a web page can try to mislead it. If your Cloudflare account already holds other sites, use the command, or a new account.
