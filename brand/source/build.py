@@ -147,7 +147,7 @@ svg = write('favicon/icon-512.svg', big, (0, 0, 512, 512)); png(svg, 'favicon/ic
 s = 56 / 32; body = '<rect width="1200" height="630" fill="%s"/>' % INK
 body += P(mark_path('small', s, 80 + MARK_W * s / 2, 108), CORAL)
 td, _ = F800.text('Carapace', 44, 80 + MARK_W * s + 14, 108 + F800.cap * 44 / 2, TRACK); body += P(td, WHITE)
-for i, line in enumerate(('Talk to an LLM,', 'get a website')):
+for i, line in enumerate(('Talk to an agent.', 'Get a website')):
     td, _ = F800.text(line, 68, 80, 300 + i * 80, -0.035); body += P(td, WHITE)
 for i, line in enumerate(('The AI-native CMS.', 'No server. No database. No admin.')):
     td, _ = F500.text(line, 28, 80, 470 + i * 40, -0.01); body += P(td, SOFT)
