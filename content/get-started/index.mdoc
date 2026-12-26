@@ -1,11 +1,13 @@
 ---
 title: Get started
-description: Set up a Carapace website in four steps. One button puts it online, then your coding agent builds it, and you check each change before it goes live.
+description: Set up a Carapace website in four steps. One button puts it online, your coding agent builds it, and you check each change before it goes live.
 ---
 
 # Get started
 
-Put a site online with one button, then build it by asking your coding agent. It takes about ten minutes, and any agent that can make changes on GitHub will do.
+Put a site online with one button, then build it by asking your coding agent. It takes about ten minutes.
+
+These steps use GitHub and Cloudflare, because that is the path we have tested and both are free. Carapace itself needs neither. Any git host and any static host will do, and [Hosting](/docs/hosting/) has the others.
 
 ## Prompt for coding agents
 
@@ -27,9 +29,9 @@ My site is for:
 
 ## Before you start
 
-- **A GitHub account.** Free. Your site's files live here.
-- **A Cloudflare account.** Free. It puts your site online, and later it is where you add your own domain and visitor counts.
-- **A coding agent that can make changes on GitHub.** Claude Code, Codex, Copilot, Cursor, Gemini CLI or another. At most companies that is part of a paid plan. [No agent?](#no-agent) You can still change the site by hand.
+- **Somewhere to keep your site's files.** These steps use a GitHub account, which is free.
+- **Somewhere to host it.** These steps use a Cloudflare account, which is free. Later it is where you add your own domain and visitor counts.
+- **A coding agent that can change those files.** Claude Code, Codex, Copilot, Cursor, Gemini CLI or another. At most companies that is part of a paid plan. [No agent?](#no-agent) You can still change the site by hand.
 
 The form in step 1 lets you make both accounts along the way.
 
@@ -53,7 +55,7 @@ npm install
 npm run dev
 ```
 
-To put it online, push it to a repository on GitHub and import that repository in Cloudflare. The button does both for you, so use it unless you want the files on your computer first.
+To put it online, push it to a repository on any git host and connect that repository to your host. The button does both for you on GitHub and Cloudflare, so use it unless you want another host or the files on your computer first.
 {% /details %}
 
 {% details summary="Not comfortable with the form?" %}
@@ -101,5 +103,6 @@ You can change the site by hand, in GitHub's own editor. It is always free, and 
 
 ## More
 
+- Another host, or no GitHub? The "Prefer a terminal?" fold in step 1 copies the starter to your computer, and it goes wherever you push it. See [Hosting](/docs/hosting/).
 - Already have an Astro site? See [Existing Astro sites](/docs/existing-astro-sites/).
 - Which plans include what, and how the checks keep any agent inside the rules: [Any agent, or none](/docs/any-agent/).
