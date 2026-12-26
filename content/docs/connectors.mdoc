@@ -1,0 +1,34 @@
+---
+title: Recommended connectors
+description: Optional connectors (MCP servers) that let your coding agent see more of your site, such as its builds and what Google knows about it. None is needed to install or run Carapace.
+---
+
+# Recommended connectors
+
+A connector, also called an MCP server, lets your coding agent read from a service you use. None of these is needed. A Carapace site installs and runs with the agent's access to your repository alone.
+
+Add one when you want your agent to answer a question it can't answer from the files.
+
+## Your git host
+
+With GitHub's connector your agent can read pull requests, checks and comments, and so tell you why a check failed or where a preview is.
+
+- [GitHub's MCP server](https://github.com/github/github-mcp-server)
+
+Many agents already have this built in. If yours can open a pull request, you have what you need.
+
+## Your static host
+
+With Cloudflare's connector your agent can read your site's builds and deployments, and so tell you why a build failed.
+
+- [Cloudflare's MCP servers](https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/)
+
+{% callout type="warning" %}
+A connector that can change your host can put something live without a pull request, which goes around your site's protection. Give your agent read access where the connector lets you choose.
+{% /callout %}
+
+## What Google knows about your site
+
+[SiteSignals](https://sitesignals.app/) lets your agent answer questions like "which pages lost clicks this month?" from your own Google Search Console and Analytics data. It reads, and it runs in your own account. It is open source and made by the same developer as Carapace.
+
+- [SiteSignals](https://sitesignals.app/)
