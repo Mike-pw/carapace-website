@@ -555,3 +555,14 @@ details > .copy-code-holder:last-child > pre {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* A prompt to paste: long lines wrap, and the step numbers stand out. */
+pre.language-md {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.language-md .token.list {
+  color: #ff9d7a;
+  font-weight: 700;
+}
