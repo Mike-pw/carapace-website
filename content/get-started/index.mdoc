@@ -27,21 +27,11 @@ npm create carapace
 npm create carapace
 ```
 
-Choose **Recommended install** and give your site a name. It says what it is doing at each step, and tells you what to click before it opens a page.
+Choose **Recommended install** and name your site. It tells you what to click before it opens GitHub or Cloudflare, and ends with a prompt for your agent, copied to your clipboard.
 
-- **GitHub's sign-in**, if this terminal isn't signed in yet.
-- **Carapace Guard.** Choose "Only select repositories", pick your site, click Install.
-- **Cloudflare.** Click Continue with GitHub, pick your site, click Next, then Deploy.
+### 2. Paste the prompt into your agent
 
-It ends with a prompt for your agent, copied to your clipboard. Your agent tells you your site's address with its first change.
-
-### 2. Give your agent the repository
-
-- **Claude.** Open your new site and use the **Next: build your site with Claude** box on its first page.
-- **An agent in the cloud**, such as Codex or Copilot. Connect it to GitHub and choose only that repository.
-- **An agent on your computer**, such as Cursor or Gemini CLI. Clone the repository and open the folder.
-
-Paste the prompt and say what the site is for.
+Give your agent the new repository, paste the prompt, and say what the site is for.
 
 {% details summary="The agent says it can't save changes" %}
 It needs write access to that one repository. For Claude, open [Claude's page on GitHub](https://github.com/apps/claude/installations/new), choose "Only select repositories", and pick your site. For another agent, give its own GitHub connection access to the repository.
@@ -49,9 +39,7 @@ It needs write access to that one repository. For Claude, open [Claude's page on
 
 ### 3. Check the preview and merge
 
-Every pull request gets a preview link from Cloudflare. When it looks right, click Merge on GitHub. The change is live about a minute later.
-
-From then on, change the site the same way. Say what you want in plain words.
+Your agent opens a pull request with a preview link. When it looks right, click Merge on GitHub. The change is live about a minute later, and every later change goes the same way.
 
 ## Have your agent run it
 
