@@ -150,6 +150,18 @@ Run these on your own computer, with your own GitHub sign-in. You can also impor
 
 The agent that edits your content can't do this for you, and that is deliberate. When we tested Claude on the web, its GitHub app could read a repository's rules and couldn't write them, so it can't remove its own guardrails.
 
+### A site made with the easy install
+
+The [easy install](/get-started/with-claude/) copies the starter through Cloudflare's form, and the copy leaves three things behind.
+
+- **The rule on `main`.** Without it, a change can go live with no pull request and no preview.
+- **The check on every pull request.** Cloudflare's form drops that file when it copies.
+- **Carapace Guard**, which holds any change to code or settings until you approve it.
+
+`npx carapace harden` turns on the rule and Carapace Guard. The check is a file, `.github/workflows/check.yml`. Copy it from [the starter](https://github.com/Mike-pw/carapace-cms/blob/main/starter/.github/workflows/check.yml) into your repository, then run `npx carapace harden` once more so the rule asks for it.
+
+The surest way is to start again. Run `npm create carapace` from [Get started](/get-started/), then ask your agent to move your pages across. About ten minutes.
+
 {% callout type="note" %}
 `carapace harden`, the warning in `check`, the SVG check and the statement on the pull request are in Carapace 0.1.6. The starter's own check workflow and ruleset files follow it. Behaviours are planned for v0.2.
 {% /callout %}

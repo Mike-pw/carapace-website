@@ -8,7 +8,7 @@ description: The quickest way to try Carapace, with no terminal. Claude fills in
 No terminal. Claude fills in Cloudflare's form in your own browser, and you approve each step. About five minutes.
 
 {% callout type="warning" %}
-**Good for a proof of concept, not yet for a real site.** A site made this way has no protection on until you [harden it](#3-harden-it-before-its-a-real-site).
+**Good for a proof of concept, not yet for a real site.** A site made this way has no protection on until you [harden it](#3-harden-it).
 {% /callout %}
 
 ## Required
@@ -22,7 +22,7 @@ No terminal. Claude fills in Cloudflare's form in your own browser, and you appr
 
 ### 1. Add Claude to Chrome
 
-Click "Add to Chrome" on the Chrome Web Store, then sign in. Already have it? Skip this step.
+Click "Add to Chrome", then sign in. Already have it? Skip this step.
 
 {% stack direction="row" gap="sm" %}
 [Get Claude in Chrome](https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn)
@@ -30,19 +30,11 @@ Click "Add to Chrome" on the Chrome Web Store, then sign in. Already have it? Sk
 
 ### 2. Let Claude set it up
 
-This opens Claude with a short message already written. Press Enter to start. Claude shows a caution notice on any pre-written message, and that's normal.
+The button opens Claude with a message already written. Press Enter to start. Claude puts the site online, then asks what it is for and builds it in the same chat.
 
 {% callout type="warning" %}
-**You are about to let an AI drive your browser.** That is the fun part, and the part to take seriously. Claude works in your own Chrome, signed in as you, and you watch a website appear without touching the keyboard.
-
-- **What it does.** Fills in one Cloudflare form, and clicks Deploy after you say yes.
-- **What stays with you.** Every password and code. Never give one to Claude.
-- **Stay and watch.** An AI can make mistakes. To stop it, close the tab.
-
-This path is optional. The [main path](/get-started/) sets up the site with one command you run yourself, and no AI. Claude in Chrome is Anthropic's product, and Carapace never sees your accounts.
+**An AI will drive your browser, signed in as you.** Stay and watch. Never give it a password or a code. To stop it, close the tab. Carapace never sees your accounts.
 {% /callout %}
-
-Claude puts the site online first. Then it asks what your site is for and builds it in the same chat, when it is able to save changes to your new site. When it isn't, it helps you give it access on GitHub, or points you to the **Next: build your site with Claude** box on your new site.
 
 {% stack direction="row" gap="sm" %}
 [Set up my site with Claude](https://claude.ai/new?q=Help%20me%20set%20up%20a%20new%20website%20with%20Carapace.%0A%0A1.%20Open%20this%20page%20in%20a%20new%20tab%3A%0Ahttps%3A%2F%2Fdeploy.workers.cloudflare.com%2F%3Furl%3Dhttps%3A%2F%2Fgithub.com%2FMike-pw%2Fcarapace-cms%2Ftree%2Fmain%2Fstarter%0A%0A2.%20Ask%20me%20in%20as%20few%20questions%20as%20you%20can%3A%20which%20Cloudflare%20and%20GitHub%20accounts%2C%20private%20or%20public%2C%20and%20the%20site%27s%20name.%20Skip%20any%20question%20with%20only%20one%20possible%20answer.%20Keep%20every%20other%20field%20as%20it%20is.%20I%27ll%20sign%20in%20and%20enter%20any%20codes%20myself.%0A%0A3.%20Show%20me%20a%20one-line%20summary%20and%20click%20Deploy%20when%20I%20say%20yes.%20The%20first%20build%20takes%20about%20a%20minute.%20One%20failed%20%22Uploading%20template%22%20row%20is%20normal.%0A%0A4.%20When%20my%20site%20is%20live%2C%20tell%20me%20its%20address%20%28the%20Domains%20tab%20shows%20it%29.%20Then%20check%20whether%20you%20can%20clone%20and%20push%20to%20my%20new%20repository%20from%20this%20chat.%20Don%27t%20use%20the%20browser%20for%20this.%0A%0A5.%20If%20you%20can%2C%20stay%20in%20this%20chat.%20Ask%20me%20what%20the%20site%20is%20for%2C%20with%20a%20few%20example%20kinds%20of%20site%20to%20pick%20from%2C%20then%20follow%20the%20build-site%20instructions%20in%20the%20repository.%20If%20you%20can%27t%20run%20the%20build%2C%20tell%20me%20before%20changing%20anything.%0A%0A6.%20If%20you%20can%27t%20push%2C%20help%20me%20give%20Claude%20access%20on%20this%20page%3A%0Ahttps%3A%2F%2Fgithub.com%2Fapps%2Fclaude%2Finstallations%2Fnew%0AI%27ll%20choose%20%22Only%20select%20repositories%22%20and%20pick%20the%20new%20site%27s%20repository.%20Then%20check%20again.%20Only%20if%20it%20still%20doesn%27t%20work%2C%20tell%20me%20to%20use%20the%20%22Next%3A%20build%20your%20site%20with%20Claude%22%20box%20on%20my%20site.%0A%0A7.%20Show%20me%20a%20preview%20before%20anything%20goes%20live.%20I%27ll%20click%20Merge%20myself.)
@@ -73,25 +65,16 @@ I'll choose "Only select repositories" and pick the new site's repository. Then 
 ```
 {% /details %}
 
-### 3. Harden it before it's a real site
+### 3. Harden it
 
-The easy install copies the starter, and a copy leaves three things behind.
-
-- **The rule on your main branch.** Without it, a change can go live with no pull request and no preview.
-- **The check on every pull request.** Cloudflare's form drops that file when it copies.
-- **Carapace Guard**, which holds any change to code or settings until you approve it.
-
-There are two ways to get them.
-
-1. **Start again with the command.** Run `npm create carapace` from [Get started](/get-started/), then ask your agent to move your pages across. This is the surest way, and it takes about ten minutes.
-1. **Harden the site you have.** On a computer with [Node.js](https://nodejs.org) and GitHub's [gh](https://cli.github.com), clone your repository and run this in its folder.
+A site made this way is a copy of the starter, and a copy has no protection. A change can go live with no pull request and no approval. On a computer with [Node.js](https://nodejs.org) and GitHub's [gh](https://cli.github.com), clone your repository and run this in its folder.
 
 ```sh
 npm install
 npx carapace harden
 ```
 
-That turns on the rule and Carapace Guard. The check on every pull request is a file, `.github/workflows/check.yml`. Copy it from [the starter](https://github.com/Mike-pw/carapace-cms/blob/main/starter/.github/workflows/check.yml) into your repository, then run `npx carapace harden` once more so the rule asks for it.
+[What that turns on, and the one file to copy](/docs/security-model/#a-site-made-with-the-easy-install).
 
 ## Other ways to install
 

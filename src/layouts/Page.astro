@@ -23,7 +23,9 @@ const path = Astro.url.pathname;
 const section = page.id === 'index' ? 'home' : page.id.split('/')[0];
 const isDoc = section === 'docs';
 const isPost = section === 'blog' && page.id !== 'blog/index' && page.id !== 'blog';
-const toc = isDoc || isPost ? headings.filter((h) => h.depth === 2) : [];
+// The three install pages share one format, and a list of their headings beside them.
+const isInstall = section === 'get-started';
+const toc = isDoc || isPost || isInstall ? headings.filter((h) => h.depth === 2) : [];
 const day = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 // The one address search engines should list for this page.
 const canonical = new URL(path, Astro.site).href;
@@ -90,7 +92,7 @@ const shareImage = new URL('/share-image-1200x630.png', Astro.site).href;
             </nav>
           ) : <div class="toc"></div>}
         </div>
-      ) : isPost ? (
+      ) : isPost || isInstall ? (
         <div class="wrap post-shell">
           <main id="content" class="prose">
             {date && (
