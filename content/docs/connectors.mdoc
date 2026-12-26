@@ -9,19 +9,27 @@ A connector, also called an MCP server, lets your coding agent read from a servi
 
 Add one when you want your agent to answer a question it can't answer from the files.
 
+## What your agent needs
+
+- **Required:** write access to your site's repository.
+- **Strongly recommended:** network access to `workers.dev`, so your agent can open the preview and look at its own work. Some agents run in a sandbox that blocks it until you allow that domain.
+- **Optional:** the connectors below.
+
 ## Your git host
 
 With GitHub's connector your agent can read pull requests, checks and comments, and so tell you why a check failed or where a preview is.
 
 - [GitHub's MCP server](https://github.com/github/github-mcp-server)
 
-Many agents already have this built in. If yours can open a pull request, you have what you need.
+Most agents don't need it. If yours can open a pull request, you have what you need.
 
 ## Your static host
 
 With Cloudflare's connector your agent can read your site's builds and deployments, and so tell you why a build failed.
 
 - [Cloudflare's MCP servers](https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/)
+
+The one to connect is `https://mcp.cloudflare.com/mcp`. Cloudflare's older, per-product servers are being retired in its favour.
 
 {% callout type="warning" %}
 A connector that can change your host can put something live without a pull request, which goes around your site's protection. Give your agent read access where the connector lets you choose.
