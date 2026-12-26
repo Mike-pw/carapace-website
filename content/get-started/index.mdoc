@@ -32,11 +32,15 @@ My site is for:
 - **A git host**, for your site's files. Any will do. The steps below use GitHub, which is free.
 - **A static host**, to put the site online. Any will do. The steps below use Cloudflare, which is free.
 - **A coding agent that can change the files in your repository.** Claude Code, Codex, Copilot, Cursor, Gemini CLI or another. At most companies that is part of a paid plan. [No agent?](#no-agent) You can still change the site by hand.
-- **Node.js 22 or later**, only if you work on your own computer. The button in step 1 needs nothing installed.
+- **Node.js 22 or later**, for the terminal commands. The button in step 1 needs nothing installed.
 
 The form in step 1 lets you make a GitHub and a Cloudflare account along the way.
 
 ## 1. Create your site
+
+Pick one. Both give you the same site.
+
+### With one button
 
 Click the button, change the name if you like, and click Deploy. Leave the rest as it is. The first build takes about a minute.
 
@@ -46,8 +50,9 @@ Click the button, change the name if you like, and click Deploy. Leave the rest 
 
 You now have a live website at its own address, and your own copy of its files in your GitHub account. No AI takes part in this step, and Carapace never has access to either account.
 
-{% details summary="Prefer a terminal?" %}
-This copies the same starter to your computer, with Node 22 or later.
+### From a terminal
+
+Copy the starter to your computer and see it run.
 
 ```sh
 npm create astro@latest my-site -- --template Mike-pw/carapace-cms/starter
@@ -56,11 +61,16 @@ npm install
 npm run dev
 ```
 
-To put it online, push it to a repository on any git host and connect that repository to your host. The button does both for you on GitHub and Cloudflare, so use it unless you want another host or the files on your computer first.
-{% /details %}
+Check it the way your agent will.
 
-{% details summary="Not comfortable with the form?" %}
-Claude can fill it in for you, in your own browser. That needs Chrome on a computer and a paid Claude plan, and it lets an AI work in your browser. See [Let Claude do the clicks](/get-started/with-claude/).
+```sh
+npm run check
+```
+
+Then put it online. Push the folder to a repository on your git host, and connect that repository to your static host so every pull request gets a preview. [Hosting](/docs/hosting/) has the settings for each host.
+
+{% details summary="Not comfortable with either?" %}
+Claude can fill in the button's form for you, in your own browser. That needs Chrome on a computer and a paid Claude plan, and it lets an AI work in your browser. See [Let Claude do the clicks](/get-started/with-claude/).
 {% /details %}
 
 ## 2. Give your agent the repository
@@ -104,6 +114,6 @@ You can change the site by hand, in GitHub's own editor. It is always free, and 
 
 ## More
 
-- Another host, or no GitHub? The "Prefer a terminal?" fold in step 1 copies the starter to your computer, and it goes wherever you push it. See [Hosting](/docs/hosting/).
+- Another host, or no GitHub? Use "From a terminal" in step 1. The site goes wherever you push it. See [Hosting](/docs/hosting/).
 - Already have an Astro site? See [Existing Astro sites](/docs/existing-astro-sites/).
 - Which plans include what, and how the checks keep any agent inside the rules: [Any agent, or none](/docs/any-agent/).
