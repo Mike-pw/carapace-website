@@ -1,29 +1,32 @@
 ---
 title: Get started
-description: Set up a Carapace website in four steps. One button puts it online, your coding agent builds it, and you check each change before it goes live.
+description: Set up a Carapace website with one command. It makes your site, puts it on GitHub with its rules on, and opens Cloudflare so it goes live. Then your coding agent builds it.
 ---
 
 # Get started
 
-Put a site online with one button, then build it by asking your coding agent. It takes about ten minutes.
+One command makes your site, puts it on GitHub with its rules on, and opens Cloudflare so it goes live. Then you build it by asking your coding agent. It takes about ten minutes.
 
-These steps use GitHub and Cloudflare, because that is the path we have tested and both are free. Carapace itself needs neither. Any git host and any static host will do, and [Hosting](/docs/hosting/) has the others.
+```sh
+npm create carapace
+```
 
 ## Prompt for coding agents
 
-The easy way. Give this to your agent and it takes you through the steps below, on GitHub and Cloudflare. Finish the last line first.
+Prefer to have your agent take you through it? Give it this. Any coding agent that can run a terminal command will do. Finish the last line first.
 
 ```text
 Help me set up a Carapace website, then build it.
 
-1. If I don't have a site yet, give me this link and wait:
-   https://deploy.workers.cloudflare.com/?url=https://github.com/Mike-pw/carapace-cms/tree/main/starter
-   I click Deploy myself. It makes a new repository in my
-   GitHub account. Don't sign in or make accounts for me,
-   and don't use a repository I haven't named.
-2. When I give you the new repository, open it. Read
-   AGENTS.md first and follow the build-site instructions in it.
-3. Open a pull request for each change, tell me where the
+1. Ask me for a name for the site. Then run:
+   npm create carapace <name> -- --yes
+   If it says something is missing, tell me the command it
+   gives and wait. Don't sign in or make accounts for me.
+2. It ends with a few clicks on Cloudflare. Walk me through
+   them. I do the clicks myself.
+3. Open the new repository. Read AGENTS.md first and follow
+   the build-site instructions in it.
+4. Open a pull request for each change, tell me where the
    preview is, and leave the merge to me.
 
 My site is for:
@@ -31,49 +34,40 @@ My site is for:
 
 ## Required
 
-- **A git host**, for your site's files. Any will do. The steps below use GitHub, which is free.
-- **A static host**, to put the site online. Any will do. The steps below use Cloudflare, which is free.
-- **A coding agent that can change the files in your repository.** Claude Code, Codex, Copilot, Cursor, Gemini CLI or another. At most companies that is part of a paid plan. [No agent?](#no-agent) You can still change the site by hand.
-- **Node.js 22 or later**, for the terminal commands. The button in step 1 needs nothing installed.
+- [Node.js](https://nodejs.org) 22 or later. It brings `npm`, which runs the command.
+- A terminal. Terminal on a Mac, PowerShell on Windows.
+- A [GitHub](https://github.com/signup) account, for your site's files. Free.
+- A [Cloudflare](https://dash.cloudflare.com/sign-up) account, to put the site online. Free.
+- A coding agent that can change the files in your repository. Claude Code, Codex, Copilot, Cursor, Gemini CLI or another. [No agent?](#no-agent) You can still change the site by hand.
 
-The form in step 1 lets you make a GitHub and a Cloudflare account along the way.
+The command also uses [git](https://git-scm.com/downloads) and GitHub's own tool, [gh](https://cli.github.com). If either is missing, it says what it is and offers to install it.
 
 ## 1. Create your site
 
-Pick one. Both give you the same site.
-
-### With one button
-
-Click the button, change the name if you like, and click Deploy. Leave the rest as it is. The first build takes about a minute.
-
-{% stack direction="row" gap="sm" %}
-[Deploy to Cloudflare](https://deploy.workers.cloudflare.com/?url=https://github.com/Mike-pw/carapace-cms/tree/main/starter)
-{% /stack %}
-
-You now have a live website at its own address, and your own copy of its files in your GitHub account. No AI takes part in this step, and Carapace never has access to either account.
-
-### From a terminal
-
-Copy the starter to your computer and see it run.
+Open a terminal and run the command.
 
 ```sh
-npm create astro@latest my-site -- --template Mike-pw/carapace-cms/starter
-cd my-site
-npm install
-npm run dev
+npm create carapace
 ```
 
-Check it the way your agent will.
+It asks for an installation type and a name. Choose Full install. It then works through four steps and says each one as it goes.
 
-```sh
-npm run check
-```
+1. **Makes your site** in a folder with that name.
+1. **Puts it on GitHub**, in a new repository in your account.
+1. **Turns on the rules**, so every change is checked before it goes live.
+1. **Opens Cloudflare**, where you connect the repository.
 
-Then put it online. Push the folder to a repository on your git host, and connect that repository to your static host so every pull request gets a preview. [Hosting](/docs/hosting/) has the settings for each host.
+Your browser opens up to three times along the way. Each time, the command first says what to click and waits for you to press Enter.
 
-{% details summary="Not comfortable with either?" %}
-Claude can fill in the button's form for you, in your own browser. That needs Chrome on a computer and a paid Claude plan, and it lets an AI work in your browser. See [Let Claude do the clicks](/get-started/with-claude/).
-{% /details %}
+- **GitHub's sign-in**, if this terminal isn't signed in yet.
+- **Carapace Guard's install page.** Choose "Only select repositories", pick your site and click Install. [What the guard does](/docs/guard/).
+- **Cloudflare.** Click Continue with GitHub, pick your site, click Next, then Deploy. Leave every setting as it is.
+
+The first build takes about a minute. You then have a live website at its own address, and its files in your GitHub account. Carapace never has access to either account.
+
+{% callout type="note" %}
+We have run the command on a Mac. Windows and Linux are not run yet.
+{% /callout %}
 
 ## 2. Give your agent the repository
 
@@ -89,7 +83,7 @@ It needs write access to that one repository. For Claude, open [Claude's page on
 
 ## 3. Ask for your site
 
-Paste the prompt from the top of this page and say what the site is for. The agent reads the site's rules, asks you a few questions, builds your pages and opens a pull request.
+Tell your agent to read `AGENTS.md` in the repository and say what the site is for. The command ends with a prompt you can paste. The agent reads the site's rules, asks you a few questions, builds your pages and opens a pull request.
 
 From then on, change the site the same way. Say what you want in plain words.
 
@@ -116,6 +110,10 @@ You can change the site by hand, in GitHub's own editor. It is always free, and 
 
 ## More
 
-- Another host, or no GitHub? Use "From a terminal" in step 1. The site goes wherever you push it. See [Hosting](/docs/hosting/).
+- Another host, or no GitHub? Choose Local only, or run `npm create carapace my-site -- --local`. It makes the folder and stops, and where it goes is yours to set up. See [Hosting](/docs/hosting/).
 - Already have an Astro site? See [Existing Astro sites](/docs/existing-astro-sites/).
 - Which plans include what, and how the checks keep any agent inside the rules: [Any agent, or none](/docs/any-agent/).
+
+## Comfortable letting Claude run your browser?
+
+[Easy install with Claude](/get-started/with-claude/) sets a site up with no terminal. Paid Claude plans only. It is a quick way to try Carapace, and the site needs hardening before it is a real one.
