@@ -1,0 +1,86 @@
+---
+title: Another git host
+description: Running a Carapace site on GitLab, Bitbucket or a git host of your own. What works the same, what you set up yourself, and what needs GitHub.
+---
+
+# Another git host
+
+Carapace needs git, not GitHub. The pages, the checks and the build work the same on any git host. GitHub is the one we test, and two parts of the protection are built for it.
+
+{% callout type="note" %}
+We have run Carapace from start to finish on GitHub only. The steps on this page come from each part's design and from GitLab's own docs, and nobody has followed them end to end yet. Tell us what you find in [an issue](https://github.com/Mike-pw/carapace-cms/issues).
+{% /callout %}
+
+## What works the same
+
+- Your content, the block rules and `carapace check`.
+- The build, and any static host that can read your repository.
+- An agent that can push a branch and open a merge request on your host.
+
+## What needs GitHub
+
+| Part                              | On GitHub                         | On another host                                       |
+| --------------------------------- | --------------------------------- | ----------------------------------------------------- |
+| Carapace Guard                    | A GitHub app                      | Not available. The guard reads GitHub's pull requests |
+| `npx carapace harden`             | Turns on the branch rules for you | Set the rules by hand, as below                       |
+| The check on every pull request   | `.github/workflows/check.yml`     | A job of your own that runs the same command          |
+| The statement on the pull request | Written as a comment              | Written to a file, which your job can post or keep    |
+
+So on another host you have the checks and a rule you set yourself. That stops a mistake. Nothing outside the repository holds a change the way the guard does.
+
+## Required
+
+- [Node.js](https://nodejs.org) 22 or later
+- A git host with merge requests, protected branches and a CI runner
+- A static host that can build from that git host
+
+## Steps
+
+### 1. Make the site and push it
+
+Follow the [manual install](/get-started/manual/) as far as step 4. It makes the folder, pushes it to your host and connects the static host.
+
+### 2. Run the check on every merge request
+
+The job needs three things: install with scripts off, list the files the change touches, and run `carapace check` with that list. On GitLab that is a `.gitlab-ci.yml` like this one.
+
+```yaml
+check:
+  image: node:22
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  variables:
+    GIT_DEPTH: 0
+  script:
+    - npm ci --no-audit --no-fund --ignore-scripts
+    - git diff --name-only "$CI_MERGE_REQUEST_DIFF_BASE_SHA" HEAD > changed.txt
+    - npx carapace check --changed changed.txt --statement statement.md
+  artifacts:
+    when: always
+    paths:
+      - statement.md
+```
+
+The statement lands in `statement.md` as Markdown. It says what the change touches outside content and what the checks found.
+
+On any other CI, the same three commands are the whole job.
+
+### 3. Protect the main branch
+
+Set two rules on your host, so that a change can't reach `main` without the check.
+
+1. Nobody pushes to `main`. Every change arrives as a merge request.
+1. A merge request can't merge until its pipeline passes.
+
+On GitLab these are **Settings**, **Repository**, **Protected branches**, with **Allowed to push and merge** set to **No one**, and **Settings**, **Merge requests**, **Pipelines must succeed**.
+
+### 4. Give your agent the least access that works
+
+An agent needs to push a branch and open a merge request. It doesn't need to change the project's settings. Give it a role or a token that can do the first and not the second, so it can't turn your rules off.
+
+## What you take on
+
+- **The rules are yours to keep.** Anyone who can change the project's settings can remove them, and nothing will tell you.
+- **The check runs from the change's own copy.** A change that edits the CI file is judged by its edited copy. On GitHub the guard closes that. Here, read any change to the CI file yourself before you merge it.
+
+[The security model](/docs/security-model/) says what each layer stops.

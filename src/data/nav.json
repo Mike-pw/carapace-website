@@ -12,7 +12,10 @@
     { "label": "Hosting", "href": "/docs/hosting/" },
     { "label": "Existing Astro sites", "href": "/docs/existing-astro-sites/" },
     { "label": "Moving from another CMS", "href": "/docs/moving-from-another-cms/" },
-    { "label": "Troubleshooting", "href": "/docs/troubleshooting/" }
+    { "label": "Troubleshooting", "href": "/docs/troubleshooting/" },
+    { "label": "For developers", "href": "/docs/developers/" },
+    { "label": "Another git host", "href": "/docs/other-git-hosts/" },
+    { "label": "Hosting the guard yourself", "href": "/docs/self-hosting-the-guard/" }
   ],
   "github": "https://github.com/Mike-pw/carapace-cms"
 }
