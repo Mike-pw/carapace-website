@@ -524,13 +524,15 @@ details > .copy-code-holder:last-child > pre {
   padding: 0;
   border: 0;
   border-radius: var(--radius-sm);
-  background: transparent;
+  /* The band's own colour, so a long line that scrolls sideways passes under the button and not through it. */
+  background: var(--band);
+  box-shadow: -0.5rem 0 0.5rem var(--band);
   color: var(--code-text);
   cursor: pointer;
 }
 
 .copy-code:hover {
-  background: rgb(255 255 255 / 0.12);
+  background: color-mix(in srgb, var(--band), #fff 14%);
 }
 
 .copy-code:focus-visible {
@@ -559,7 +561,8 @@ details > .copy-code-holder:last-child > pre {
   white-space: nowrap;
 }
 
-/* A prompt to paste: long lines wrap, and the step numbers stand out. */
+/* A prompt to paste and a tool's printed output: long lines wrap. Code keeps its lines and scrolls. */
+pre.language-text,
 pre.language-md {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
