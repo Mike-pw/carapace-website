@@ -6,6 +6,7 @@
     { "label": "Blocks", "href": "/docs/blocks/" },
     { "label": "Plugins", "href": "/docs/plugins/" },
     { "label": "Security model", "href": "/docs/security-model/" },
+    { "label": "Carapace Guard", "href": "/docs/guard/" },
     { "label": "Any agent, or none", "href": "/docs/any-agent/" },
     { "label": "Recommended connectors", "href": "/docs/connectors/" },
     { "label": "Hosting", "href": "/docs/hosting/" },
