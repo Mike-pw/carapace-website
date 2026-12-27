@@ -1,11 +1,11 @@
 ---
 title: The Carapace guard
-description: An optional GitHub app that lets a content-only change through and holds everything else until you sign in and approve it. What it does, how to turn it on, and what it can't stop.
+description: An optional GitHub app that lets a content-only change through, asks you about your site's own code, and refuses a change to Carapace's core. How to turn it on, and what it can't stop.
 ---
 
 # The Carapace guard
 
-The guard is a GitHub app. It is optional, and `npm create carapace` turns it on unless you say no. It lets a change through by itself when it only touches your site's content, and holds anything else until you sign in and approve it. It is free, and it is never turned on for you.
+The guard is a GitHub app. It is optional, and `npm create carapace` turns it on unless you say no. It lets a change through by itself when it only touches your site's content. It asks you about a change to your site's own code or settings. It refuses a change to Carapace's core. It is free, and it is never turned on for you.
 
 {% callout type="note" %}
 The guard is new. It has been run from start to finish on one test site, in Chrome, on 25 December 2026. The command on this page needs Carapace 0.1.7 or later.
@@ -18,18 +18,34 @@ Carapace's own checks run inside your repository, from the same files an agent c
 The guard sits outside your repository, where no change can reach it. That makes it the hard stop.
 
 - **The checks** catch a broken page, a tag that isn't allowed, or code in content. They need no setup.
-- **The guard** makes sure that anything other than content waits for you.
+- **The guard** makes sure that anything other than content waits for you, and that the checks themselves can't be changed.
 
-## What passes and what is held
+## The three answers
 
-A change passes by itself only when every file in it is inside `content/` and is a page (`.mdoc`) or a picture (`.png`, `.jpg`, `.webp`, `.avif` or `.gif`).
+The guard reads the list of files a change touches, and gives one of three answers.
 
-Everything else is held. That covers your site's code and settings, the checks, what the site installs, and the instructions agents read. Two files inside `content/` are held too.
+| Answer            | For a change that touches                                                                                              | What happens                                |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| **Passed**        | Only pages and pictures in `content/`, and the two lists of old addresses                                              | It can be merged. Nobody is asked.          |
+| **Needs your OK** | Your site's own files: styles, the layout, settings, blocks of your own, the menu, what the site installs              | It waits for you. One button approves it.   |
+| **Not allowed**   | Carapace's core: the checks, the build's config, the security headers, the instructions agents read, a file of secrets | It can't be merged, and there is no button. |
+
+A change takes the strictest answer among its files. So one core file in a change of fifty pages makes the whole change "Not allowed", until that file is taken out.
+
+**Passed** covers a page (`.mdoc`) or a picture (`.png`, `.jpg`, `.webp`, `.avif` or `.gif`) inside `content/`, and `content/redirects.json` and `content/addresses.txt`, which the check reads line by line.
+
+**Needs your OK** is not a refusal. The change is still there, with its preview, waiting for you. Two files inside `content/` are here too.
 
 - **`content/site.json`**, because it sets your site's name, address and menu. So the first change to a new site, which names it, waits for your approval.
 - **An `.svg` image**, because that kind of file can carry a script.
 
-Held is not refused. The change is still there, with its preview, waiting for you.
+**Not allowed** has no button on purpose. These files are what makes the other two answers true, and an approval nobody can judge is not protection. The check says where the change belongs instead. If you mean to leave Carapace's protection, you can turn the guard's rule off yourself, on your repository's Rules page.
+
+### A change to what the site installs
+
+A new package is other people's code, so it gets one more step. Carapace's own check reads every package the change would install, before installing any. It refuses a package the change asks for that was published in the last 14 days, a package whose contents don't match what npm published, and a change to the site's build commands.
+
+The guard waits for that result. If the check passed, you get the button. If it refused the packages, there is no button, and the check's comment says which package and why.
 
 ## Required
 
@@ -67,15 +83,15 @@ No terminal? You can do both steps by hand.
 
 Install the app before the rule. With the rule on and no app, no change can merge. The command gets this order right for you.
 
-## Approving a held change
+## Approving a change
 
-1. On the pull request, the `carapace-guard` check says **Held for the owner**. Open it and click **Open the page to approve**. GitHub signs you in on the way, and asks nothing if you are signed in already.
-1. The page shows which files are held. Click **Approve this change**.
+1. On the pull request, the `carapace-guard` check says **Needs your OK**. Open it and click **Open the page to approve**. GitHub signs you in on the way, and asks nothing if you are signed in already.
+1. The page shows which files the change touches, what each kind decides, and what to look at in the preview first. Click **Approve this change**.
 1. You are back on the pull request. Merge it when you are ready.
 
 Opening the link approves nothing. The approval is the button, on the page that lists the files, so a link someone hands you can't approve a change you haven't seen.
 
-Your approval is for that exact version of the change. If the change is edited afterwards, it is held again.
+Your approval is for that exact version of the change. If the change is edited afterwards, it waits for you again.
 
 Only someone who can change the repository can approve. The check and the page both tell an AI agent to stop and hand it to you.
 
@@ -83,11 +99,11 @@ Only someone who can change the repository can approve. The check and the page b
 
 - **An agent driving your own signed-in browser.** It can click anything you can, Approve included, and no website can tell it from you. Run a browser agent in a browser profile that isn't signed in to GitHub as the site's owner.
 - **You.** You can approve anything, turn the rule off or uninstall the app. The guard protects you from an agent's mistakes, not from your own decisions.
-- **The preview build.** Your host builds a preview of every change before you approve it, so that you can look at it. That build runs the change's own code. On Cloudflare, we measured that it runs with a token that is allowed to deploy. So the guard holds the merge, and it doesn't hold what a change's code does while its preview is being built. An honest mistake won't touch that token. A change written to go after it could.
+- **The preview build.** Your host builds a preview of every change before you approve it, so that you can look at it. That build runs the change's own code. On Cloudflare, we measured that it runs with a token that is allowed to deploy. So the guard stops the merge, and it doesn't stop what a change's code does while its preview is being built. An honest mistake won't touch that token. A change written to go after it could.
 
 ### If you want the preview build closed too
 
-You can turn preview builds off. In Cloudflare, open your site's Worker, then **Settings**, then **Build**, then **Branch control**, and untick **Enable Preview Builds**. A held change then runs nowhere until you merge it. The cost is real: you lose the preview, which is how you see a change before saying yes. We don’t have a way to keep both yet.
+You can turn preview builds off. In Cloudflare, open your site's Worker, then **Settings**, then **Build**, then **Branch control**, and untick **Enable Preview Builds**. A change that waits for you then runs nowhere until you merge it. The cost is real: you lose the preview, which is how you see a change before saying yes. We don’t have a way to keep both yet.
 
 ## What we tested
 
@@ -104,7 +120,7 @@ Still to do: Safari and Firefox, a private repository, and an agent that is told
 
 ## What it sees and keeps
 
-It reads the list of changed file paths, never what is in the files. It keeps nothing, and it has no database. [Privacy](/privacy/) has the whole list.
+It reads the list of changed file paths, never what is in the files. For a change to what the site installs, it also reads whether Carapace's own check passed. It keeps nothing, and it has no database. [Privacy](/privacy/) has the whole list.
 
 ## Turning it off
 
