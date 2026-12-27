@@ -5,10 +5,10 @@ description: An optional GitHub app that lets a content-only change through and 
 
 # The Carapace guard
 
-The guard is an optional GitHub app, and we recommend it. It lets a change through by itself when it only touches your site's content, and holds anything else until you sign in and approve it. It is free, and it is never turned on for you.
+The guard is a GitHub app. It is optional, and `npm create carapace` turns it on unless you say no. It lets a change through by itself when it only touches your site's content, and holds anything else until you sign in and approve it. It is free, and it is never turned on for you.
 
 {% callout type="note" %}
-The guard is new. It has been run from start to finish on one test site, in Chrome, on 25 December 2026. The command on this page needs Carapace 0.1.6 or later.
+The guard is new. It has been run from start to finish on one test site, in Chrome, on 25 December 2026. The command on this page needs Carapace 0.1.7 or later.
 {% /callout %}
 
 ## Why it exists
@@ -38,30 +38,34 @@ Held is not refused. The change is still there, with its preview, waiting for yo
 
 ## Turn it on
 
-### 1. Install the app
-
-Open [github.com/apps/carapace-guard](https://github.com/apps/carapace-guard/installations/new), choose **Only select repositories**, pick your site and click **Install**.
-
-Do this yourself. Don't ask an agent to click it for you.
-
-### 2. Turn the rule on
-
-The app alone only reports. The rule is what makes GitHub wait for it. In a terminal on your own computer, in your site's folder, run this.
+A site made with the recommended install, `npm create carapace`, has the guard on already unless you said no to it. For any other site, run one command in a terminal on your own computer, in your site's folder.
 
 ```sh
-npx carapace harden --guard
+npx carapace harden
 ```
 
-It uses your own GitHub sign-in, through GitHub's `gh` command. Run it twice and the second time it says the rule is already on.
+It does three things, with your own GitHub sign-in through GitHub's `gh` command.
 
-No terminal? You can import the rule by hand.
+1. It turns on the rule for your main branch, so every change arrives as a pull request.
+1. It opens the guard's install page. Choose your site and click **Install**. Do this yourself, and don't ask an agent to click it for you.
+1. It waits for the install, then turns on the guard's rule.
 
-1. Download [guard.json](https://github.com/Mike-pw/carapace-cms/blob/main/docs/drafts/step-14c/guard.json) with the download button at the top right of the file.
+Run it again any time. It says what is already on and changes nothing.
+
+### Other ways
+
+- **The guard's rule alone.** `npx carapace harden --guard`
+- **The rule for main alone, with no guard.** `npx carapace harden --no-guard`
+
+No terminal? You can do both steps by hand.
+
+1. Open [github.com/apps/carapace-guard](https://github.com/apps/carapace-guard/installations/new), choose **Only select repositories**, pick your site and click **Install**.
+1. Download [guard.json](https://github.com/Mike-pw/carapace-cms/blob/main/starter/.github/rulesets/guard.json) with the download button at the top right of the file.
 1. On your site's repository, open **Settings**, then **Rules**, then **Rulesets**.
 1. Click **New ruleset**, then **Import a ruleset**, and pick the file.
 1. GitHub shows a long form, already filled in. Change nothing, scroll to the bottom and click **Create**.
 
-Install the app before the rule. With the rule on and no app, no change can merge.
+Install the app before the rule. With the rule on and no app, no change can merge. The command gets this order right for you.
 
 ## Approving a held change
 

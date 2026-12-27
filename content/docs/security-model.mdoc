@@ -142,11 +142,12 @@ The line that holds without any promise is the one between content and code: con
 You turn the rule and the guard on yourself, because nothing in a repository can. Both need a public repository, or a paid GitHub plan for a private one. A private repository on a free plan has the build gate alone.
 
 ```sh
-npx carapace harden          # the rule on main
-npx carapace harden --guard  # the guard's rule, after you install the app
+npx carapace harden
 ```
 
-Run these on your own computer, with your own GitHub sign-in. You can also import each rule by hand on your repository's Rules page. Until a rule is on, `check` warns in CI with the link.
+It turns on the rule for `main`, opens the guard's install page, and turns on the guard's rule once the app is installed. `npx carapace harden --no-guard` turns on the rule for `main` alone. A site made with the recommended install, `npm create carapace`, has both on already.
+
+Run it on your own computer, with your own GitHub sign-in. You can also import each rule by hand on your repository's Rules page. Until a rule is on, `check` warns in CI with the link.
 
 The agent that edits your content can't do this for you, and that is deliberate. When we tested Claude on the web, its GitHub app could read a repository's rules and couldn't write them, so it can't remove its own guardrails.
 
