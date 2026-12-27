@@ -65,14 +65,15 @@ Install the app before the rule. With the rule on and no app, no change can merg
 
 ## Approving a held change
 
-1. On the pull request, the `carapace-guard` check says **Held for the owner**. Open it and click **Open the page to approve**.
-1. Sign in with GitHub. The page shows which files are held.
-1. Click **Approve this change**.
-1. Click **Back to the pull request**, and merge it when you are ready.
+1. On the pull request, the `carapace-guard` check says **Held for the owner**. Open it and click **Open the page to approve**. GitHub signs you in on the way, and asks nothing if you are signed in already.
+1. The page shows which files are held. Click **Approve this change**.
+1. You are back on the pull request. Merge it when you are ready.
+
+Opening the link approves nothing. The approval is the button, on the page that lists the files, so a link someone hands you can't approve a change you haven't seen.
 
 Your approval is for that exact version of the change. If the change is edited afterwards, it is held again.
 
-Only someone who can change the repository can approve. The page tells an AI agent to stop and hand it to you.
+Only someone who can change the repository can approve. The check and the page both tell an AI agent to stop and hand it to you.
 
 ## What it can't stop
 
