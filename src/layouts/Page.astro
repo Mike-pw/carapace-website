@@ -11,6 +11,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import CopyCode from '../behaviours/CopyCode.astro';
 import nav from '../data/nav.json';
+import site from '../../content/site.json';
 
 // The Carapace version this site is built on, read from the installed package at build time.
 const carapaceVersion = JSON.parse(
@@ -133,10 +134,9 @@ const shareImage = new URL('/share-image-1200x630.png', Astro.site).href;
       </div>
       <ul class="footer-links">
         <li><a href="/get-started/">Get started</a></li>
-        <li><a href="/docs/">Docs</a></li>
+        {/* The whole menu, in its own order. The header hides it on a phone, so this is how a phone reaches it. */}
+        {site.nav.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
         <li><a href="/docs/how-it-works/">How it works</a></li>
-        <li><a href="/blog/">Blog</a></li>
-        <li><a href="/compare/">Compare</a></li>
         <li><a href={nav.github}>GitHub</a></li>
         <li><a href="/privacy/">Privacy</a></li>
       </ul>
