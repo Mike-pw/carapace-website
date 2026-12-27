@@ -1,0 +1,112 @@
+---
+title: For developers
+description: A Carapace site by hand. The files, the commands, the options in the config, how to update, and what runs in CI.
+---
+
+# For developers
+
+A Carapace site is an ordinary Astro project with one integration. You can work on it with an agent, by hand, or both. This page is the reference for doing it by hand.
+
+## Required
+
+- [Node.js](https://nodejs.org) 22 or later
+- git
+- For `carapace harden` only, GitHub's [`gh`](https://cli.github.com) command, signed in
+
+## The files
+
+A site made with `npm create carapace` holds these.
+
+| Path                            | What it is                                                                                   |
+| ------------------------------- | -------------------------------------------------------------------------------------------- |
+| `content/`                      | The pages, as Markdoc (`.mdoc`), with their images beside them. A page's address is its path |
+| `content/site.json`             | The site's name, address and menu                                                            |
+| `src/layouts/`                  | The layout every page renders in. An Astro component                                         |
+| `src/styles/custom.css`         | The site's styles                                                                            |
+| `astro.config.mjs`              | The Astro config. Carapace's options are set here                                            |
+| `markdoc.config.mjs`            | The Markdoc config. It takes Carapace's tags                                                 |
+| `public/`                       | Files served as they are, such as `_headers` and the favicon                                 |
+| `.github/workflows/check.yml`   | The check that runs on every pull request                                                    |
+| `.github/rulesets/`             | The two branch rules, as files you can import by hand                                        |
+| `AGENTS.md`, `SITE.md`, `docs/` | What an agent reads before it changes the site                                               |
+
+Nothing is hidden in a database or a service. Delete the integration and you have an Astro site with Markdoc pages.
+
+## Commands
+
+```sh
+npm run dev       # the site on localhost, rebuilt as you type
+npm run check     # every page checked, then the site built and the built pages checked
+npm run format    # every page rewritten in canonical Markdoc form
+npm run build     # the site, built into dist/
+npm run preview   # dist/ served on localhost
+```
+
+`npm run check` is `carapace check`. Run it before you push, as an agent does. Each problem comes with its file, its line and a fix.
+
+| Option               | What it does                                                                     |
+| -------------------- | -------------------------------------------------------------------------------- |
+| `--no-build`         | Checks the content only. Quicker, and it proves less                             |
+| `--json`             | Prints the result as JSON                                                        |
+| `--root <folder>`    | The site's root, when it isn't the current folder                                |
+| `--changed <file>`   | For CI. A file that lists the paths a pull request changes, one on each line     |
+| `--statement <file>` | For CI, with `--changed`. Where to write what the change touches outside content |
+
+`npx carapace harden` turns on the rules for your main branch on GitHub. [The guard's page](/docs/guard/#turn-it-on) has its options.
+
+## Options
+
+Carapace's options go in the call to `carapace()` in `astro.config.mjs`. All of them are optional.
+
+```js
+import { defineConfig } from 'astro/config';
+import markdoc from '@astrojs/markdoc';
+import carapace from '@carapace-cms/astro';
+
+export default defineConfig({
+  site: 'https://example.com',
+  integrations: [
+    markdoc(),
+    carapace({
+      layout: './src/layouts/Site.astro',
+      forms: { contact: { endpoint: 'https://forms.example.com/abc' } },
+      embeds: ['www.youtube-nocookie.com', 'player.vimeo.com'],
+      analytics: { cloudflare: '<token>' },
+    }),
+  ],
+});
+```
+
+| Option      | What it sets                                                                                                                                                        |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `layout`    | The layout every page renders in. It gets `page` and `headings` as props and the content as its slot. Without it, pages use Carapace's plain layout                 |
+| `forms`     | The site's forms, by name. A page picks one with `{% form name="contact" %}`, so content never holds an address                                                     |
+| `embeds`    | The hosts an iframe may come from. Each entry is one exact host. Setting it replaces the default, `www.youtube-nocookie.com` and `player.vimeo.com`                 |
+| `analytics` | Visitor counts, off unless set. `{ cloudflare: '<token>' }` loads Cloudflare Web Analytics                                                                          |
+| `plugins`   | The site's plugins, in the order they run. [Plugins](/docs/plugins/) has how to write one                                                                           |
+| `legacy`    | For a site that had pages before Carapace. The hand-written pages that aren't inside the rules yet. [Existing Astro sites](/docs/existing-astro-sites/) explains it |
+
+A wrong value stops the build with what was wrong and what to write instead.
+
+## Updating Carapace
+
+```sh
+npm install @carapace-cms/astro@latest
+npm run check
+```
+
+Open a pull request with the change to `package.json` and `package-lock.json`. A new version can add a check, so run `check` before you push.
+
+## What runs in CI
+
+`.github/workflows/check.yml` runs on every pull request. It installs with `npm ci --ignore-scripts`, lists the files the pull request changes, runs `carapace check` with that list, and writes the statement as a comment on the pull request. It holds no secret.
+
+The rule on your main branch asks for its `check` job by name. Keep that name if you edit the file.
+
+## Where to go from here
+
+- [Another git host](/docs/other-git-hosts/). What changes when the repository isn't on GitHub.
+- [Hosting](/docs/hosting/). Cloudflare, GitHub Pages and other static hosts.
+- [Hosting the guard yourself](/docs/self-hosting-the-guard/). A copy of Carapace Guard on your own accounts.
+- [Plugins](/docs/plugins/). A metadata field, a block or a check of your own.
+- [Security model](/docs/security-model/). What each layer stops, and what it doesn't.

@@ -1,0 +1,128 @@
+---
+title: Hosting the guard yourself
+description: Run a copy of Carapace Guard with a GitHub app and a Cloudflare Worker of your own, so nothing about your changes leaves your accounts.
+---
+
+# Hosting the guard yourself
+
+Carapace runs one guard for everyone, and it is free. You can also run a copy of your own. The code is open, in [`apps/guard`](https://github.com/Mike-pw/carapace-cms/tree/main/apps/guard), and it is the same code the hosted guard runs.
+
+Run your own when you want nothing about your pull requests to pass through someone else's account. Otherwise use the hosted one. It takes one command, and its updates reach you by themselves.
+
+{% callout type="note" %}
+This is a guide, not an installer. The steps are the ones used to set up the hosted guard in December 2026. Nobody outside the project has followed them yet, so we can't say how long they take.
+{% /callout %}
+
+## What you take on
+
+- **The app's private key is yours to keep safe.** Whoever holds it can post a passing check on every repository the app is installed on.
+- **Updates are yours to apply.** A fix to the guard reaches your copy when you deploy it.
+- **A person deploys it, by hand.** Don't give an agent the deploy sign-in or any of the secrets, and don't connect an agent to the Cloudflare account.
+
+## Required
+
+- A GitHub account or organisation that will own the app
+- A Cloudflare account used for the guard and nothing else. Whoever can deploy to a Worker can read its secrets
+- [Node.js](https://nodejs.org) 22 or later, [pnpm](https://pnpm.io) and `openssl`
+
+## Steps
+
+### 1. Get the code and sign in
+
+```sh
+git clone https://github.com/Mike-pw/carapace-cms.git
+cd carapace-cms
+pnpm install
+cd apps/guard
+npx wrangler login
+npx wrangler whoami
+```
+
+`whoami` has to name the guard's account.
+
+### 2. Deploy once, to get the address
+
+```sh
+npx wrangler deploy
+```
+
+It prints the Worker's address, `https://carapace-guard.<account>.workers.dev`. Every request but the front page answers `503` until the secrets are set.
+
+### 3. Make the GitHub app
+
+In your account's or organisation's settings, open **Developer settings**, then **GitHub Apps**, then **New GitHub App**.
+
+| Setting                                                | Value                                                       |
+| ------------------------------------------------------ | ----------------------------------------------------------- |
+| Callback URL                                           | `https://<the address>/callback`                            |
+| Request user authorization (OAuth) during installation | On                                                          |
+| Expire user authorization tokens                       | On                                                          |
+| Webhook URL                                            | `https://<the address>/webhook`                             |
+| Webhook secret                                         | A long random value. Keep it for step 4                     |
+| Repository permissions                                 | Checks, read and write. Pull requests, read. Metadata, read |
+| Subscribe to events                                    | Pull request                                                |
+
+After creating it, note the **App ID** and the **Client ID**, generate a **client secret**, and generate a **private key**. The key downloads as a `.pem` file.
+
+### 4. Set the six secrets
+
+GitHub's key is in PKCS#1 form and the guard reads PKCS#8, so convert it once.
+
+```sh
+openssl pkcs8 -topk8 -inform PEM -outform PEM -nocrypt -in downloaded-key.pem -out guard-key.pkcs8.pem
+```
+
+Then set each secret. `wrangler` asks for the value, so it never lands in your shell history.
+
+```sh
+npx wrangler secret put APP_ID
+npx wrangler secret put CLIENT_ID
+npx wrangler secret put CLIENT_SECRET
+npx wrangler secret put WEBHOOK_SECRET
+npx wrangler secret put STATE_SECRET
+npx wrangler secret put PRIVATE_KEY < guard-key.pkcs8.pem
+```
+
+`STATE_SECRET` is the guard's own, for the links and forms it seals. Make one with `openssl rand -base64 48`.
+
+Delete both key files from your computer when the last command has run. GitHub can make a new key at any time.
+
+### 5. See that it answers
+
+```sh
+curl -s -o /dev/null -w "%{http_code}\n" https://<the address>/                               # 200
+curl -s -o /dev/null -w "%{http_code}\n" https://<the address>/yes                            # 400
+curl -s -o /dev/null -w "%{http_code}\n" -X POST -d '{}' https://<the address>/webhook        # 401
+```
+
+A `503` on the last two means a secret is missing.
+
+### 6. Install the app and turn the rule on
+
+Install your app on a site's repository from the app's own page on GitHub. Then, in the site's folder, turn the rule on with your app's number.
+
+```sh
+npx carapace harden --app-id <your App ID>
+```
+
+Without `--app-id` the rule asks for the hosted guard's check, and yours would never meet it.
+
+### 7. Try it
+
+Open two pull requests on that site. One that changes a page should pass by itself. One that changes `astro.config.mjs` should be held, with a link to approve.
+
+## Updating your copy
+
+```sh
+git pull
+pnpm install
+pnpm --filter guard test
+cd apps/guard
+npx wrangler deploy
+```
+
+A deploy doesn't change the secrets, the app or anyone's rule.
+
+## What it keeps and logs
+
+Nothing is kept, and there is no database. Each log line holds four values: the kind of event, the installation's number, the outcome and the time taken. `wrangler.jsonc` turns invocation logs off and strips query strings. Leave both as they are, because the addresses of two of the guard's pages carry a sealed token and a sign-in code.
