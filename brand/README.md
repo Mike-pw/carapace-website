@@ -52,7 +52,7 @@ for the ink header band.
 
 | Place | File |
 |---|---|
-| Website header, about 28 px | Inline `mark/mark-small-currentcolor.svg` beside the name, or `lockup/horizontal-small-coral-white.svg` |
+| Website header, 36 px, in coral | Inline `mark/mark-small-currentcolor.svg` beside the name, or `lockup/horizontal-small-coral-white.svg` |
 | Favicon | `favicon/favicon.svg`, with `favicon/favicon-32.png` as the fallback |
 | GitHub repository and GitHub app avatar | `avatar/avatar-ink-512.png` |
 | npm package page, README, docs | `lockup/horizontal-ink.svg` on light, `lockup/horizontal-coral-white.svg` on dark |
@@ -91,7 +91,7 @@ Contrast, measured for this kit. A graphic needs 3 to 1 and text needs 4.5 to 1.
 | Ink on coral | 6.78 | Passes |
 | White on ink | 17.39 | Passes |
 | Ink on white | 17.39 | Passes |
-| Coral on white | 2.57 | Fails. Do not use the coral mark on white |
+| Coral on white | 2.57 | Fails. Use the coral mark on white only beside the ink name, as in the website header |
 
 On a light background use the ink mark. On ink or any dark background use the
 coral or white mark.

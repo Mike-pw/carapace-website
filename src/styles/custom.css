@@ -78,9 +78,12 @@ a.card-accent h3::after {
 
 /* ---------- Header ---------- */
 
-/* The mark is ink on the white header. Coral on white is 2.57 to 1, too faint for a mark. */
+/* The mark is coral and 36px, so it is seen (Mike, 2026-12-26). The name beside it is ink,
+   and carries the link's contrast: coral on white alone is 2.57 to 1. */
 .brand svg {
-  color: var(--ink);
+  color: var(--accent);
+  width: 2.25rem;
+  height: 2.25rem;
 }
 
 .header-actions {
