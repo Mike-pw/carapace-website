@@ -1,0 +1,45 @@
+---
+title: gallery options
+description: "Every attribute of the gallery block: its type, its default and the values it takes."
+---
+
+# gallery options
+
+Pictures in a grid, each cropped to the same shape, or in columns with each in its own shape.
+
+## Attributes
+
+### columns
+
+How many columns on a wide screen. A phone gets two.
+
+- **Type:** number
+- **Needed:** no
+- **Default:** `3`
+- **Values:** `2`, `3`, `4`
+
+### crop
+
+Whether each picture is cropped to the same shape. Set it to false for pictures of mixed shapes, tall and wide, such as a photographer’s: each keeps its own shape and they fill the columns.
+
+- **Type:** boolean
+- **Needed:** no
+- **Default:** `true`
+
+### lightbox
+
+Whether a picture opens large, over the page, when it is pressed. A lightbox. No script: a browser too old for it leaves the gallery as it is.
+
+- **Type:** boolean
+- **Needed:** no
+- **Default:** `false`
+
+An attribute or a value that isn’t here stops the build, with the file, the line and what to change.
+
+## What it holds
+
+Markdown and other blocks, between its opening and closing tags.
+
+## Where it is listed
+
+Under **Showing things** in the [library](/library/), and in the list an agent reads in every Carapace site, `agents/blocks.md`.

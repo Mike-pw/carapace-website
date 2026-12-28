@@ -1,0 +1,60 @@
+---
+title: hero options
+description: "Every attribute of the hero block: its type, its default and the values it takes."
+---
+
+# hero options
+
+The opening of a page: its heading, a line or two, a button, and a picture beside or under them.
+
+## Attributes
+
+### image
+
+The picture: a file next to the page. It is cropped to a fixed shape, so nothing jumps as it loads.
+
+- **Type:** url
+- **Needed:** no
+
+### alt
+
+What the picture shows, for people who cannot see it. Needed with image, unless decorative is true.
+
+- **Type:** string
+- **Needed:** no
+
+### decorative
+
+True for a picture that adds nothing to the meaning. Then leave alt out.
+
+- **Type:** boolean
+- **Needed:** no
+- **Default:** `false`
+
+### layout
+
+`split` puts the picture beside the words. `stacked` centres the words and puts a wide picture under them.
+
+- **Type:** string
+- **Needed:** no
+- **Default:** `"split"`
+- **Values:** `"split"`, `"stacked"`
+
+### focus
+
+The part of the picture to keep in view when it is cropped.
+
+- **Type:** string
+- **Needed:** no
+- **Default:** `"center"`
+- **Values:** `"center"`, `"top"`, `"bottom"`, `"left"`, `"right"`
+
+An attribute or a value that isn’t here stops the build, with the file, the line and what to change.
+
+## What it holds
+
+Markdown and other blocks, between its opening and closing tags.
+
+## Where it is listed
+
+Under **Opening a page** in the [library](/library/), and in the list an agent reads in every Carapace site, `agents/blocks.md`.

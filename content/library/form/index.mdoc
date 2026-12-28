@@ -1,0 +1,20 @@
+---
+title: form
+description: "The form block. A form a visitor fills in and sends. Its fields and where it goes are in the site’s settings, under its name."
+---
+
+# form
+
+A form a visitor fills in and sends. Its fields and where it goes are in the site’s settings, under its name. Visitors should send a message or join a list from the page itself.
+
+## Example
+
+A form drawn here would send a real message, so it is shown as Markdoc only. The [contact page](/contact/) has one you can use.
+
+```markdoc {% process=false %}
+{% form name="contact" %}
+We reply within two working days.
+{% /form %}
+```
+
+Every attribute, with its type and default, is under [Options](/library/form/options/).

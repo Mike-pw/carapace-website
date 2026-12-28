@@ -1,0 +1,118 @@
+---
+title: grid
+description: "The grid block. Columns of equal or spanned items. Several items of the same kind sit side by side, such as plans, features or people."
+---
+
+# grid
+
+Columns of equal or spanned items. Several items of the same kind sit side by side, such as plans, features or people.
+
+## Example
+
+{% section %}
+{% grid columns=2 %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% grid columns=2 %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+```
+
+## columns
+
+How many columns on a wide screen.
+
+### 2
+
+{% section %}
+{% grid columns=2 %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% grid columns=2 %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+```
+
+### 3 (the default)
+
+{% section %}
+{% grid columns=3 %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% grid columns=3 %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+```
+
+### 4
+
+{% section %}
+{% grid columns=4 %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% grid columns=4 %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+```
+
+Every attribute, with its type and default, is under [Options](/library/grid/options/).

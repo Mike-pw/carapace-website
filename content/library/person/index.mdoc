@@ -1,0 +1,28 @@
+---
+title: person
+description: "The person block. One person, inside `people`. Only inside `people`: one for each person. Use only what the person gave you, and never invent someone."
+---
+
+# person
+
+One person, inside `people`. Only inside `people`: one for each person. Use only what the person gave you, and never invent someone.
+
+## Example
+
+{% section %}
+{% people %}
+{% person name="Ana Ruiz" role="Head mechanic" %}
+Twenty years of building wheels.
+{% /person %}
+{% /people %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% people %}
+{% person name="Ana Ruiz" role="Head mechanic" %}
+Twenty years of building wheels.
+{% /person %}
+{% /people %}
+```
+
+Every attribute, with its type and default, is under [Options](/library/person/options/).

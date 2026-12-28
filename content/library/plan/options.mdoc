@@ -1,0 +1,63 @@
+---
+title: plan options
+description: "Every attribute of the plan block: its type, its default and the values it takes."
+---
+
+# plan options
+
+One plan, inside `plans`.
+
+## Attributes
+
+### name
+
+What the plan is called.
+
+- **Type:** string
+- **Needed:** yes
+
+### price
+
+The price as it should read, with its currency, such as "$60" or "Free".
+
+- **Type:** string
+- **Needed:** yes
+
+### per
+
+What the price is for, such as "per month" or "per bike".
+
+- **Type:** string
+- **Needed:** no
+
+### href
+
+Where the plan’s button goes. With no href there is no button.
+
+- **Type:** link
+- **Needed:** no
+
+### action
+
+The words on the button. Needed with href.
+
+- **Type:** string
+- **Needed:** no
+
+### featured
+
+True for the one plan to draw the eye to.
+
+- **Type:** boolean
+- **Needed:** no
+- **Default:** `false`
+
+An attribute or a value that isn’t here stops the build, with the file, the line and what to change.
+
+## What it holds
+
+Markdown and other blocks, between its opening and closing tags.
+
+## Where it is listed
+
+Under **People and prices** in the [library](/library/), and in the list an agent reads in every Carapace site, `agents/blocks.md`.

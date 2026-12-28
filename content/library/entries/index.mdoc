@@ -1,0 +1,18 @@
+---
+title: entries
+description: "The entries block. The entries of one of the site’s lists, each as a card: recipes, events, people, posts."
+---
+
+# entries
+
+The entries of one of the site’s lists, each as a card: recipes, events, people, posts. A page shows every entry of one of the site’s lists, or the newest few. Read the `lists.md` guide first.
+
+## Example
+
+This block draws one of the site’s lists, and this site has none. So it is shown as Markdoc only.
+
+```markdoc {% process=false %}
+{% entries from="drinks" show="serves, minutes" /%}
+```
+
+Every attribute, with its type and default, is under [Options](/library/entries/options/).

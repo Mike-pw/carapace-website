@@ -1,0 +1,24 @@
+---
+title: details
+description: "The details block. Text that opens when the reader clicks its summary. Only some readers need the detail, such as an answer in a list of questions."
+---
+
+# details
+
+Text that opens when the reader clicks its summary. Only some readers need the detail, such as an answer in a list of questions.
+
+## Example
+
+{% section %}
+{% details summary="Can I change my booking?" %}
+Yes, up to a day before.
+{% /details %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% details summary="Can I change my booking?" %}
+Yes, up to a day before.
+{% /details %}
+```
+
+Every attribute, with its type and default, is under [Options](/library/details/options/).

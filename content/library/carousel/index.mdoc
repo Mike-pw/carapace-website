@@ -1,0 +1,36 @@
+---
+title: carousel
+description: "The carousel block. A row that scrolls sideways and stops at each item. Every item is in the page, and nothing moves by itself."
+---
+
+# carousel
+
+A row that scrolls sideways and stops at each item. Every item is in the page, and nothing moves by itself. More items of one kind than fit in a row, where the first few matter most: pictures, cards or quotes. Each picture, block or paragraph between the tags is one item. For a few items, use grid.
+
+## Example
+
+{% section %}
+{% carousel label="What customers say" %}
+{% quote by="Maya Okafor" %}
+Back on the road the same day.
+{% /quote %}
+
+{% quote by="Sam Reyes" %}
+Honest advice, and a fair price.
+{% /quote %}
+{% /carousel %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% carousel label="What customers say" %}
+{% quote by="Maya Okafor" %}
+Back on the road the same day.
+{% /quote %}
+
+{% quote by="Sam Reyes" %}
+Honest advice, and a fair price.
+{% /quote %}
+{% /carousel %}
+```
+
+Every attribute, with its type and default, is under [Options](/library/carousel/options/).

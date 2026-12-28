@@ -1,0 +1,67 @@
+{
+  "groups": [
+    {
+      "title": "Layout",
+      "names": [
+        "section",
+        "grid",
+        "stack",
+        "aside"
+      ]
+    },
+    {
+      "title": "Opening a page",
+      "names": [
+        "hero"
+      ]
+    },
+    {
+      "title": "Showing things",
+      "names": [
+        "card",
+        "media",
+        "icon",
+        "figure",
+        "entries",
+        "gallery",
+        "carousel",
+        "table"
+      ]
+    },
+    {
+      "title": "Making a case",
+      "names": [
+        "steps",
+        "stats",
+        "quote",
+        "timeline",
+        "logos"
+      ]
+    },
+    {
+      "title": "People and prices",
+      "names": [
+        "people",
+        "person",
+        "plans",
+        "plan"
+      ]
+    },
+    {
+      "title": "Getting a response",
+      "names": [
+        "callout",
+        "button",
+        "form",
+        "business",
+        "badge"
+      ]
+    },
+    {
+      "title": "Folding content",
+      "names": [
+        "details"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+---
+title: callout
+description: "The callout block. A note, warning or tip. The reader must not miss one short point. Use sparingly, or none of them stand out."
+---
+
+# callout
+
+A note, warning or tip. The reader must not miss one short point. Use sparingly, or none of them stand out.
+
+## Example
+
+{% section %}
+{% callout type="warning" %}
+We are closed on public holidays.
+{% /callout %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% callout type="warning" %}
+We are closed on public holidays.
+{% /callout %}
+```
+
+## type
+
+What kind of point it is.
+
+### "note" (the default)
+
+{% section %}
+{% callout type="note" %}
+We are closed on public holidays.
+{% /callout %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% callout type="note" %}
+We are closed on public holidays.
+{% /callout %}
+```
+
+### "tip"
+
+{% section %}
+{% callout type="tip" %}
+We are closed on public holidays.
+{% /callout %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% callout type="tip" %}
+We are closed on public holidays.
+{% /callout %}
+```
+
+### "warning"
+
+{% section %}
+{% callout type="warning" %}
+We are closed on public holidays.
+{% /callout %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% callout type="warning" %}
+We are closed on public holidays.
+{% /callout %}
+```
+
+Every attribute, with its type and default, is under [Options](/library/callout/options/).

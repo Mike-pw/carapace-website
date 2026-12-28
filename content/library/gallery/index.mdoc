@@ -1,0 +1,102 @@
+---
+title: gallery
+description: "The gallery block. Pictures in a grid, each cropped to the same shape, or in columns with each in its own shape."
+---
+
+# gallery
+
+Pictures in a grid, each cropped to the same shape, or in columns with each in its own shape. Several pictures of the same kind are shown together, such as finished work or the premises. Holds Markdown images and nothing else.
+
+## Example
+
+{% section %}
+{% gallery columns=2 %}
+![Two people repairing a bicycle](./workshop.jpg)
+![The same bicycle, repaired](./workshop.jpg)
+{% /gallery %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% gallery columns=2 %}
+![Two people repairing a bicycle](./workshop.jpg)
+![The same bicycle, repaired](./workshop.jpg)
+{% /gallery %}
+```
+
+## columns
+
+How many columns on a wide screen. A phone gets two.
+
+### 2
+
+{% section %}
+{% gallery columns=2 %}
+![Two people repairing a bicycle](./workshop.jpg)
+![The same bicycle, repaired](./workshop.jpg)
+![Two people repairing a bicycle](./workshop.jpg)
+![The same bicycle, repaired](./workshop.jpg)
+![Two people repairing a bicycle](./workshop.jpg)
+![The same bicycle, repaired](./workshop.jpg)
+{% /gallery %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% gallery columns=2 %}
+![Two people repairing a bicycle](./workshop.jpg)
+![The same bicycle, repaired](./workshop.jpg)
+![Two people repairing a bicycle](./workshop.jpg)
+![The same bicycle, repaired](./workshop.jpg)
+![Two people repairing a bicycle](./workshop.jpg)
+![The same bicycle, repaired](./workshop.jpg)
+{% /gallery %}
+```
+
+### 3 (the default)
+
+{% section %}
+{% gallery columns=3 %}
+![Two people repairing a bicycle](./workshop.jpg)
+![The same bicycle, repaired](./workshop.jpg)
+![Two people repairing a bicycle](./workshop.jpg)
+![The same bicycle, repaired](./workshop.jpg)
+![Two people repairing a bicycle](./workshop.jpg)
+![The same bicycle, repaired](./workshop.jpg)
+{% /gallery %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% gallery columns=3 %}
+![Two people repairing a bicycle](./workshop.jpg)
+![The same bicycle, repaired](./workshop.jpg)
+![Two people repairing a bicycle](./workshop.jpg)
+![The same bicycle, repaired](./workshop.jpg)
+![Two people repairing a bicycle](./workshop.jpg)
+![The same bicycle, repaired](./workshop.jpg)
+{% /gallery %}
+```
+
+### 4
+
+{% section %}
+{% gallery columns=4 %}
+![Two people repairing a bicycle](./workshop.jpg)
+![The same bicycle, repaired](./workshop.jpg)
+![Two people repairing a bicycle](./workshop.jpg)
+![The same bicycle, repaired](./workshop.jpg)
+![Two people repairing a bicycle](./workshop.jpg)
+![The same bicycle, repaired](./workshop.jpg)
+{% /gallery %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% gallery columns=4 %}
+![Two people repairing a bicycle](./workshop.jpg)
+![The same bicycle, repaired](./workshop.jpg)
+![Two people repairing a bicycle](./workshop.jpg)
+![The same bicycle, repaired](./workshop.jpg)
+![Two people repairing a bicycle](./workshop.jpg)
+![The same bicycle, repaired](./workshop.jpg)
+{% /gallery %}
+```
+
+Every attribute, with its type and default, is under [Options](/library/gallery/options/).

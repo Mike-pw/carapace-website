@@ -1,0 +1,38 @@
+---
+title: table
+description: "The table block. Rows and columns of data, with a header row. Every item has the same fields, such as prices or opening hours."
+---
+
+# table
+
+Rows and columns of data, with a header row. Every item has the same fields, such as prices or opening hours. Not for layout: use grid for that.
+
+## Example
+
+{% section %}
+{% table %}
+- Day
+- Hours
+---
+- Monday to Friday
+- 9 to 5
+---
+- Saturday
+- 10 to 2
+{% /table %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% table %}
+- Day
+- Hours
+---
+- Monday to Friday
+- 9 to 5
+---
+- Saturday
+- 10 to 2
+{% /table %}
+```
+
+Every attribute, with its type and default, is under [Options](/library/table/options/).

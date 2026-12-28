@@ -4,8 +4,8 @@
 # Blog
 /blog/ai-native-authorship /blog/built-for-the-agent/ 301
 /blog/ai-native-authorship/ /blog/built-for-the-agent/ 301
-/blog/component-showcase /demo/ 301
-/blog/component-showcase/ /demo/ 301
+/blog/component-showcase /library/ 301
+/blog/component-showcase/ /library/ 301
 /blog/five-steps-to-live /get-started/ 301
 /blog/five-steps-to-live/ /get-started/ 301
 /blog/how-carapace-works /docs/how-it-works/ 301
@@ -46,8 +46,8 @@
 /docs/reference/changelog/ /docs/ 301
 /docs/reference/config /docs/existing-astro-sites/ 301
 /docs/reference/config/ /docs/existing-astro-sites/ 301
-/docs/reference/style-guide /docs/blocks/ 301
-/docs/reference/style-guide/ /docs/blocks/ 301
+/docs/reference/style-guide /library/ 301
+/docs/reference/style-guide/ /library/ 301
 /docs/reference/tools /docs/any-agent/ 301
 /docs/reference/tools/ /docs/any-agent/ 301
 /docs/self-hosting /docs/hosting/ 301
@@ -84,3 +84,9 @@
 /get-started/agent/other/ /get-started/ 301
 /get-started/agent/none /get-started/ 301
 /get-started/agent/none/ /get-started/ 301
+
+# The demo page and the one page of every block became the library, 2026-12-28.
+/demo /library/ 301
+/demo/ /library/ 301
+/docs/blocks /library/ 301
+/docs/blocks/ /library/ 301

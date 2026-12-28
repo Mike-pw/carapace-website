@@ -1,0 +1,68 @@
+---
+title: section
+description: "The section block. A full-width band of the page. A page has distinct parts and one needs its own background or breathing room."
+---
+
+# section
+
+A full-width band of the page. A page has distinct parts and one needs its own background or breathing room.
+
+## Example
+
+{% section %}
+{% section tone="accent" %}
+### Opening hours
+
+We are open Monday to Friday, 9 to 5.
+{% /section %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% section tone="accent" %}
+## Opening hours
+
+We are open Monday to Friday, 9 to 5.
+{% /section %}
+```
+
+## tone
+
+The background of the band. `accent` is a pale wash of the site’s accent colour.
+
+### "plain" (the default)
+
+{% section %}
+{% section tone="plain" %}
+#### Opening hours
+
+We are open Monday to Friday, 9 to 5.
+{% /section %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% section tone="plain" %}
+## Opening hours
+
+We are open Monday to Friday, 9 to 5.
+{% /section %}
+```
+
+### "accent"
+
+{% section %}
+{% section tone="accent" %}
+#### Opening hours
+
+We are open Monday to Friday, 9 to 5.
+{% /section %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% section tone="accent" %}
+## Opening hours
+
+We are open Monday to Friday, 9 to 5.
+{% /section %}
+```
+
+Every attribute, with its type and default, is under [Options](/library/section/options/).

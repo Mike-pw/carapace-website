@@ -1,0 +1,44 @@
+---
+title: button
+description: "The button block. A link drawn as a button. The page has one thing it wants people to do, such as Get started or Book a table. One or two on a page."
+---
+
+# button
+
+A link drawn as a button. The page has one thing it wants people to do, such as Get started or Book a table. One or two on a page. Any other link is a Markdown link.
+
+## Example
+
+{% section %}
+{% button href="/pricing/" label="See the plans" /%}
+{% /section %}
+
+```markdoc {% process=false %}
+{% button href="/pricing/" label="See the plans" /%}
+```
+
+## tone
+
+Use plain for a second, quieter button beside the main one.
+
+### "accent" (the default)
+
+{% section %}
+{% button href="/pricing/" label="See the plans" tone="accent" /%}
+{% /section %}
+
+```markdoc {% process=false %}
+{% button href="/pricing/" label="See the plans" tone="accent" /%}
+```
+
+### "plain"
+
+{% section %}
+{% button href="/pricing/" label="See the plans" tone="plain" /%}
+{% /section %}
+
+```markdoc {% process=false %}
+{% button href="/pricing/" label="See the plans" tone="plain" /%}
+```
+
+Every attribute, with its type and default, is under [Options](/library/button/options/).

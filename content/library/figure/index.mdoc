@@ -1,0 +1,24 @@
+---
+title: figure
+description: "The figure block. A picture, quote or table with a caption. Something needs a caption or credit that stays attached to it."
+---
+
+# figure
+
+A picture, quote or table with a caption. Something needs a caption or credit that stays attached to it.
+
+## Example
+
+{% section %}
+{% figure caption="Our workshop in 2026." %}
+{% media src="./workshop.jpg" alt="Two people repairing a bicycle" /%}
+{% /figure %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% figure caption="Our workshop in 2026." %}
+{% media src="./workshop.jpg" alt="Two people repairing a bicycle" /%}
+{% /figure %}
+```
+
+Every attribute, with its type and default, is under [Options](/library/figure/options/).

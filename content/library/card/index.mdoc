@@ -1,0 +1,68 @@
+---
+title: card
+description: "The card block. A bordered box for one idea: title, text, optional link. One idea should stand apart from the text around it. Put several in a grid."
+---
+
+# card
+
+A bordered box for one idea: title, text, optional link. One idea should stand apart from the text around it. Put several in a grid.
+
+## Example
+
+{% section %}
+{% card href="/pricing/" tone="accent" %}
+### Pricing
+
+Simple plans for small sites.
+{% /card %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% card href="/pricing/" tone="accent" %}
+### Pricing
+
+Simple plans for small sites.
+{% /card %}
+```
+
+## tone
+
+Use accent to make one card stand out from the others.
+
+### "plain" (the default)
+
+{% section %}
+{% card href="/pricing/" tone="plain" %}
+#### Pricing
+
+Simple plans for small sites.
+{% /card %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% card href="/pricing/" tone="plain" %}
+### Pricing
+
+Simple plans for small sites.
+{% /card %}
+```
+
+### "accent"
+
+{% section %}
+{% card href="/pricing/" tone="accent" %}
+#### Pricing
+
+Simple plans for small sites.
+{% /card %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% card href="/pricing/" tone="accent" %}
+### Pricing
+
+Simple plans for small sites.
+{% /card %}
+```
+
+Every attribute, with its type and default, is under [Options](/library/card/options/).

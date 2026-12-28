@@ -1,0 +1,34 @@
+---
+title: form options
+description: "Every attribute of the form block: its type, its default and the values it takes."
+---
+
+# form options
+
+A form a visitor fills in and sends. Its fields and where it goes are in the site’s settings, under its name.
+
+## Attributes
+
+### name
+
+Which form in carapace.settings.json, such as contact. Its fields, its button and the address it posts to are set there, never in the page.
+
+- **Type:** string
+- **Needed:** yes
+
+### submit
+
+The words on the button, when this page wants other words than the settings give.
+
+- **Type:** string
+- **Needed:** no
+
+An attribute or a value that isn’t here stops the build, with the file, the line and what to change.
+
+## What it holds
+
+Markdown and other blocks, between its opening and closing tags.
+
+## Where it is listed
+
+Under **Getting a response** in the [library](/library/), and in the list an agent reads in every Carapace site, `agents/blocks.md`.

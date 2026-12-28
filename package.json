@@ -4,17 +4,17 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node src/library/write.mjs --check && astro build",
     "preview": "astro preview",
     "check": "carapace check",
     "format": "carapace format",
-    "blocks": "node scripts/blocks-page.mjs"
+    "library": "node src/library/write.mjs"
   },
   "dependencies": {
     "@astrojs/markdoc": "^2.1.7",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
-    "@carapace-cms/astro": "^0.1.7",
+    "@carapace-cms/astro": "^0.2.0-beta.6",
     "astro": "^7.5.3"
   },
   "overrides": {

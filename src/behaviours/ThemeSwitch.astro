@@ -1,0 +1,54 @@
+---
+// A choice of looks for the examples on the library's pages. Every block reads only the theme's
+// tokens, so a new look is a new set of token values and nothing else. The stylesheet holds the
+// sets, under `data-look` on the page's root. With no script the buttons stay hidden, and the
+// examples are drawn in this site's own look.
+const looks = [
+  { id: 'site', label: 'This site' },
+  { id: 'plain', label: 'Carapace’s own' },
+  { id: 'dark', label: 'Dark' },
+  { id: 'forest', label: 'Forest' },
+];
+---
+
+<div class="looks" hidden>
+  <p class="docs-nav-title" id="looks-title">Try a look</p>
+  <ul aria-labelledby="looks-title">
+    {looks.map(({ id, label }) => <li><button type="button" data-look={id} aria-pressed={id === 'site' ? 'true' : 'false'}>{label}</button></li>)}
+  </ul>
+  <p class="looks-note">The examples on this page are redrawn. Only the theme’s values change.</p>
+</div>
+
+<script>
+  const holder = document.querySelector<HTMLElement>('.looks');
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.looks button')];
+  const key = 'library-look';
+
+  const pick = (look: string) => {
+    if (look === 'site') delete document.documentElement.dataset.look;
+    else document.documentElement.dataset.look = look;
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.look === look));
+  };
+
+  if (holder && buttons.length > 0) {
+    holder.hidden = false;
+    let saved = 'site';
+    try {
+      saved = sessionStorage.getItem(key) ?? 'site';
+    } catch {
+      // No storage: the choice lasts for this page.
+    }
+    if (buttons.some((button) => button.dataset.look === saved)) pick(saved);
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const look = button.dataset.look ?? 'site';
+        pick(look);
+        try {
+          sessionStorage.setItem(key, look);
+        } catch {
+          // The look still changed.
+        }
+      });
+    }
+  }
+</script>

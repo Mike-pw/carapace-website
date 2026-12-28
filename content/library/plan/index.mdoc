@@ -1,0 +1,40 @@
+---
+title: plan
+description: "The plan block. One plan, inside `plans`. Only inside `plans`: one for each price. What it includes goes between the tags, as a list."
+---
+
+# plan
+
+One plan, inside `plans`. Only inside `plans`: one for each price. What it includes goes between the tags, as a list. Use the prices the person gave you, and never invent one.
+
+## Example
+
+{% section %}
+{% plans %}
+{% plan
+   name="Tune-up"
+   price="$60"
+   per="per bike"
+   href="/contact/"
+   action="Book a tune-up" %}
+- Gears and brakes adjusted
+- Chain cleaned and oiled
+{% /plan %}
+{% /plans %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% plans %}
+{% plan
+   name="Tune-up"
+   price="$60"
+   per="per bike"
+   href="/contact/"
+   action="Book a tune-up" %}
+- Gears and brakes adjusted
+- Chain cleaned and oiled
+{% /plan %}
+{% /plans %}
+```
+
+Every attribute, with its type and default, is under [Options](/library/plan/options/).

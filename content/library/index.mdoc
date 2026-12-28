@@ -1,0 +1,208 @@
+---
+title: Library
+description: Every block a Carapace site is built from, grouped by what a page uses it for, each drawn with its Markdoc and every option.
+---
+
+# Library
+
+A Carapace page is Markdown plus these 28 blocks. Nothing else is accepted, so what you see here is everything an agent can put on a page without writing code. Each block has a page that draws it with its Markdoc, and a page of its options.
+
+{% callout type="note" %}
+These pages are written from the block registry of Carapace, the same source the build checks a page against. If a page here says an attribute exists, the build accepts it.
+{% /callout %}
+
+## Layout
+
+{% grid columns=3 %}
+{% card href="/library/section/" %}
+### section
+
+A full-width band of the page.
+{% /card %}
+
+{% card href="/library/grid/" %}
+### grid
+
+Columns of equal or spanned items.
+{% /card %}
+
+{% card href="/library/stack/" %}
+### stack
+
+Items in a row or column, with even spacing.
+{% /card %}
+
+{% card href="/library/aside/" %}
+### aside
+
+Related content that is not part of the main text.
+{% /card %}
+{% /grid %}
+
+## Opening a page
+
+{% grid columns=3 %}
+{% card href="/library/hero/" %}
+### hero
+
+The opening of a page: its heading, a line or two, a button, and a picture beside or under them.
+{% /card %}
+{% /grid %}
+
+## Showing things
+
+{% grid columns=3 %}
+{% card href="/library/card/" %}
+### card
+
+A bordered box for one idea: title, text, optional link.
+{% /card %}
+
+{% card href="/library/media/" %}
+### media
+
+An image, video, audio clip or embed, by reference.
+{% /card %}
+
+{% card href="/library/icon/" %}
+### icon
+
+An icon from the Lucide set.
+{% /card %}
+
+{% card href="/library/figure/" %}
+### figure
+
+A picture, quote or table with a caption.
+{% /card %}
+
+{% card href="/library/entries/" %}
+### entries
+
+The entries of one of the site’s lists, each as a card: recipes, events, people, posts.
+{% /card %}
+
+{% card href="/library/gallery/" %}
+### gallery
+
+Pictures in a grid, each cropped to the same shape, or in columns with each in its own shape.
+{% /card %}
+
+{% card href="/library/carousel/" %}
+### carousel
+
+A row that scrolls sideways and stops at each item. Every item is in the page, and nothing moves by itself.
+{% /card %}
+
+{% card href="/library/table/" %}
+### table
+
+Rows and columns of data, with a header row.
+{% /card %}
+{% /grid %}
+
+## Making a case
+
+{% grid columns=3 %}
+{% card href="/library/steps/" %}
+### steps
+
+A numbered list drawn as steps, each with its number in a circle.
+{% /card %}
+
+{% card href="/library/stats/" %}
+### stats
+
+A few figures in a row, each a large number over a short label.
+{% /card %}
+
+{% card href="/library/quote/" %}
+### quote
+
+What someone said about the business, with their name under it.
+{% /card %}
+
+{% card href="/library/timeline/" %}
+### timeline
+
+Dated moments in order, down a line.
+{% /card %}
+
+{% card href="/library/logos/" %}
+### logos
+
+A row of small logos, all the same height.
+{% /card %}
+{% /grid %}
+
+## People and prices
+
+{% grid columns=3 %}
+{% card href="/library/people/" %}
+### people
+
+The people behind the business, in a grid: a picture, a name, what they do and a line about them.
+{% /card %}
+
+{% card href="/library/person/" %}
+### person
+
+One person, inside `people`.
+{% /card %}
+
+{% card href="/library/plans/" %}
+### plans
+
+Prices side by side: each plan’s name, its price, what it includes and a button.
+{% /card %}
+
+{% card href="/library/plan/" %}
+### plan
+
+One plan, inside `plans`.
+{% /card %}
+{% /grid %}
+
+## Getting a response
+
+{% grid columns=3 %}
+{% card href="/library/callout/" %}
+### callout
+
+A note, warning or tip.
+{% /card %}
+
+{% card href="/library/button/" %}
+### button
+
+A link drawn as a button.
+{% /card %}
+
+{% card href="/library/form/" %}
+### form
+
+A form a visitor fills in and sends. Its fields and where it goes are in the site’s settings, under its name.
+{% /card %}
+
+{% card href="/library/business/" %}
+### business
+
+The business’s address, phone, email and opening hours, from `content/site.json`, with a link to a map.
+{% /card %}
+
+{% card href="/library/badge/" %}
+### badge
+
+A word or two in a small pill, inside a line of text or a heading.
+{% /card %}
+{% /grid %}
+
+## Folding content
+
+{% grid columns=3 %}
+{% card href="/library/details/" %}
+### details
+
+Text that opens when the reader clicks its summary.
+{% /card %}
+{% /grid %}

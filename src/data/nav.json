@@ -3,7 +3,7 @@
     { "label": "Overview", "href": "/docs/" },
     { "label": "How it works", "href": "/docs/how-it-works/" },
     { "label": "Writing content", "href": "/docs/writing-content/" },
-    { "label": "Blocks", "href": "/docs/blocks/" },
+    { "label": "Blocks", "href": "/library/" },
     { "label": "Plugins", "href": "/docs/plugins/" },
     { "label": "Security model", "href": "/docs/security-model/" },
     { "label": "Carapace Guard", "href": "/docs/guard/" },

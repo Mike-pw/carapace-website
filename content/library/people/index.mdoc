@@ -1,0 +1,36 @@
+---
+title: people
+description: "The people block. The people behind the business, in a grid: a picture, a name, what they do and a line about them."
+---
+
+# people
+
+The people behind the business, in a grid: a picture, a name, what they do and a line about them. A page introduces a team or a few named people. Holds `person` blocks and nothing else. May change before 1.0.
+
+## Example
+
+{% section %}
+{% people %}
+{% person name="Ana Ruiz" role="Head mechanic" %}
+Twenty years of building wheels.
+{% /person %}
+
+{% person name="Tom Becker" role="Front of shop" %}
+Knows every part number by heart.
+{% /person %}
+{% /people %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% people %}
+{% person name="Ana Ruiz" role="Head mechanic" %}
+Twenty years of building wheels.
+{% /person %}
+
+{% person name="Tom Becker" role="Front of shop" %}
+Knows every part number by heart.
+{% /person %}
+{% /people %}
+```
+
+Every attribute, with its type and default, is under [Options](/library/people/options/).
