@@ -284,14 +284,14 @@ const about = (name, block) => {
 
 const address = (name) => `/library/${name}/`;
 
-/** The options of a block as one table of three columns, which a phone can show: what each does, what it takes, and what it is when left out. */
+/** The options of a block as one table of three columns, which a phone can show: what each does, what it takes, and and its default. */
 const table = (block) => {
   const attributes = Object.entries(block.attributes);
   if (attributes.length === 0) return 'This block takes no options.';
   const cell = (text) => `- ${text}`;
   const rows = attributes.map(([attribute, a]) =>
     [
-      cell(`${code(attribute)}${a.required ? ' (needed)' : ''}`),
+      cell(`${code(attribute)}${a.required ? ' (required)' : ''}`),
       cell(a.description),
       // The default comes first and says so. Where there is no list of values, it is named after the kind.
       cell(
@@ -332,7 +332,7 @@ ${options
 ${description}
 
 ${values
-  .map((value) => `### ${show(value)}${value === usual ? ' (the default)' : ''}\n\n${drawn(name, withValue(name, fuller[name]?.(example) ?? example, attribute, value), 4)}`)
+  .map((value) => `### ${show(value)}${value === usual ? ' (default)' : ''}\n\n${drawn(name, withValue(name, fuller[name]?.(example) ?? example, attribute, value), 4)}`)
   .join('\n\n')}
 `,
   )
