@@ -1,0 +1,52 @@
+---
+// Every icon the icon block takes, each with its name, for the library's icon page. A name Lucide
+// keeps only as an older spelling of another icon is left out, so each picture is here once.
+// The box that narrows them down is drawn hidden, and the script shows it: with no script the whole list is there.
+import { iconNames, iconSvg } from '../../node_modules/@carapace-cms/astro/dist/icons.js';
+
+const seen = new Set();
+const icons = [];
+for (const name of iconNames) {
+  const icon = iconSvg(name);
+  if (!icon || seen.has(icon.body)) continue;
+  seen.add(icon.body);
+  icons.push({ name, ...icon });
+}
+---
+<div class="icon-list">
+  <label class="icon-list-find" hidden>
+    <span>Find an icon</span>
+    <input type="search" autocomplete="off" spellcheck="false" />
+  </label>
+  <p class="icon-list-count" role="status" data-all={`${icons.length} icons`} data-some="{n} of {total} icons" data-none="No icon has that in its name">{icons.length} icons</p>
+  <ul>
+    {icons.map(({ name, viewBox, body }) => (
+      <li data-name={name}>
+        <svg viewBox={viewBox} width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={body} />
+        <code>{name}</code>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  for (const list of document.querySelectorAll<HTMLElement>('.icon-list')) {
+    const find = list.querySelector<HTMLElement>('.icon-list-find');
+    const box = find?.querySelector('input');
+    const count = list.querySelector<HTMLElement>('.icon-list-count');
+    const items = [...list.querySelectorAll<HTMLElement>('li')];
+    if (!find || !box || !count) continue;
+    find.hidden = false;
+    box.addEventListener('input', () => {
+      const asked = box.value.trim().toLowerCase().replaceAll(' ', '-');
+      let shown = 0;
+      for (const item of items) {
+        const fits = (item.dataset.name ?? '').includes(asked);
+        item.hidden = !fits;
+        if (fits) shown += 1;
+      }
+      const { all = '', some = '', none = '' } = count.dataset;
+      count.textContent = asked === '' ? all : shown === 0 ? none : some.replace('{n}', String(shown)).replace('{total}', String(items.length));
+    });
+  }
+</script>

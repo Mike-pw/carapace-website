@@ -21,4 +21,14 @@ export const blocks = {
     behaviour: null,
     component: './src/blocks/Field.astro',
   },
+  icons: {
+    description: 'Every icon the icon block takes, each with its name.',
+    useWhen: 'Only on the library’s icon page.',
+    attributes: {},
+    children: 'none',
+    example: '{% icons /%}',
+    markdown: () => '',
+    behaviour: 'icon-find',
+    component: './src/blocks/Icons.astro',
+  },
 };

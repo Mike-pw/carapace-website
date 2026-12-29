@@ -805,3 +805,70 @@ html:has(.library) {
     display: none;
   }
 }
+
+/* Every icon, on the library's icon page. */
+.icon-list-find {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-width: 22rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.icon-list-find[hidden] {
+  display: none;
+}
+
+.icon-list-find input {
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+}
+
+.icon-list-count {
+  margin: 0.6rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.prose .icon-list ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prose .icon-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.9rem 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  /* The browser draws only the ones near the screen. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 5.2rem;
+}
+
+.icon-list li[hidden] {
+  display: none;
+}
+
+.icon-list li code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.68rem;
+  overflow-wrap: anywhere;
+}
