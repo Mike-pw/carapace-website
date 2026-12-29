@@ -343,7 +343,7 @@ a.card-accent h3::after {
 .home > .section-accent:first-child > p {
   color: #c9d4de;
   font-size: clamp(1.1rem, 2vw, 1.3rem);
-  max-width: 38rem;
+  max-width: 48rem;
 }
 
 .home > .section-accent:first-child .stack {
