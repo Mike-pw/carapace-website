@@ -58,6 +58,9 @@
     --warn: #b45309;
     --warn-soft: #fff8eb;
     --warn-line: #f6dfb5;
+    --error: #b91c1c;
+    --error-soft: #fef2f2;
+    --error-line: #f5c6c6;
     --shadow: 0 1px 2px rgb(13 27 42 / 6%), 0 8px 24px rgb(13 27 42 / 6%);
   }
 }
@@ -759,6 +762,9 @@ html:has(.library) {
   --warn: #f2b25c;
   --warn-soft: #33260f;
   --warn-line: #5e461d;
+  --error: #ff9a9a;
+  --error-soft: #3a1717;
+  --error-line: #6e2c2c;
   --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 30%);
   --font: ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif;
   --font-heading: var(--font);
