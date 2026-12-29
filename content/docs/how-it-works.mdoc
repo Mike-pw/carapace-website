@@ -1,6 +1,6 @@
 ---
 title: How Carapace works
-description: The parts of Carapace, how content is stored and checked, and the path from a request to Claude to a live page.
+description: The parts of Carapace, how content is stored and checked, and the path from a request to your agent to a live page.
 ---
 
 # How Carapace works
@@ -17,10 +17,6 @@ Astro is the engine. Carapace is one Astro integration on top of it, and everyth
 - **Tools.** Commands that people and agents run, such as `carapace check`.
 - **Tokens.** Colour, type, spacing and radius, stored as data. A theme ships with a default set, and you swap in your brand.
 - **Agent layer.** AGENTS.md, skills and a block reference, generated from the same source the checks use.
-
-{% callout type="note" %}
-Partly built. `carapace check` and plugins work today. The recommended preset and the theme are v0.2. The agent layer is v0.3.
-{% /callout %}
 
 The [starter](https://github.com/Mike-pw/carapace-cms/tree/main/starter) is what you deploy. It holds only what is your own (the config, your stylesheet, content and the agent files). The rules live in the npm packages, so `npm update` brings new checks to every site.
 
@@ -58,17 +54,44 @@ Astro builds the site to a folder of plain HTML, one CSS file and the images it 
 
 ## From a request to a live page
 
-This is the path Carapace is built around. It was last run end to end on 24 December 2026, on the starter the Deploy button gives you. The steps name Claude, which is the agent it has been run with.
+This is the path Carapace is built around: you ask, a machine checks, you decide.
 
-1. You open Claude Code on the web, pick your site's repository and ask in plain words. For example, "Add a page for our opening hours."
-1. Claude works on its own branch in a cloud sandbox, guided by the instructions in your repository.
-1. It runs the checks, fixes what they report, and pushes the branch.
-1. Claude opens a pull request, which is a proposed change. Where its tools can't, you click **Create PR**. Your host builds a preview of that branch.
-1. You open the preview link and ask for changes if something is off.
-1. You click **Merge** on GitHub. The host rebuilds and the change is live.
+{% grid columns=2 %}
+{% shot
+   kind="command"
+   caption="1. One command sets up the repository, the host and the guard." /%}
 
-Claude leaves the merge to you, after you have seen the preview. Branch protection on `main`, once you turn it on, keeps an agent from pushing there directly. GitHub offers it on a public repository, and on a private one with a paid account.
+{% shot
+   kind="connect"
+   caption="2. Two clicks let them reach that one repository." /%}
 
-{% callout type="note" %}
-Planned for v0.3. The generated AGENTS.md and CLAUDE.md with the short guides they point to, and an independent agent that checks every pull request's preview. Planned for v0.2. The files that set up branch protection.
-{% /callout %}
+{% shot
+   kind="ask"
+   caption="3. You ask your agent for a change, in plain words." /%}
+
+{% shot
+   kind="build"
+   caption="4. It edits on a branch of its own, runs the checks and opens a pull request." /%}
+
+{% shot
+   kind="checks"
+   caption="5. The checks report on the pull request, with a preview to open." /%}
+
+{% shot
+   kind="approve"
+   caption="6. A change to more than pages waits for your OK. Then you click Merge and it is live." /%}
+{% /grid %}
+
+Any agent that can work with a GitHub repository can do this. The agent leaves the merge to you, after you have seen the preview. If you change your mind later, undo the merge and the site is back as it was.
+
+### When something is wrong
+
+{% grid columns=2 %}
+{% shot
+   kind="caught"
+   caption="A mistake fails the check with the line and a fix, and the agent tries again before you see anything." /%}
+
+{% shot
+   kind="refused"
+   caption="A change to the files that do the checking is refused. Nobody can approve it from the pull request." /%}
+{% /grid %}

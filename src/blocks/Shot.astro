@@ -1,0 +1,102 @@
+---
+// A drawn picture of one step of how Carapace works: a small window with only the words that matter.
+// They stand in for screenshots, which are walls of text and show one person's account. Each is plain
+// HTML and the site's own colours, so it is sharp at any size and follows light and dark.
+import { iconSvg } from '../../node_modules/@carapace-cms/astro/dist/icons.js';
+
+const { kind, caption } = Astro.props;
+const places = {
+  command: ['terminal', 'Terminal'],
+  connect: ['github', 'GitHub and Cloudflare'],
+  ask: ['message-square', 'Your agent'],
+  build: ['bot', 'Your agent'],
+  checks: ['git-pull-request', 'GitHub · Pull request'],
+  approve: ['shield-check', 'Carapace guard'],
+  refused: ['shield-alert', 'Carapace guard'],
+  caught: ['git-pull-request', 'GitHub · Pull request'],
+  preview: ['external-link', 'Preview'],
+};
+const [mark, place] = places[kind];
+const icon = (name) => {
+  const { viewBox, body } = iconSvg(name);
+  return `<svg class="shot-icon" viewBox="${viewBox}" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+};
+---
+<figure class={`shot shot-${kind}`}>
+  <div class="shot-window">
+    <p class="shot-bar"><Fragment set:html={icon(mark)} /> {place}</p>
+    <div class="shot-body">
+      {kind === 'command' && (
+        <>
+          <p class="shot-code"><span class="shot-dim">$</span> npm create carapace</p>
+          <p class="shot-line shot-ok"><Fragment set:html={icon('check')} /> Repository on GitHub</p>
+          <p class="shot-line shot-ok"><Fragment set:html={icon('check')} /> Live on Cloudflare</p>
+          <p class="shot-line shot-ok"><Fragment set:html={icon('check')} /> Guard on</p>
+        </>
+      )}
+      {kind === 'connect' && (
+        <>
+          <p class="shot-row"><Fragment set:html={icon('github')} /> <span>GitHub</span> <span class="shot-button">Authorize</span></p>
+          <p class="shot-row"><Fragment set:html={icon('cloud')} /> <span>Cloudflare</span> <span class="shot-button">Authorize</span></p>
+          <p class="shot-note">GitHub holds the site and Cloudflare serves it. They reach that one repository and nothing else.</p>
+        </>
+      )}
+      {kind === 'ask' && (
+        <>
+          <p class="shot-bubble">Update “Services offered” to “What we do”</p>
+          <p class="shot-note">Plain words, in the agent you already use.</p>
+        </>
+      )}
+      {kind === 'build' && (
+        <>
+          <p class="shot-line"><strong>Edited 3 files</strong> <span class="shot-plus">+4</span> <span class="shot-minus">−4</span></p>
+          <p class="shot-file"><Fragment set:html={icon('file')} /> site.json</p>
+          <p class="shot-file"><Fragment set:html={icon('file')} /> index.mdoc</p>
+          <p class="shot-file"><Fragment set:html={icon('file')} /> services.mdoc</p>
+          <p class="shot-line shot-ok"><Fragment set:html={icon('check')} /> Checked and pushed</p>
+        </>
+      )}
+      {kind === 'preview' && (
+        <>
+          <p class="shot-address">what-we-do-your-site.workers.dev</p>
+          <div class="shot-page" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="shot-note">A private copy of the site with the change in it.</p>
+        </>
+      )}
+      {kind === 'checks' && (
+        <>
+          <p class="shot-row shot-ok"><Fragment set:html={icon('circle-check')} /> <span>check</span> <span class="shot-dim">Passed</span></p>
+          <p class="shot-row shot-ok"><Fragment set:html={icon('circle-check')} /> <span>Preview</span> <span class="shot-dim">Ready</span></p>
+          <p class="shot-row shot-wait"><Fragment set:html={icon('triangle-alert')} /> <span>carapace-guard</span> <span class="shot-dim">Needs your OK</span></p>
+          <p class="shot-row"><span class="shot-button shot-off">Merge pull request</span></p>
+        </>
+      )}
+      {kind === 'approve' && (
+        <>
+          <p class="shot-line"><strong>Approve this change?</strong></p>
+          <p class="shot-note">It touches more than pages and pictures:</p>
+          <p class="shot-file"><Fragment set:html={icon('file')} /> Styles</p>
+          <p class="shot-file"><Fragment set:html={icon('file')} /> The site’s name and menu</p>
+          <p class="shot-row"><span class="shot-button">Approve this change</span></p>
+        </>
+      )}
+      {kind === 'refused' && (
+        <>
+          <p class="shot-line"><strong>This change is not allowed</strong></p>
+          <p class="shot-note">It changes Carapace’s core, the files that do the checking.</p>
+          <p class="shot-file shot-stop"><Fragment set:html={icon('x')} /> .github/workflows/check.yml</p>
+          <p class="shot-note">There is no button to approve it.</p>
+        </>
+      )}
+      {kind === 'caught' && (
+        <>
+          <p class="shot-row shot-stop"><Fragment set:html={icon('circle-x')} /> <span>check</span> <span class="shot-dim">1 error</span></p>
+          <p class="shot-code shot-small">content/prices.mdoc:12 error<br />‘pricing-table’ is not a block.</p>
+          <p class="shot-code shot-small shot-fix">fix: Use ‘table’, or ‘grid’ with ‘plan’.</p>
+          <p class="shot-note">The agent reads the fix line and tries again.</p>
+        </>
+      )}
+    </div>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
