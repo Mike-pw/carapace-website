@@ -1,42 +1,47 @@
 ---
 title: Compare Carapace
-description: How Carapace compares with WordPress, Strapi, Contentful, Sanity, Ghost, site builders and Astro starters, and who should choose each.
+description: How Carapace compares with WordPress, hosted and self-hosted CMSs, git-based editors, site builders and plain Astro, and who should choose each.
 ---
 
 # Compare Carapace
 
-Every comparison here says who should choose the other option. Carapace is for people who want an agent to build their site and keep changing it, with every change checked and previewed before it goes live. If that isn't you, one of these is probably a better fit.
+Most of the choice is the kind of setup, not the brand. Carapace is the kind with no server, no database and no admin login, where your agent edits files and a build checks every change. Each page here says when the other kind is the better pick.
 
-Carapace v2 is in development, so these pages describe how it is designed to work. Each is dated and will be rechecked as Carapace ships.
+{% table %}
+- Kind of setup
+- Content is kept
+- You edit by
+---
+- [Traditional](/compare/traditional/) · WordPress, Drupal, Ghost
+- In a database
+- Logging in
+---
+- [Hosted, with an API](/compare/hosted-api/) · Contentful, Sanity, Storyblok, DatoCMS
+- In their cloud
+- Logging in
+---
+- [Self-hosted, with an API](/compare/self-hosted-api/) · Strapi, Payload
+- In your database
+- Logging in
+---
+- [Files in git, with an editor](/compare/git-based/) · Decap CMS, TinaCMS, Keystatic
+- In your repository
+- Logging in
+---
+- [Site builders](/compare/site-builders/) · Wix, Squarespace, Webflow
+- On their platform
+- Dragging on a canvas
+---
+- [Astro alone](/compare/astro-alone/) · Content collections, starters
+- In your repository
+- Writing code
+---
+- **Carapace**
+- In your repository
+- Asking your agent
+{% /table %}
 
-{% grid columns=2 %}
-{% card href="/compare/vs-astro-starters/" %}
-### vs AstroDeck and Astro starters
+## Is Carapace the right kind?
 
-Templates you copy and own, against an integration you update. AstroDeck is ahead today in places.
-{% /card %}
-
-{% card href="/compare/vs-builders/" %}
-### vs AI and visual site builders
-
-Lovable, v0, Bolt, Framer, Webflow and Wix. Fast to start, and what happens after launch.
-{% /card %}
-
-{% card href="/compare/vs-wordpress-and-strapi/" %}
-### vs WordPress and Strapi
-
-A database and an admin server, against files in git and plain HTML.
-{% /card %}
-
-{% card href="/compare/vs-contentful-and-sanity/" %}
-### vs Contentful and Sanity
-
-Hosted headless CMSs with an API, against content in your own repo with no API at all.
-{% /card %}
-
-{% card href="/compare/vs-ghost/" %}
-### vs Ghost
-
-A publishing platform with newsletters and memberships, against a static site an agent edits.
-{% /card %}
-{% /grid %}
+- **Yes** for marketing sites, docs, blogs and small business sites, where you want an agent to do the work and a preview before anything goes live.
+- **No** for shops, member areas, or editors who want to click and type on the page. One of the others will serve you better, and each page says which.
