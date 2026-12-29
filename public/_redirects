@@ -90,3 +90,6 @@
 /demo/ /library/ 301
 /docs/blocks /library/ 301
 /docs/blocks/ /library/ 301
+
+# The sitemap had another name while the site wrote it with @astrojs/sitemap.
+/sitemap-index.xml /sitemap.xml 301
