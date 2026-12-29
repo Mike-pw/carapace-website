@@ -1091,6 +1091,67 @@ html:has(.library) {
   width: 70%;
 }
 
+/* The agent's answer, under what was asked. */
+.shot-reply {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem 1rem 1rem;
+}
+
+/* A small site, drawn: its menu, the heading that changed, and three cards. */
+.shot-mini {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.75rem 0.8rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.shot-mini-nav,
+.shot-mini-cards {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.shot-mini-nav span {
+  width: 1.6rem;
+  height: 0.3rem;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.shot-mini-nav span:first-child {
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: auto;
+  background: var(--accent);
+}
+
+.shot-mini-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.shot-mini-title mark {
+  padding: 0.05em 0.3em;
+  border-radius: 0.3em;
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.shot-mini-cards span {
+  flex: 1;
+  height: 2.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper-2);
+}
+
 .shot figcaption {
   margin-top: 0.6rem;
   color: var(--muted);
