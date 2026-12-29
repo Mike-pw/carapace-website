@@ -5,7 +5,7 @@ description: Every block a Carapace site is built from, each drawn with its Mark
 
 # Library
 
-A Carapace page is Markdown plus blocks. These 28 come with it and cover most of what a site needs. Each has a page that draws it, with its Markdoc and its options. A site can add blocks of its own, and a [plugin](/docs/plugins/) can bring more.
+A Carapace page is Markdown plus blocks. These 30 come with it and cover most of what a site needs. Each has a page that draws it, with its Markdoc and its options. A site can add blocks of its own, and a [plugin](/docs/plugins/) can bring more.
 
 ## Layout
 
@@ -55,6 +55,24 @@ A link drawn as a button.
 
 A form a visitor fills in and sends.
 {% /card %}
+
+{% card href="/library/input/" %}
+### input
+
+A number, a slider, a tick box or a choice the visitor sets, for the page’s sums.
+{% /card %}
+
+{% card href="/library/calc/" %}
+### calc
+
+A value worked out by a formula.
+{% /card %}
+
+{% card href="/library/output/" %}
+### output
+
+A value shown in a sentence.
+{% /card %}
 {% /grid %}
 
 The kinds of field a form takes: [text](/library/text-field/), [email](/library/email-field/), [phone](/library/phone-field/), [number](/library/number-field/), [date](/library/date-field/), [long text](/library/long-text-field/), [choice](/library/choice-field/), [checkbox](/library/checkbox-field/).
@@ -86,10 +104,10 @@ A note, tip, warning or error in a coloured box.
 Text that opens when the reader clicks its summary.
 {% /card %}
 
-{% card href="/library/tabs/" %}
-### tabs
+{% card href="/library/tab/" %}
+### tab
 
-A few sections of which a visitor wants one, as tabs.
+One of a few sections of which a visitor wants one, as tabs.
 {% /card %}
 
 {% card href="/library/steps/" %}
@@ -110,8 +128,6 @@ A word or two in a small pill.
 An icon from the Lucide set.
 {% /card %}
 {% /grid %}
-
-Inside tabs: [tab](/library/tab/).
 
 ## Media
 
@@ -206,15 +222,5 @@ One person.
 ### quote
 
 What someone said, with their name.
-{% /card %}
-{% /grid %}
-
-## More
-
-{% grid columns=3 %}
-{% card href="/library/tab/" %}
-### tab
-
-One section, inside `tabs`.
 {% /card %}
 {% /grid %}

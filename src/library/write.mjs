@@ -170,17 +170,17 @@ ${fence('![A bike on a repair stand in the workshop](./workshop.jpg)')}
 // libraries use, so nobody has to learn ours. A block the registry gains shows under "More" until it is placed.
 const placed = {
   Layout: ['hero', 'section', 'grid', 'stack', 'aside'],
-  Input: ['button', 'form'],
-  Text: ['markdown', 'card', 'callout', 'details', 'tabs', 'steps', 'badge', 'icon'],
+  Input: ['button', 'form', 'input', 'calc', 'output'],
+  Text: ['markdown', 'card', 'callout', 'details', 'tab', 'steps', 'badge', 'icon'],
   Media: ['image', 'figure', 'gallery', 'carousel', 'embed', 'logos'],
   Data: ['table', 'stat', 'plan', 'timeline', 'collection', 'business'],
   Social: ['person', 'quote'],
 };
 const known = (names) => names.filter((name) => Object.hasOwn(registry, name) || Object.hasOwn(byHand, name) || name.endsWith('-field'));
 const unplaced = Object.keys(registry).filter((name) => !Object.values(placed).flat().includes(name)).sort();
-// What is only ever part of another block sits inside it: the kinds of field in the form, a tab in tabs.
+// What is only ever part of another block sits inside it: the kinds of field in the form.
 // A kind of field is listed by its kind alone.
-const inside = { form: Object.keys(fields).map((kind) => `${kind}-field`), tabs: ['tab'] };
+const inside = { form: Object.keys(fields).map((kind) => `${kind}-field`) };
 const parts = Object.values(inside).flat();
 const groups = [
   ...Object.entries(placed).map(([title, names]) => ({ title, names: known(names).filter((name) => !parts.includes(name)), ...(names.some((name) => inside[name]) ? { inside: Object.fromEntries(names.filter((name) => inside[name]).map((name) => [name, inside[name]])) } : {}) })),
@@ -216,6 +216,9 @@ const notShown = {
   card: ['span'],
   // A page takes one hero, so its example is the only one drawn.
   hero: ['layout', 'focus'],
+  // A value's name is the page's own, so the example can't be drawn a second time with one word changed.
+  input: ['type'],
+  output: ['format'],
 };
 
 /** Two pictures look the same in two, three or four columns. Where the options are drawn, a gallery holds six. */
@@ -231,7 +234,34 @@ const faces = (example) => {
 const together = {
   // Both tones in one row, since a page puts them together: the one thing to do, and the quieter one beside it.
   button: '{% stack direction="row" %}\n{% button href="/get-started/" label="Get started" /%}\n\n{% button href="/pricing/" label="See the plans" tone="plain" /%}\n{% /stack %}\n',
+  // Every kind of input in one order, with names of its own.
+  input: `{% input
+   name="size"
+   label="Size"
+   type="select"
+   options="Small: 18, Medium: 26, Large: 34" /%}
+
+{% input name="wrap" label="Gift wrap" type="checkbox" /%}
+
+{% input name="cakes" label="How many" type="range" value=2 min=1 max=10 /%}
+
+{% input name="tip" label="Tip" value=0 min=0 /%}
+
+{% calc name="total" formula="(size + wrap * 3) * cakes + tip" /%}
+
+That is {% output value="total" /%} dollars for {% output value="cakes" /%} cakes.
+`,
+  output: `{% input name="price" label="Price" value=80 min=1 /%}
+
+{% input name="off" label="Money off" value=20 min=0 /%}
+
+{% calc name="share" formula="off / price" /%}
+
+That is {% output value="share" format="percent" /%} off.
+`,
 };
+/** What the hand-made example of a block is called, where "Together" is not what it shows. */
+const togetherTitle = { input: 'Every kind', output: 'As a percent' };
 // The registry's gallery and carousel hold two things each, which is the least that shows them. Three shows what they are for.
 const more = {
   gallery: `{% gallery columns=3 %}
@@ -322,7 +352,7 @@ ${Object.keys(block.attributes).length > 0 ? '[Options](#options)\n\n' : ''}## E
 
 ${notDrawn[name] ? `${notDrawn[name]}\n\n` : ''}${drawn(name, example, 3)}
 
-${together[name] ? `## Together\n\n${drawn(name, together[name], 3)}\n\n` : ''}${name === 'icon' ? `## Every icon\n\nThe name under each one is what goes in \`name\`.\n\n{% icons /%}\n\n` : ''}${name === 'form' ? `## Every field\n\nEach kind of field a form takes, drawn here outside a form, so nothing is sent. Each has its own page.\n\n{% section %}\n${Object.entries(fields).map(([kind, field]) => fieldTag(kind, field)).join('\n\n')}\n\n{% field kind="button" label="Send message" /%}\n{% /section %}\n\n${Object.keys(fields).map((kind) => `- [${kind} field](/library/${kind}-field/)`).join('\n')}\n\n` : ''}## Options
+${together[name] ? `## ${togetherTitle[name] ?? 'Together'}\n\n${drawn(name, together[name], 3)}\n\n` : ''}${name === 'icon' ? `## Every icon\n\nThe name under each one is what goes in \`name\`.\n\n{% icons /%}\n\n` : ''}${name === 'form' ? `## Every field\n\nEach kind of field a form takes, drawn here outside a form, so nothing is sent. Each has its own page.\n\n{% section %}\n${Object.entries(fields).map(([kind, field]) => fieldTag(kind, field)).join('\n\n')}\n\n{% field kind="button" label="Send message" /%}\n{% /section %}\n\n${Object.keys(fields).map((kind) => `- [${kind} field](/library/${kind}-field/)`).join('\n')}\n\n` : ''}## Options
 
 ${table(block)}
 ${options

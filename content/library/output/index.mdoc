@@ -1,0 +1,65 @@
+---
+title: output
+description: "The output block. A value shown in a sentence. A sentence shows that number. See input."
+---
+
+# output
+
+A value shown in a sentence. A sentence shows that number. See input.
+
+[Options](#options)
+
+## Example
+
+{% section %}
+We have fixed bikes for {% output value="years" /%} years.
+
+{% calc name="years" formula="2026 - 1987" /%}
+{% /section %}
+
+```markdoc {% process=false %}
+We have fixed bikes for {% output value="years" /%} years.
+
+{% calc name="years" formula="2026 - 1987" /%}
+```
+
+## As a percent
+
+{% section %}
+{% input name="price" label="Price" value=80 min=1 /%}
+
+{% input name="off" label="Money off" value=20 min=0 /%}
+
+{% calc name="share" formula="off / price" /%}
+
+That is {% output value="share" format="percent" /%} off.
+{% /section %}
+
+```markdoc {% process=false %}
+{% input name="price" label="Price" value=80 min=1 /%}
+
+{% input name="off" label="Money off" value=20 min=0 /%}
+
+{% calc name="share" formula="off / price" /%}
+
+That is {% output value="share" format="percent" /%} off.
+```
+
+## Options
+
+{% table %}
+---
+- Option
+- What it does
+- Takes
+---
+- `value`&nbsp;*
+- The name of the input or the calc to show.
+- Text
+---
+- `format`
+- How it is written. `percent` shows 0.25 as 25%.
+- `"number"` (default), `"percent"`
+{% /table %}
+
+\* Required.

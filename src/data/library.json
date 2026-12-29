@@ -14,7 +14,10 @@
       "title": "Input",
       "names": [
         "button",
-        "form"
+        "form",
+        "input",
+        "calc",
+        "output"
       ],
       "inside": {
         "form": [
@@ -36,16 +39,11 @@
         "card",
         "callout",
         "details",
-        "tabs",
+        "tab",
         "steps",
         "badge",
         "icon"
-      ],
-      "inside": {
-        "tabs": [
-          "tab"
-        ]
-      }
+      ]
     },
     {
       "title": "Media",
@@ -74,12 +72,6 @@
       "names": [
         "person",
         "quote"
-      ]
-    },
-    {
-      "title": "More",
-      "names": [
-        "tab"
       ]
     }
   ]

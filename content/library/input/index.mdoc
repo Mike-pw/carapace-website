@@ -1,0 +1,117 @@
+---
+title: input
+description: "The input block. A number, a slider, a tick box or a choice the visitor sets, for the page’s sums."
+---
+
+# input
+
+A number, a slider, a tick box or a choice the visitor sets, for the page’s sums. A visitor sets a value and the page works something out, such as a quote. Nothing is sent.
+
+[Options](#options)
+
+## Example
+
+{% section %}
+{% input name="guests" label="Guests" value=10 min=1 /%}
+
+{% calc name="pizzas" formula="roundup(guests * 3 / 8)" /%}
+
+You need {% output value="pizzas" /%} pizzas.
+
+{% callout visible="guests > 20" %}
+Order a day ahead.
+{% /callout %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% input name="guests" label="Guests" value=10 min=1 /%}
+
+{% calc name="pizzas" formula="roundup(guests * 3 / 8)" /%}
+
+You need {% output value="pizzas" /%} pizzas.
+
+{% callout visible="guests > 20" %}
+Order a day ahead.
+{% /callout %}
+```
+
+## Every kind
+
+{% section %}
+{% input
+   name="size"
+   label="Size"
+   type="select"
+   options="Small: 18, Medium: 26, Large: 34" /%}
+
+{% input name="wrap" label="Gift wrap" type="checkbox" /%}
+
+{% input name="cakes" label="How many" type="range" value=2 min=1 max=10 /%}
+
+{% input name="tip" label="Tip" value=0 min=0 /%}
+
+{% calc name="total" formula="(size + wrap * 3) * cakes + tip" /%}
+
+That is {% output value="total" /%} dollars for {% output value="cakes" /%} cakes.
+{% /section %}
+
+```markdoc {% process=false %}
+{% input
+   name="size"
+   label="Size"
+   type="select"
+   options="Small: 18, Medium: 26, Large: 34" /%}
+
+{% input name="wrap" label="Gift wrap" type="checkbox" /%}
+
+{% input name="cakes" label="How many" type="range" value=2 min=1 max=10 /%}
+
+{% input name="tip" label="Tip" value=0 min=0 /%}
+
+{% calc name="total" formula="(size + wrap * 3) * cakes + tip" /%}
+
+That is {% output value="total" /%} dollars for {% output value="cakes" /%} cakes.
+```
+
+## Options
+
+{% table %}
+---
+- Option
+- What it does
+- Takes
+---
+- `name`&nbsp;*
+- What formulas call it: lower-case letters, digits and _.
+- Text
+---
+- `label`&nbsp;*
+- The words beside the field.
+- Text
+---
+- `type`
+- `checkbox` gives 1 or 0. `select` needs `options`.
+- `"number"` (default), `"range"`, `"checkbox"`, `"select"`
+---
+- `options`
+- A select’s choices: "Small: 8, Large: 12".
+- Text
+---
+- `value`
+- Where it starts. With none, 0 or the first choice.
+- A number
+---
+- `min`
+- The least.
+- A number
+---
+- `max`
+- The most.
+- A number
+---
+- `step`
+- The size of one step.
+- A number. Default `1`.
+{% /table %}
+
+\* Required.
