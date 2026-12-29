@@ -15,4 +15,39 @@ This block draws one of the site’s lists, and this site has none. So it is sho
 {% entries from="drinks" show="serves, minutes" /%}
 ```
 
-Every attribute, with its type and default, is under [Options](/library/entries/options/).
+## Options
+
+{% table %}
+---
+- Option
+- What it does
+- Takes
+---
+- `from` (needed)
+- The list’s name, which is its folder in `content/`.
+- Text
+---
+- `show`
+- The list’s fields to show on each card: `show="serves, minutes"`. The title, description, picture and date are always shown.
+- Text
+---
+- `sort`
+- The order: by title, newest first by `date`, or by `order`, low numbers first.
+- `"title"`, `"newest"`, `"order"`. Left out, it is `"title"`.
+---
+- `limit`
+- Show only this many, from the top of the order.
+- A number
+---
+- `perPage`
+- Split the list over pages, this many to each: `/drinks/`, then `/drinks/2/`, with links between them under the list. One such list to a page, and not with `limit`.
+- A number
+---
+- `columns`
+- How many columns on a wide screen.
+- `2`, `3`, `4`. Left out, it is `3`.
+---
+- `heading`
+- The level of each entry’s title: 3 when the list sits under a `##`.
+- `2`, `3`. Left out, it is `2`.
+{% /table %}

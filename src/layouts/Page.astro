@@ -11,6 +11,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import CopyCode from '../behaviours/CopyCode.astro';
 import ThemeSwitch from '../behaviours/ThemeSwitch.astro';
+import KeepPlace from '../behaviours/KeepPlace.astro';
+import CopyLink from '../behaviours/CopyLink.astro';
 import library from '../data/library.json';
 import nav from '../data/nav.json';
 import site from '../../content/site.json';
@@ -29,12 +31,12 @@ const isDoc = section === 'docs';
 const isPost = section === 'blog' && page.id !== 'blog/index' && page.id !== 'blog';
 // The three install pages share one format, and a list of their headings beside them.
 const isInstall = section === 'get-started';
-// The library: a page for all the blocks, and two for each block, Usage and Options, which are its tabs.
+// The library: a page for all the blocks, and one for each block.
 const isLibrary = section === 'library';
-const [, block, tab] = page.id.split('/');
+const [, block] = page.id.split('/');
 const blockAddress = block && block !== 'index' ? `/library/${block}/` : undefined;
 const groups = isLibrary ? library.groups : [];
-const toc = isDoc || isPost || isInstall || isLibrary ? headings.filter((h) => h.depth === 2) : [];
+const toc = isDoc || isPost || isInstall || blockAddress ? headings.filter((h) => h.depth === 2) : [];
 const day = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 // The one address search engines should list for this page.
 const canonical = new URL(path, Astro.site).href;
@@ -117,12 +119,6 @@ const shareImage = new URL('/share-image-1200x630.png', Astro.site).href;
             ))}
           </nav>
           <main id="content" class="prose">
-            {blockAddress && (
-              <nav class="tabs" aria-label="Pages of this block">
-                <a href={blockAddress} aria-current={tab === 'options' ? undefined : 'page'}>Usage</a>
-                <a href={`${blockAddress}options/`} aria-current={tab === 'options' ? 'page' : undefined}>Options</a>
-              </nav>
-            )}
             <slot />
           </main>
           <div class="toc">
@@ -136,7 +132,8 @@ const shareImage = new URL('/share-image-1200x630.png', Astro.site).href;
                 </ul>
               </nav>
             )}
-            {blockAddress && tab !== 'options' && <ThemeSwitch />}
+            {blockAddress && <ThemeSwitch />}
+            <KeepPlace />
           </div>
         </div>
       ) : isPost || isInstall ? (
@@ -186,5 +183,6 @@ const shareImage = new URL('/share-image-1200x630.png', Astro.site).href;
         <li><a href="/privacy/">Privacy</a></li>
       </ul>
     </div>
+    <CopyLink />
   </footer>
 </Default>

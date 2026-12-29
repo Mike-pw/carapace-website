@@ -11,11 +11,11 @@ The people behind the business, in a grid: a picture, a name, what they do and a
 
 {% section %}
 {% people %}
-{% person name="Ana Ruiz" role="Head mechanic" %}
+{% person name="Ana Ruiz" role="Head mechanic" image="./portrait-1.jpg" %}
 Twenty years of building wheels.
 {% /person %}
 
-{% person name="Tom Becker" role="Front of shop" %}
+{% person name="Tom Becker" role="Front of shop" image="./portrait-2.jpg" %}
 Knows every part number by heart.
 {% /person %}
 {% /people %}
@@ -23,14 +23,16 @@ Knows every part number by heart.
 
 ```markdoc {% process=false %}
 {% people %}
-{% person name="Ana Ruiz" role="Head mechanic" %}
+{% person name="Ana Ruiz" role="Head mechanic" image="./portrait-1.jpg" %}
 Twenty years of building wheels.
 {% /person %}
 
-{% person name="Tom Becker" role="Front of shop" %}
+{% person name="Tom Becker" role="Front of shop" image="./portrait-2.jpg" %}
 Knows every part number by heart.
 {% /person %}
 {% /people %}
 ```
 
-Every attribute, with its type and default, is under [Options](/library/people/options/).
+## Options
+
+This block takes no options.

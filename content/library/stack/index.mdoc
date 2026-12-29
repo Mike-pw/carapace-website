@@ -25,6 +25,23 @@ Items in a row or column, with even spacing. A few unlike items belong together 
 {% /stack %}
 ```
 
+## Options
+
+{% table %}
+---
+- Option
+- What it does
+- Takes
+---
+- `direction`
+- Which way the items run.
+- `"column"`, `"row"`. Left out, it is `"column"`.
+---
+- `gap`
+- The space between items.
+- `"sm"`, `"md"`, `"lg"`. Left out, it is `"md"`.
+{% /table %}
+
 ## direction
 
 Which way the items run.
@@ -122,5 +139,3 @@ The space between items.
 {% button href="/contact/" label="Talk to us" tone="plain" /%}
 {% /stack %}
 ```
-
-Every attribute, with its type and default, is under [Options](/library/stack/options/).

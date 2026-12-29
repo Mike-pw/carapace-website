@@ -37,4 +37,35 @@ One plan, inside `plans`. Only inside `plans`: one for each price. What it inclu
 {% /plans %}
 ```
 
-Every attribute, with its type and default, is under [Options](/library/plan/options/).
+## Options
+
+{% table %}
+---
+- Option
+- What it does
+- Takes
+---
+- `name` (needed)
+- What the plan is called.
+- Text
+---
+- `price` (needed)
+- The price as it should read, with its currency, such as "$60" or "Free".
+- Text
+---
+- `per`
+- What the price is for, such as "per month" or "per bike".
+- Text
+---
+- `href`
+- Where the plan’s button goes. With no href there is no button.
+- link
+---
+- `action`
+- The words on the button. Needed with href.
+- Text
+---
+- `featured`
+- True for the one plan to draw the eye to.
+- `true` or `false`. Left out, it is `false`.
+{% /table %}

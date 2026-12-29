@@ -583,11 +583,10 @@ pre.language-md {
 
 .docs-nav-group {
   margin: 1.1rem 0 0.35rem;
+  padding-inline: 0.7rem;
   color: var(--muted);
   font-size: 0.78rem;
   font-weight: 650;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .library .docs-nav li + li {
@@ -601,33 +600,26 @@ pre.language-md {
 .library .docs-nav {
   max-height: calc(100vh - 5.5rem);
   overflow-y: auto;
+  /* The room for the scroll bar is always kept, so the names don't move sideways when it comes and goes. */
+  scrollbar-gutter: stable;
   padding-bottom: 2rem;
 }
 
-/* A block's two pages, as tabs above its name. They are two links, so they need no script. */
-.tabs {
-  display: flex;
-  gap: 0.25rem;
-  margin: 0 0 1.4rem;
-  border-bottom: 1px solid var(--line);
+/* The page keeps the room for its own scroll bar too: a short page and a long one sit in the same place. */
+html:has(.library) {
+  scrollbar-gutter: stable;
 }
 
-.tabs a {
-  padding: 0.55rem 0.9rem;
-  margin-bottom: -1px;
-  border-bottom: 2px solid transparent;
-  color: var(--muted);
-  font-weight: 600;
-  text-decoration: none;
+/* A heading's link, once it has been copied. */
+.heading-link[data-copied] {
+  opacity: 1;
 }
 
-.tabs a:hover {
-  color: var(--ink);
-}
-
-.tabs a[aria-current='page'] {
-  color: var(--ink);
-  border-bottom-color: var(--accent);
+.heading-link[data-copied]::before {
+  content: 'Link copied';
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
 .library .prose {
@@ -727,7 +719,13 @@ pre.language-md {
   --warn-soft: #33260f;
   --warn-line: #5e461d;
   --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 30%);
+  --font: ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif;
   --font-heading: var(--font);
+  --radius: 26px;
+  --radius-sm: 999px;
+  --speed: 320ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  font-family: var(--font);
   color-scheme: dark;
 }
 
@@ -744,9 +742,13 @@ pre.language-md {
   --on-accent: #ffffff;
   --accent-ink: #2a6134;
   --accent-soft: #e6f1e3;
+  --font: Georgia, 'Times New Roman', serif;
   --font-heading: Georgia, 'Times New Roman', serif;
-  --radius: 4px;
-  --radius-sm: 2px;
+  --radius: 0;
+  --radius-sm: 0;
+  --shadow: 6px 6px 0 #dfdccb;
+  --speed: 0ms;
+  font-family: var(--font);
 }
 
 @media (max-width: 68rem) {

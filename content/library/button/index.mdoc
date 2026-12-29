@@ -17,6 +17,27 @@ A link drawn as a button. The page has one thing it wants people to do, such as 
 {% button href="/pricing/" label="See the plans" /%}
 ```
 
+## Options
+
+{% table %}
+---
+- Option
+- What it does
+- Takes
+---
+- `href` (needed)
+- Where the button goes.
+- link
+---
+- `label` (needed)
+- The words on the button. Say what happens, such as Book a table.
+- Text
+---
+- `tone`
+- Use plain for a second, quieter button beside the main one.
+- `"accent"`, `"plain"`. Left out, it is `"accent"`.
+{% /table %}
+
 ## tone
 
 Use plain for a second, quieter button beside the main one.
@@ -40,5 +61,3 @@ Use plain for a second, quieter button beside the main one.
 ```markdoc {% process=false %}
 {% button href="/pricing/" label="See the plans" tone="plain" /%}
 ```
-
-Every attribute, with its type and default, is under [Options](/library/button/options/).
