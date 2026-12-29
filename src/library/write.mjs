@@ -127,6 +127,10 @@ ${fence('- Brakes\n- Gears\n- Wheels\n\n1. Book a day.\n2. Bring the bike.\n3. R
 ${fence('> Measure twice, cut once.')}
 
 A quote from a named person, with their role and picture, is the [quote](/library/quote/) block.
+
+## The rest
+
+A block is a Markdoc tag, and everything else on a page is Markdown. [Markdoc’s own docs](https://markdoc.dev/docs/syntax) have the whole syntax.
 `,
   image: `---
 title: image
