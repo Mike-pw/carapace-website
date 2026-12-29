@@ -1156,6 +1156,8 @@ html:has(.library) {
 
   .story-step {
     max-width: none;
+  }
+}
 
 /* ---------- The header on a phone ---------- */
 
