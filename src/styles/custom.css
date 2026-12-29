@@ -79,6 +79,24 @@ a.card-accent h3::after {
   color: var(--accent-ink);
 }
 
+/* A plan's button fits its words on a wide screen and fills the card on a phone (Mike, 2026-12-29). */
+.plan .button {
+  justify-content: center;
+}
+
+@media (min-width: 40rem) {
+  .plan .button {
+    align-self: flex-start;
+  }
+}
+
+/* An icon in a card's heading sits beside the words, a little apart. */
+.card :is(h2, h3) > .icon {
+  margin-right: 0.35rem;
+  vertical-align: -0.15em;
+  color: var(--accent-ink);
+}
+
 /* ---------- Header ---------- */
 
 /* The mark is coral and 36px, so it is seen (Mike, 2026-12-26). The name beside it is ink,
