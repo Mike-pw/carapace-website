@@ -20,7 +20,8 @@
     if (here) {
       const box = list.getBoundingClientRect();
       const item = here.getBoundingClientRect();
-      if (item.top < box.top || item.bottom > box.bottom) list.scrollTop += item.top - box.top - box.height / 2;
+      // Only when none of it shows. One that is cut by the list's edge was just clicked there, and moving it would make the list jump.
+      if (item.bottom <= box.top || item.top >= box.bottom) list.scrollTop += item.top - box.top - box.height / 2;
     }
     addEventListener('pagehide', () => {
       try {
