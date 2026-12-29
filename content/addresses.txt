@@ -50,6 +50,7 @@
 /library/badge/
 /library/business/
 /library/button/
+/library/calc/
 /library/callout/
 /library/card/
 /library/carousel/
@@ -68,11 +69,13 @@
 /library/hero/
 /library/icon/
 /library/image/
+/library/input/
 /library/logos/
 /library/long-text-field/
 /library/markdown/
 /library/media/
 /library/number-field/
+/library/output/
 /library/people/
 /library/person/
 /library/phone-field/

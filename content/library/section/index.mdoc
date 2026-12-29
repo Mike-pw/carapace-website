@@ -39,9 +39,17 @@ We are open Monday to Friday, 9 to 5.
 - The background of the band. `accent` is a pale wash of the site’s accent colour.
 - `"plain"` (default), `"accent"`
 ---
+- `width`
+- `full` runs the band from edge to edge of the screen. What it holds keeps to the page’s width.
+- `"default"` (default), `"full"`
+---
 - `reveal`
 - Fades the section in when a visitor scrolls to it. Decoration: leave it out unless the person asks for motion.
 - `true` or `false`. Default `false`.
+---
+- `visible`
+- A formula, such as "guests > 20". The section shows only while it is true. See input.
+- Text
 {% /table %}
 
 ## tone
@@ -78,6 +86,46 @@ We are open Monday to Friday, 9 to 5.
 
 ```markdoc {% process=false %}
 {% section tone="accent" %}
+## Opening hours
+
+We are open Monday to Friday, 9 to 5.
+{% /section %}
+```
+
+## width
+
+`full` runs the band from edge to edge of the screen. What it holds keeps to the page’s width.
+
+### "default" (default)
+
+{% section %}
+{% section tone="accent" width="default" %}
+#### Opening hours
+
+We are open Monday to Friday, 9 to 5.
+{% /section %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% section tone="accent" width="default" %}
+## Opening hours
+
+We are open Monday to Friday, 9 to 5.
+{% /section %}
+```
+
+### "full"
+
+{% section %}
+{% section tone="accent" width="full" %}
+#### Opening hours
+
+We are open Monday to Friday, 9 to 5.
+{% /section %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% section tone="accent" width="full" %}
 ## Opening hours
 
 We are open Monday to Friday, 9 to 5.

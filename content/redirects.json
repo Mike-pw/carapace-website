@@ -8,5 +8,6 @@
   { "from": "/library/media/", "to": "/library/embed/" },
   { "from": "/library/stats/", "to": "/library/stat/" },
   { "from": "/library/plans/", "to": "/library/plan/" },
-  { "from": "/library/people/", "to": "/library/person/" }
+  { "from": "/library/people/", "to": "/library/person/" },
+  { "from": "/library/tabs/", "to": "/library/tab/" }
 ]
