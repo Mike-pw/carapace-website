@@ -272,7 +272,12 @@ const table = (block) => {
     [
       cell(`${code(attribute)}${a.required ? ' (needed)' : ''}`),
       cell(a.description),
-      cell(`${a.values ? a.values.map((value) => code(show(value))).join(', ') : (kinds[a.type] ?? a.type)}${a.default === undefined ? '' : `. Left out, it is ${code(show(a.default))}.`}`),
+      // The default comes first and says so. Where there is no list of values, it is named after the kind.
+      cell(
+        a.values
+          ? [...a.values.filter((value) => value === a.default), ...a.values.filter((value) => value !== a.default)].map((value) => `${code(show(value))}${value === a.default ? ' (default)' : ''}`).join(', ')
+          : `${kinds[a.type] ?? a.type}${a.default === undefined ? '' : `. Default ${code(show(a.default))}.`}`,
+      ),
     ].join('\n'),
   );
   return ['{% table %}', ['- Option', '- What it does', '- Takes'].join('\n'), ...rows].join('\n---\n') + '\n{% /table %}';
