@@ -12,7 +12,6 @@ import { join } from 'node:path';
 import CopyCode from '../behaviours/CopyCode.astro';
 import ThemeSwitch from '../behaviours/ThemeSwitch.astro';
 import KeepPlace from '../behaviours/KeepPlace.astro';
-import CopyLink from '../behaviours/CopyLink.astro';
 import library from '../data/library.json';
 import nav from '../data/nav.json';
 import site from '../../content/site.json';
@@ -206,6 +205,5 @@ const shareImage = new URL('/share-image-1200x630.png', Astro.site).href;
         <li><a href="/privacy/">Privacy</a></li>
       </ul>
     </div>
-    <CopyLink />
   </footer>
 </Default>

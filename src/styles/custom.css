@@ -681,18 +681,6 @@ html:has(.library) {
   margin-bottom: 0;
 }
 
-/* A heading's link, once it has been copied. */
-.heading-link[data-copied] {
-  opacity: 1;
-}
-
-.heading-link[data-copied]::before {
-  content: 'Link copied';
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 0;
-}
-
 .library .prose {
   max-width: 52rem;
 }
