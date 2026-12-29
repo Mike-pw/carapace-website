@@ -31,4 +31,22 @@ export const blocks = {
     behaviour: 'icon-find',
     component: './src/blocks/Icons.astro',
   },
+  shot: {
+    description: 'A drawn picture of one step of how Carapace works.',
+    useWhen: 'On this site’s own pages, where a screenshot would be a wall of text.',
+    attributes: {
+      kind: {
+        type: 'string',
+        description: 'Which step.',
+        required: true,
+        values: ['command', 'connect', 'ask', 'build', 'preview', 'checks', 'approve', 'refused', 'caught'],
+      },
+      caption: { type: 'string', description: 'A line under the picture.', required: false },
+    },
+    children: 'none',
+    example: '{% shot kind="ask" /%}',
+    markdown: ({ caption }) => (caption ? String(caption) : ''),
+    behaviour: null,
+    component: './src/blocks/Shot.astro',
+  },
 };
