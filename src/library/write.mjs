@@ -219,7 +219,7 @@ const notShown = {
 
 /** Two pictures look the same in two, three or four columns. Where the options are drawn, a gallery holds six. */
 const fuller = {
-  gallery: (example) => example.replace(/((?:^!\[.*\n)+)/m, (pictures) => pictures.repeat(3)),
+  gallery: (example) => example.replace(/((?:^!\[.*\n)+)/m, (pictures) => pictures.repeat(2)),
 };
 
 /** The registry's people have no pictures, since it can't ship any. Here each gets a drawn stand-in. */
@@ -231,7 +231,17 @@ const together = {
   // Both tones in one row, since a page puts them together: the one thing to do, and the quieter one beside it.
   button: '{% stack direction="row" %}\n{% button href="/get-started/" label="Get started" /%}\n\n{% button href="/pricing/" label="See the plans" tone="plain" /%}\n{% /stack %}\n',
 };
-const shown = (name, block) => (name === 'people' || name === 'person' ? faces(block.example) : block.example);
+// The registry's gallery and carousel hold two things each, which is the least that shows them. Three shows what they are for.
+const more = {
+  gallery: `{% gallery columns=3 %}
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
+{% /gallery %}
+`,
+  carousel: (example) => example.replace('{% /carousel %}', '\n{% quote by="Priya Shah" %}\nThey fixed what two other shops couldn’t.\n{% /quote %}\n{% /carousel %}'),
+};
+const shown = (name, block) => (name === 'people' || name === 'person' ? faces(block.example) : typeof more[name] === 'function' ? more[name](block.example) : (more[name] ?? block.example));
 
 /** What an option takes, in words a person uses. */
 const kinds = { string: 'Text', boolean: '`true` or `false`', number: 'A number', url: 'A file or an address' };
