@@ -1,0 +1,33 @@
+---
+title: text field
+description: "The text field of a Carapace form. One line of text. A name, a company, a subject: anything short."
+---
+
+# text field
+
+One line of text. A name, a company, a subject: anything short.
+
+## Example
+
+It is drawn here outside a form, so it sends nothing.
+
+{% section %}
+{% field kind="text" label="Your name" /%}
+{% /section %}
+
+## How it is written
+
+A field is a line in `carapace.settings.json`, under the form’s `fields`. A page never holds a field: it holds the [form](/library/form/) by its name.
+
+```json
+{
+  "name": "your",
+  "label": "Your name",
+  "type": "text",
+  "required": true
+}
+```
+
+## What the browser does
+
+For a field named `name`, `company` or `city`, the browser offers what it has saved.

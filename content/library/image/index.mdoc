@@ -1,0 +1,30 @@
+---
+title: image
+description: A picture on a Carapace page is plain Markdown. The build resizes it, writes modern formats and refuses one with no description.
+---
+
+# image
+
+A picture is plain Markdown, with no block: its description, then the file, which sits next to the page.
+
+## Example
+
+{% section %}
+![A bike on a repair stand in the workshop](./workshop.jpg)
+{% /section %}
+
+```markdoc {% process=false %}
+![A bike on a repair stand in the workshop](./workshop.jpg)
+```
+
+## What the build does
+
+- It makes smaller copies for smaller screens, in a modern format, so a phone loads less.
+- It writes the picture’s width and height into the page, so nothing jumps while it loads.
+- It stops when the description is missing, since a screen reader has nothing to read.
+
+## With more around it
+
+- A caption or a credit: the [figure](/library/figure/) block.
+- Several pictures that open large: the [gallery](/library/gallery/) block.
+- A video or a map: the [media](/library/media/) block.

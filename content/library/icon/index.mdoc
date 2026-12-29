@@ -1,0 +1,37 @@
+---
+title: icon
+description: "The icon block. An icon from the Lucide set. A small symbol helps people scan, such as next to a feature. Never as the only label."
+---
+
+# icon
+
+An icon from the Lucide set. A small symbol helps people scan, such as next to a feature. Never as the only label.
+
+[Options](#options)
+
+## Example
+
+{% section %}
+{% icon name="check" label="Included" /%}
+{% /section %}
+
+```markdoc {% process=false %}
+{% icon name="check" label="Included" /%}
+```
+
+## Options
+
+{% table %}
+---
+- Option
+- What it does
+- Takes
+---
+- `name` (needed)
+- The name of a Lucide icon, such as check or arrow-right (lucide.dev/icons).
+- Text
+---
+- `label`
+- What it means, when the text next to it does not say. Leave out if decorative.
+- Text
+{% /table %}

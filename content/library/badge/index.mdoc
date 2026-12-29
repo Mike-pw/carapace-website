@@ -1,0 +1,81 @@
+---
+title: badge
+description: "The badge block. A word or two in a small pill, inside a line of text or a heading. One item needs a short label, such as New, Popular or Sold out."
+---
+
+# badge
+
+A word or two in a small pill, inside a line of text or a heading. One item needs a short label, such as New, Popular or Sold out. Goes inside a line, like icon.
+
+[Options](#options)
+
+## Example
+
+{% section %}
+### Tune-up {% badge label="Popular" tone="accent" /%}
+{% /section %}
+
+```markdoc {% process=false %}
+### Tune-up {% badge label="Popular" tone="accent" /%}
+```
+
+## Options
+
+{% table %}
+---
+- Option
+- What it does
+- Takes
+---
+- `label` (needed)
+- The words in the pill. One or two.
+- Text
+---
+- `tone`
+- The colour: plain, the accent colour, or the colour of a tip or a warning.
+- `"plain"`, `"accent"`, `"success"`, `"warning"`. Left out, it is `"plain"`.
+{% /table %}
+
+## tone
+
+The colour: plain, the accent colour, or the colour of a tip or a warning.
+
+### "plain" (the default)
+
+{% section %}
+#### Tune-up {% badge label="Popular" tone="plain" /%}
+{% /section %}
+
+```markdoc {% process=false %}
+### Tune-up {% badge label="Popular" tone="plain" /%}
+```
+
+### "accent"
+
+{% section %}
+#### Tune-up {% badge label="Popular" tone="accent" /%}
+{% /section %}
+
+```markdoc {% process=false %}
+### Tune-up {% badge label="Popular" tone="accent" /%}
+```
+
+### "success"
+
+{% section %}
+#### Tune-up {% badge label="Popular" tone="success" /%}
+{% /section %}
+
+```markdoc {% process=false %}
+### Tune-up {% badge label="Popular" tone="success" /%}
+```
+
+### "warning"
+
+{% section %}
+#### Tune-up {% badge label="Popular" tone="warning" /%}
+{% /section %}
+
+```markdoc {% process=false %}
+### Tune-up {% badge label="Popular" tone="warning" /%}
+```

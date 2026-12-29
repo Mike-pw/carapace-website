@@ -1,0 +1,49 @@
+---
+title: person
+description: "The person block. One person, inside `people`. Only inside `people`: one for each person. Use only what the person gave you, and never invent someone."
+---
+
+# person
+
+One person, inside `people`. Only inside `people`: one for each person. Use only what the person gave you, and never invent someone.
+
+[Options](#options)
+
+## Example
+
+{% section %}
+{% people %}
+{% person name="Ana Ruiz" role="Head mechanic" image="./portrait-1.jpg" %}
+Twenty years of building wheels.
+{% /person %}
+{% /people %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% people %}
+{% person name="Ana Ruiz" role="Head mechanic" image="./portrait-1.jpg" %}
+Twenty years of building wheels.
+{% /person %}
+{% /people %}
+```
+
+## Options
+
+{% table %}
+---
+- Option
+- What it does
+- Takes
+---
+- `name` (needed)
+- The person’s name.
+- Text
+---
+- `role`
+- What they do.
+- Text
+---
+- `image`
+- A picture of the person: a file next to the page, cropped square. It needs no alt text, since the name is beside it.
+- A file or an address
+{% /table %}

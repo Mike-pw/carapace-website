@@ -1,0 +1,83 @@
+---
+title: button
+description: "The button block. A link drawn as a button. The page has one thing it wants people to do, such as Get started or Book a table. One or two on a page."
+---
+
+# button
+
+A link drawn as a button. The page has one thing it wants people to do, such as Get started or Book a table. One or two on a page. Any other link is a Markdown link.
+
+[Options](#options)
+
+## Example
+
+{% section %}
+{% button href="/pricing/" label="See the plans" /%}
+{% /section %}
+
+```markdoc {% process=false %}
+{% button href="/pricing/" label="See the plans" /%}
+```
+
+## Together
+
+{% section %}
+{% stack direction="row" %}
+{% button href="/get-started/" label="Get started" /%}
+
+{% button href="/pricing/" label="See the plans" tone="plain" /%}
+{% /stack %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% stack direction="row" %}
+{% button href="/get-started/" label="Get started" /%}
+
+{% button href="/pricing/" label="See the plans" tone="plain" /%}
+{% /stack %}
+```
+
+## Options
+
+{% table %}
+---
+- Option
+- What it does
+- Takes
+---
+- `href` (needed)
+- Where the button goes.
+- link
+---
+- `label` (needed)
+- The words on the button. Say what happens, such as Book a table.
+- Text
+---
+- `tone`
+- Use plain for a second, quieter button beside the main one.
+- `"accent"`, `"plain"`. Left out, it is `"accent"`.
+{% /table %}
+
+## tone
+
+Use plain for a second, quieter button beside the main one.
+
+### "accent" (the default)
+
+{% section %}
+{% button href="/pricing/" label="See the plans" tone="accent" /%}
+{% /section %}
+
+```markdoc {% process=false %}
+{% button href="/pricing/" label="See the plans" tone="accent" /%}
+```
+
+### "plain"
+
+{% section %}
+{% button href="/pricing/" label="See the plans" tone="plain" /%}
+{% /section %}
+
+```markdoc {% process=false %}
+{% button href="/pricing/" label="See the plans" tone="plain" /%}
+```

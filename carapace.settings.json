@@ -1,0 +1,39 @@
+{
+  "layout": "./src/layouts/Page.astro",
+  "analytics": {
+    "cloudflare": "4e4d87b6f6b54a068f5c622c5436ed66"
+  },
+  "forms": {
+    "contact": {
+      "endpoint": "https://api.web3forms.com/submit",
+      "fields": [
+        {
+          "name": "name",
+          "label": "Your name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "email",
+          "label": "Email",
+          "type": "email",
+          "required": true
+        },
+        {
+          "name": "message",
+          "label": "Message",
+          "type": "long-text",
+          "required": true
+        },
+        {
+          "name": "access_key",
+          "type": "hidden",
+          "value": "4a408ba5-d3a5-4161-9783-8b52b2b7cba0"
+        }
+      ],
+      "submit": "Send message",
+      "thanks": "/thanks/",
+      "thanksField": "redirect"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+---
+title: quote
+description: "The quote block. What someone said about the business, with their name under it. A customer’s own words make the case. The words go between the tags."
+---
+
+# quote
+
+What someone said about the business, with their name under it. A customer’s own words make the case. The words go between the tags. Never invent one: use only what the person gave you.
+
+[Options](#options)
+
+## Example
+
+{% section %}
+{% quote by="Maya Okafor" role="Customer since 2019" %}
+They had my bike back on the road the same day.
+{% /quote %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% quote by="Maya Okafor" role="Customer since 2019" %}
+They had my bike back on the road the same day.
+{% /quote %}
+```
+
+## Options
+
+{% table %}
+---
+- Option
+- What it does
+- Takes
+---
+- `by` (needed)
+- Who said it.
+- Text
+---
+- `role`
+- Who they are to the business, such as "Customer since 2019" or their job and company.
+- Text
+---
+- `image`
+- A small picture of the person: a file next to the page. It needs no alt text, since the name is beside it.
+- A file or an address
+{% /table %}

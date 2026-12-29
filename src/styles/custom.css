@@ -1,7 +1,7 @@
 /*
  * What is carapace-cms.com's own, on top of Carapace's stylesheet (the page frame and the
  * blocks, in the package). This file loads after it: the brand first, then the header's extras,
- * the docs, the home page and the demo page.
+ * the docs, the home page and the library.
  */
 
 /*
@@ -571,4 +571,220 @@ pre.language-md {
 .language-md .token.list {
   color: #ff9d7a;
   font-weight: 700;
+}
+
+/* ---------- The library ---------- */
+
+/* The blocks in the side list, under their groups. */
+.docs-nav-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.docs-nav-group {
+  margin: 1.1rem 0 0.35rem;
+  padding-inline: 0.7rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.library .docs-nav li + li {
+  margin-top: 0;
+}
+
+.library .docs-nav a {
+  padding-block: 0.28rem;
+}
+
+.library .docs-nav {
+  max-height: calc(100vh - 5.5rem);
+  overflow-y: auto;
+  /* The room for the scroll bar is always kept, so the names don't move sideways when it comes and goes. */
+  scrollbar-gutter: stable;
+  padding-bottom: 2rem;
+}
+
+/* The page keeps the room for its own scroll bar too: a short page and a long one sit in the same place. */
+html:has(.library) {
+  scrollbar-gutter: stable;
+}
+
+/* The library's fields, each in its own box: the same space between them as inside a real form. */
+.field-shown {
+  margin-bottom: 0.9rem;
+}
+
+.field-shown:last-child {
+  margin-bottom: 0;
+}
+
+/* A heading's link, once it has been copied. */
+.heading-link[data-copied] {
+  opacity: 1;
+}
+
+.heading-link[data-copied]::before {
+  content: 'Link copied';
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.library .prose {
+  max-width: 52rem;
+}
+
+/* The frame an example is drawn in. It is a plain section, so it holds whatever a page can. */
+.library main > .section {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--text);
+  margin-bottom: 0.9rem;
+  overflow: hidden;
+}
+
+/* A hero spans the page it opens. In a frame it stays inside, with a heading sized for the frame. */
+.library main > .section .hero {
+  --hero-width: 100%;
+  margin-bottom: 0;
+}
+
+.library main > .section .hero :is(h2, h3, h4) {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+/* The looks to try. The buttons are shown by the script that makes them work. */
+.looks {
+  margin-top: 2rem;
+}
+
+.looks ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.looks li + li {
+  margin: 0;
+}
+
+.looks button {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.looks button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.looks-note {
+  margin: 0.8rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/*
+ * Each look is a set of the theme's values, set on the frames only. A block reads nothing else,
+ * so it is redrawn with no rule of its own changed. "Carapace's own" is what a new site starts with.
+ */
+[data-look='plain'] .library main > .section {
+  --accent: #2f5bd3;
+  --on-accent: #ffffff;
+  --accent-ink: #2f5bd3;
+  --accent-soft: #eef3ff;
+  --font-heading: var(--font);
+}
+
+[data-look='dark'] .library main > .section {
+  --paper: #0d1b2a;
+  --paper-2: #1b2b3c;
+  --line: #2f4154;
+  --line-strong: #5f758a;
+  --text: #e7edf3;
+  --muted: #b8c4d0;
+  --ink: #ffffff;
+  --band: #1b2b3c;
+  --on-ink-faint: #9aa9b8;
+  --accent: #8fb0ff;
+  --on-accent: #0d1b2a;
+  --accent-ink: #9dbaff;
+  --accent-soft: #16294a;
+  --note: #8fb0ff;
+  --note-soft: #14274a;
+  --note-line: #2c4680;
+  --tip: #5fd4c4;
+  --tip-soft: #0f2e30;
+  --tip-line: #1f5250;
+  --warn: #f2b25c;
+  --warn-soft: #33260f;
+  --warn-line: #5e461d;
+  --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 30%);
+  --font: ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif;
+  --font-heading: var(--font);
+  --radius: 26px;
+  --radius-sm: 999px;
+  --speed: 320ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  font-family: var(--font);
+  color-scheme: dark;
+}
+
+[data-look='forest'] .library main > .section {
+  --paper: #fbfaf5;
+  --paper-2: #f1efe4;
+  --line: #dfdccb;
+  --line-strong: #c4c0a8;
+  --text: #25301f;
+  --muted: #5b6652;
+  --ink: #16210f;
+  --band: #16210f;
+  --accent: #2f6b3a;
+  --on-accent: #ffffff;
+  --accent-ink: #2a6134;
+  --accent-soft: #e6f1e3;
+  --font: Georgia, 'Times New Roman', serif;
+  --font-heading: Georgia, 'Times New Roman', serif;
+  --radius: 0;
+  --radius-sm: 0;
+  --shadow: 6px 6px 0 #dfdccb;
+  --speed: 0ms;
+  font-family: var(--font);
+}
+
+@media (max-width: 68rem) {
+  /* The looks are beside the page on a wide screen. Below that the page has no side column for them. */
+  .library .toc {
+    display: none;
+  }
+}
+
+@media (max-width: 52rem) {
+  /* On a phone the list of 28 blocks would fill the first screen. The link back to the library, which lists them all, stays. */
+  .library .docs-nav {
+    max-height: none;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  .library .docs-nav-group,
+  .library .docs-nav ul {
+    display: none;
+  }
+
+  .library .docs-nav-title a::before {
+    content: '\2190\00a0';
+  }
+
+  .library .docs-nav-title a[aria-current='page']::before {
+    content: none;
+  }
 }
