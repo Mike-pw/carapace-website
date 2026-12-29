@@ -1,41 +1,61 @@
 {
   "groups": [
     {
-      "title": "Most used",
+      "title": "Layout",
       "names": [
         "hero",
         "section",
         "grid",
-        "card",
+        "stack",
+        "aside"
+      ]
+    },
+    {
+      "title": "Forms",
+      "names": [
         "button",
         "form"
       ]
     },
     {
-      "title": "A to Z",
+      "title": "Text",
       "names": [
-        "aside",
-        "badge",
-        "business",
+        "card",
         "callout",
-        "carousel",
         "details",
-        "entries",
+        "steps",
+        "badge",
+        "icon"
+      ]
+    },
+    {
+      "title": "Media",
+      "names": [
         "figure",
         "gallery",
-        "icon",
-        "logos",
+        "carousel",
         "media",
+        "logos"
+      ]
+    },
+    {
+      "title": "Data",
+      "names": [
+        "table",
+        "stats",
+        "plans",
+        "plan",
+        "timeline",
+        "entries",
+        "business"
+      ]
+    },
+    {
+      "title": "People",
+      "names": [
         "people",
         "person",
-        "plan",
-        "plans",
-        "quote",
-        "stack",
-        "stats",
-        "steps",
-        "table",
-        "timeline"
+        "quote"
       ]
     }
   ]

@@ -4,7 +4,7 @@
 //
 //   content/library/index.mdoc             every block, under its group
 //   content/library/<block>/index.mdoc     the block drawn with its Markdoc, a table of its options, and each choice drawn
-//   src/data/library.json                  the blocks, most used first and then from A to Z, for the layout's side list
+//   src/data/library.json                  the blocks under their groups, most used first, for the layout's side list
 //
 // The registry comes from the installed package, so the pages match the version this site is on.
 // A block added to the registry gets its pages here, with nothing written by hand.
@@ -18,12 +18,19 @@ import { registry } from '@carapace-cms/astro';
 const Markdoc = createRequire(import.meta.resolve('@carapace-cms/astro'))('@markdoc/markdoc');
 const folder = fileURLToPath(new URL('../../content/library/', import.meta.url));
 const listFile = fileURLToPath(new URL('../data/library.json', import.meta.url));
-// The blocks most pages are made of come first, in the order a page uses them. The rest are from A to Z, to be looked up.
-const most = ['hero', 'section', 'grid', 'card', 'button', 'form'].filter((name) => Object.hasOwn(registry, name));
-const groups = [
-  { title: 'Most used', names: most },
-  { title: 'A to Z', names: Object.keys(registry).filter((name) => !most.includes(name)).sort() },
-];
+// The groups, and the blocks in each, from the most used to the least. The words are the ones other
+// libraries use, so nobody has to learn ours. A block the registry gains shows under "More" until it is placed.
+const placed = {
+  Layout: ['hero', 'section', 'grid', 'stack', 'aside'],
+  Forms: ['button', 'form'],
+  Text: ['card', 'callout', 'details', 'steps', 'badge', 'icon'],
+  Media: ['figure', 'gallery', 'carousel', 'media', 'logos'],
+  Data: ['table', 'stats', 'plans', 'plan', 'timeline', 'entries', 'business'],
+  People: ['people', 'person', 'quote'],
+};
+const known = (names) => names.filter((name) => Object.hasOwn(registry, name));
+const unplaced = Object.keys(registry).filter((name) => !Object.values(placed).flat().includes(name)).sort();
+const groups = [...Object.entries(placed).map(([title, names]) => ({ title, names: known(names) })), ...(unplaced.length > 0 ? [{ title: 'More', names: unplaced }] : [])];
 const list = `${JSON.stringify({ groups }, null, 2)}\n`;
 /** A picture an example names is a copy of the one with that name beside this script, or of the workshop. */
 const picture = (file) => {
@@ -135,7 +142,7 @@ description: ${JSON.stringify(about(name, block))}
 
 ${block.description} ${block.useWhen}
 
-## Example
+${Object.keys(block.attributes).length > 0 ? '[Options](#options)\n\n' : ''}## Example
 
 ${notDrawn[name] ? `${notDrawn[name]}\n\n` : ''}${drawn(name, example, 3)}
 
@@ -157,7 +164,7 @@ ${values
   .join('')}`);
 };
 
-/** The front page: every block, most used first. */
+/** The front page: every block under its group, most used first. */
 const index = page(`---
 title: Library
 description: Every block a Carapace site is built from, each drawn with its Markdoc and its options.
