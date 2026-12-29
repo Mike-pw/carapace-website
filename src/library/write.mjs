@@ -291,7 +291,7 @@ const table = (block) => {
   const cell = (text) => `- ${text}`;
   const rows = attributes.map(([attribute, a]) =>
     [
-      cell(`${code(attribute)}${a.required ? ' (required)' : ''}`),
+      cell(`${code(attribute)}${a.required ? ' \\*' : ''}`),
       cell(a.description),
       // The default comes first and says so. Where there is no list of values, it is named after the kind.
       cell(
@@ -301,7 +301,7 @@ const table = (block) => {
       ),
     ].join('\n'),
   );
-  return ['{% table %}', ['- Option', '- What it does', '- Takes'].join('\n'), ...rows].join('\n---\n') + '\n{% /table %}';
+  return ['{% table %}', ['- Option', '- What it does', '- Takes'].join('\n'), ...rows].join('\n---\n') + '\n{% /table %}' + (attributes.some(([, a]) => a.required) ? '\n\n\\* Required.' : '');
 };
 
 /** The page of one block. */
