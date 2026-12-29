@@ -339,7 +339,18 @@ ${values
   .join('')}${searchEngines[name] ? `\n## Structured data\n\n${searchEngines[name]}\n` : ''}`);
 };
 
-const blurb = (name) => registry[name]?.description ?? (name.endsWith('-field') ? fields[name.slice(0, -6)].what : name === 'markdown' ? 'What a page holds with no block at all.' : 'A picture, with its description.');
+// A card on the index holds two lines, three at most (Mike, 2026-12-29): the first sentence, up to a colon.
+const short = (text) => `${text.match(/^[^.:]+/)[0].trim()}.`;
+// Where the first sentence is still too long for a card, a shorter one written by hand.
+const shorter = {
+  gallery: 'Pictures in a grid, cropped to one shape.',
+  business: 'The business’s address, phone and hours.',
+  steps: 'A numbered list drawn as steps.',
+  badge: 'A word or two in a small pill.',
+  stats: 'A few large figures in a row.',
+  quote: 'What someone said, with their name.',
+};
+const blurb = (name) => shorter[name] ?? short(registry[name]?.description ?? (name.endsWith('-field') ? fields[name.slice(0, -6)].what : name === 'markdown' ? 'What a page holds with no block at all.' : 'A picture, with its description.'));
 
 /** The front page: every block under its group, most used first. */
 const index = page(`---
