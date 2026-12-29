@@ -15,6 +15,10 @@ const places = {
   refused: ['shield-alert', 'Carapace guard'],
   caught: ['git-pull-request', 'GitHub · Pull request'],
   preview: ['external-link', 'Preview'],
+  // The three on the home page: ask and answer, the checks, and the site with the change in it.
+  talk: ['message-square', 'Your agent'],
+  passed: ['shield-check', 'Checks'],
+  site: ['external-link', 'Preview'],
 };
 const [mark, place] = places[kind];
 const icon = (name) => {
@@ -54,6 +58,37 @@ const icon = (name) => {
           <p class="shot-file"><Fragment set:html={icon('file')} /> index.mdoc</p>
           <p class="shot-file"><Fragment set:html={icon('file')} /> services.mdoc</p>
           <p class="shot-line shot-ok"><Fragment set:html={icon('check')} /> Checked and pushed</p>
+        </>
+      )}
+      {kind === 'talk' && (
+        <>
+          <p class="shot-bubble">Update “Services offered” to “What we do”</p>
+          <div class="shot-reply">
+            <p class="shot-line"><strong>Edited 3 files</strong> <span class="shot-plus">+4</span> <span class="shot-minus">−4</span></p>
+            <p class="shot-file"><Fragment set:html={icon('file')} /> site.json</p>
+            <p class="shot-file"><Fragment set:html={icon('file')} /> index.mdoc</p>
+            <p class="shot-file"><Fragment set:html={icon('file')} /> services.mdoc</p>
+          </div>
+        </>
+      )}
+      {kind === 'passed' && (
+        <>
+          <p class="shot-row shot-ok"><Fragment set:html={icon('circle-check')} /> <span>Pages build</span> <span class="shot-dim">No errors</span></p>
+          <p class="shot-row shot-ok"><Fragment set:html={icon('circle-check')} /> <span>Links</span> <span class="shot-dim">None broken</span></p>
+          <p class="shot-row shot-ok"><Fragment set:html={icon('circle-check')} /> <span>Accessibility</span> <span class="shot-dim">Passed</span></p>
+          <p class="shot-row shot-ok"><Fragment set:html={icon('circle-check')} /> <span>Search data</span> <span class="shot-dim">In place</span></p>
+          <p class="shot-row shot-ok"><Fragment set:html={icon('circle-check')} /> <span>Security</span> <span class="shot-dim">No unsafe code</span></p>
+          <p class="shot-row shot-ok"><Fragment set:html={icon('shield-check')} /> <span>Guard</span> <span class="shot-dim">Content only</span></p>
+        </>
+      )}
+      {kind === 'site' && (
+        <>
+          <p class="shot-address">what-we-do-your-site.workers.dev</p>
+          <div class="shot-mini">
+            <p class="shot-mini-nav"><span></span><span></span><span></span><span></span></p>
+            <p class="shot-mini-title"><mark>What we do</mark></p>
+            <p class="shot-mini-cards"><span></span><span></span><span></span></p>
+          </div>
         </>
       )}
       {kind === 'preview' && (
