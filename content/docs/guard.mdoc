@@ -69,15 +69,31 @@ Install the app before the rule. With the rule on and no app, no change can merg
 
 ## Approving a held change
 
-1. On the pull request, the `carapace-guard` check says **Held for the owner**. Open it and click **Open the page to approve**. GitHub signs you in on the way, and asks nothing if you are signed in already.
+1. On the pull request, the `carapace-guard` check says **Needs your OK**. Open it and click **Open the page to approve**. GitHub signs you in on the way, and asks nothing if you are signed in already.
 1. The page shows which files are held. Click **Approve this change**.
 1. You are back on the pull request. Merge it when you are ready.
+
+{% grid columns=2 %}
+{% shot
+   kind="checks"
+   caption="On the pull request, the guard's check waits for you." /%}
+
+{% shot
+   kind="approve"
+   caption="Its page names what is held, in plain words, with one button." /%}
+{% /grid %}
 
 Opening the link approves nothing. The approval is the button, on the page that lists the files, so a link someone hands you can't approve a change you haven't seen.
 
 Your approval is for that exact version of the change. If the change is edited afterwards, it is held again.
 
 Only someone who can change the repository can approve. The check and the page both tell an AI agent to stop and hand it to you.
+
+## What nobody can approve
+
+The files that do the checking are Carapace's core. A change to them from a pull request is refused, and the page has no button.
+
+{% shot kind="refused" /%}
 
 ## What it can't stop
 

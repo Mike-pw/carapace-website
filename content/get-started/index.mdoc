@@ -29,6 +29,12 @@ npm create carapace
 
 Choose **Recommended install** and name your site. It tells you what to click before it opens GitHub or Cloudflare, and ends with a prompt for your agent, copied to your clipboard.
 
+{% grid columns=2 %}
+{% shot kind="command" /%}
+
+{% shot kind="connect" /%}
+{% /grid %}
+
 ### 2. Paste the prompt into your agent
 
 Give your agent the new repository, paste the prompt, and say what the site is for.
@@ -40,6 +46,12 @@ It needs write access to that one repository. For Claude, open [Claude's page on
 ### 3. Check the preview and merge
 
 Your agent opens a pull request with a preview link. When it looks right, click Merge on GitHub. The change is live about a minute later, and every later change goes the same way.
+
+{% grid columns=2 %}
+{% shot kind="build" /%}
+
+{% shot kind="checks" /%}
+{% /grid %}
 
 ## Have your agent run it
 

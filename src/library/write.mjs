@@ -198,10 +198,10 @@ const picture = (file) => {
 // The blocks whose content also goes into the page's structured data (JSON-LD), with no extra work.
 // Read from the package's src/structured.ts. It belongs in the registry, and moves there with the next release.
 const searchEngines = {
-  business: 'The details this block draws are the site’s business details. The home page also tells them to search engines in their own format (JSON-LD, schema.org `LocalBusiness`): the name, address, phone and opening hours. Nothing extra to write.',
-  plan: 'Each plan with a price is also told to search engines as an offer (JSON-LD, schema.org `Offer`), tied to the business. Nothing extra to write.',
-  plans: 'Each plan inside it with a price is also told to search engines as an offer (JSON-LD, schema.org `Offer`). Nothing extra to write.',
-  details: 'When a page has two or more of these whose summary ends in a question mark, the page is also told to search engines as a list of questions and answers (JSON-LD, schema.org `FAQPage`). Nothing extra to write.',
+  business: 'The details this block draws are the site’s business details. The home page also carries them as structured data (JSON-LD, schema.org `LocalBusiness`): the name, address, phone and opening hours. Search engines and AI answer engines read it. Nothing extra to write.',
+  plan: 'Each plan with a price is also written into the page as structured data, an offer tied to the business (JSON-LD, schema.org `Offer`). Search engines and AI answer engines read it. Nothing extra to write.',
+  plans: 'Each plan inside it with a price is also written into the page as structured data, an offer (JSON-LD, schema.org `Offer`). Search engines and AI answer engines read it. Nothing extra to write.',
+  details: 'When a page has two or more of these whose summary ends in a question mark, the page also carries them as structured data, a list of questions and answers (JSON-LD, schema.org `FAQPage`). Search engines and AI answer engines read it. Nothing extra to write.',
 };
 
 const notDrawn = {
@@ -291,7 +291,7 @@ const table = (block) => {
   const cell = (text) => `- ${text}`;
   const rows = attributes.map(([attribute, a]) =>
     [
-      cell(`${code(attribute)}${a.required ? ' \\*' : ''}`),
+      cell(`${code(attribute)}${a.required ? '\u00a0\\*' : ''}`),
       cell(a.description),
       // The default comes first and says so. Where there is no list of values, it is named after the kind.
       cell(
@@ -336,7 +336,7 @@ ${values
   .join('\n\n')}
 `,
   )
-  .join('')}${searchEngines[name] ? `\n## For search engines\n\n${searchEngines[name]}\n` : ''}`);
+  .join('')}${searchEngines[name] ? `\n## Structured data\n\n${searchEngines[name]}\n` : ''}`);
 };
 
 const blurb = (name) => registry[name]?.description ?? (name.endsWith('-field') ? fields[name.slice(0, -6)].what : name === 'markdown' ? 'What a page holds with no block at all.' : 'A picture, with its description.');
