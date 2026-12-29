@@ -624,6 +624,11 @@ pre.language-md {
   color: inherit;
 }
 
+.library-trail [aria-current] {
+  color: var(--text);
+  font-weight: 600;
+}
+
 .library .docs-nav li + li {
   margin-top: 0;
 }

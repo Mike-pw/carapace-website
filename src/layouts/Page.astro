@@ -39,7 +39,12 @@ const groups = isLibrary ? library.groups : [];
 // Where a block's page is: its group, and for a kind of field the block it is part of.
 const home = groups.find(({ names, inside }) => names.includes(block) || Object.values(inside ?? {}).some((parts) => parts.includes(block)));
 const holder = Object.entries(home?.inside ?? {}).find(([, parts]) => parts.includes(block))?.[0];
-const trail = [...(home ? [{ text: home.title }] : []), ...(holder ? [{ text: holder, href: `/library/${holder}/` }] : [])];
+// The group leads to its part of the library's front page, and the page itself is the last step, with no link.
+const trail = [
+  ...(home ? [{ text: home.title, href: `/library/#${home.title.toLowerCase()}` }] : []),
+  ...(holder ? [{ text: holder, href: `/library/${holder}/` }] : []),
+  ...(block ? [{ text: block.replace(/-field$/, '').replaceAll('-', ' ') }] : []),
+];
 const toc = isDoc || isPost || isInstall || blockAddress ? headings.filter((h) => h.depth === 2) : [];
 const day = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 // The one address search engines should list for this page.
@@ -134,7 +139,7 @@ const shareImage = new URL('/share-image-1200x630.png', Astro.site).href;
             {blockAddress && (
               <nav class="library-trail" aria-label="Breadcrumb">
                 <a href="/library/">Library</a>
-                {trail.map((step) => <><span aria-hidden="true">/</span>{step.href ? <a href={step.href}>{step.text}</a> : <span>{step.text}</span>}</>)}
+                {trail.map((step) => <><span aria-hidden="true">/</span>{step.href ? <a href={step.href}>{step.text}</a> : <span aria-current="page">{step.text}</span>}</>)}
               </nav>
             )}
             <slot />
