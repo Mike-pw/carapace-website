@@ -49,4 +49,14 @@ export const blocks = {
     behaviour: null,
     component: './src/blocks/Shot.astro',
   },
+  story: {
+    description: 'The home page’s opening picture: ask, build and preview as three drawn windows.',
+    useWhen: 'Once, at the top of this site’s home page.',
+    attributes: {},
+    children: 'none',
+    example: '{% story /%}',
+    markdown: () => 'You ask in plain words, your agent edits the files and checks them, and you get a preview link.',
+    behaviour: null,
+    component: './src/blocks/Story.astro',
+  },
 };

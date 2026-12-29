@@ -339,6 +339,7 @@ a.card-accent h3::after {
   margin-bottom: 0.35em;
 }
 
+.home > .section-accent:first-child :is(.stack, .section-inner) > p,
 .home > .section-accent:first-child > p {
   color: #c9d4de;
   font-size: clamp(1.1rem, 2vw, 1.3rem);
@@ -397,33 +398,33 @@ a.card-accent h3::after {
   background: var(--paper-2);
 }
 
-.home > .section-accent:last-child {
+.home > .section-accent:last-of-type {
   background: var(--ink);
   color: #c9d4de;
   text-align: center;
 }
 
-.home > .section-accent:last-child h2 {
+.home > .section-accent:last-of-type h2 {
   color: #fff;
   margin-inline: auto;
 }
 
-.home > .section-accent:last-child > p {
+.home > .section-accent:last-of-type > p {
   color: #c9d4de;
   margin-inline: auto;
 }
 
-.home > .section-accent:last-child .stack-row {
+.home > .section-accent:last-of-type .stack-row {
   justify-content: center;
 }
 
-.home > .section-accent:last-child .stack-row > p > a {
+.home > .section-accent:last-of-type .stack-row > p > a {
   background: rgb(255 255 255 / 8%);
   color: #fff;
   border: 1px solid rgb(255 255 255 / 22%);
 }
 
-.home > .section-accent:last-child .stack-row > p:first-child > a {
+.home > .section-accent:last-of-type .stack-row > p:first-child > a {
   background: var(--accent);
   color: var(--ink);
   border-color: var(--accent);
@@ -913,6 +914,7 @@ html:has(.library) {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--paper);
+  color: var(--text);
   box-shadow: var(--shadow);
   font-size: 0.9rem;
   line-height: 1.45;
@@ -1101,6 +1103,60 @@ html:has(.library) {
 
 .grid > .shot > .shot-window {
   flex: 1;
+}
+
+/* ---------- The home page's opening picture ---------- */
+
+/* Three windows, each a step lower and further right than the last, so the eye reads them in order. */
+.story {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+}
+
+.story-step {
+  position: relative;
+  max-width: 21rem;
+}
+
+.story-step .shot {
+  margin: 0;
+}
+
+.story-build {
+  margin-left: 12%;
+}
+
+.story-preview {
+  margin-left: 24%;
+}
+
+.story-count {
+  position: absolute;
+  top: -0.6rem;
+  left: -0.6rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+@media (max-width: 40rem) {
+  .story-build,
+  .story-preview {
+    margin-left: 0;
+  }
+
+  .story-step {
+    max-width: none;
+  }
 }
 
 /* ---------- The header on a phone ---------- */
