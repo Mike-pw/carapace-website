@@ -5,25 +5,15 @@ description: How Carapace works, how to write content for it, how it keeps your 
 
 # Carapace docs
 
-Carapace is an AI-native CMS. Your content is Markdoc files in git, Astro builds plain HTML, and guardrails keep every change an agent makes inside the rules. You build and change your site by asking an AI agent of your choice, and you see a preview before anything goes live.
+Carapace is an AI-native CMS. You build and change your site by asking an AI agent, a build checks every change, and you see a preview before anything goes live.
 
-These pages explain how that works, what you can write, how the safety model holds, and where to host the result. They are written for site owners first and developers second.
+New here? [Get started](/get-started/) sets up a site in about ten minutes.
+
+## Learn how it works
 
 {% grid columns=2 %}
 {% card href="/docs/how-it-works/" %}
-**How it works.** The parts, the content rules, and the path from a request to a live page.
-{% /card %}
-
-{% card href="/docs/writing-content/" %}
-**Writing content.** Metadata, Markdown, blocks, images and drafts.
-{% /card %}
-
-{% card href="/library/" %}
-**Blocks.** Every block, its attributes and an example of each.
-{% /card %}
-
-{% card href="/docs/plugins/" %}
-**Plugins.** Adding a metadata field, a block or a check of your own.
+**How it works.** The path from a request to a live page.
 {% /card %}
 
 {% card href="/docs/security-model/" %}
@@ -31,35 +21,59 @@ These pages explain how that works, what you can write, how the safety model hol
 {% /card %}
 
 {% card href="/docs/guard/" %}
-**The guard.** An optional app that holds anything outside your content until you approve it.
+**The guard.** Holds anything outside your content until you approve it.
 {% /card %}
 
 {% card href="/docs/any-agent/" %}
-**Any agent, or none.** What works without Claude, and which parts need a paid plan.
+**Any agent, or none.** Which agents work, and how to work without one.
+{% /card %}
+{% /grid %}
+
+## Build your site
+
+{% grid columns=2 %}
+{% card href="/docs/writing-content/" %}
+**Writing content.** Metadata, Markdown, blocks, images and drafts.
 {% /card %}
 
-{% card href="/docs/connectors/" %}
-**Recommended connectors.** Optional extras that let your agent see builds and search data.
+{% card href="/library/" %}
+**Library.** Every block, its options and an example of each.
 {% /card %}
 
 {% card href="/docs/hosting/" %}
-**Hosting.** Cloudflare by default, GitHub Pages without an extra account.
-{% /card %}
-
-{% card href="/docs/existing-astro-sites/" %}
-**Existing Astro sites.** Adding Carapace to a site you already have.
-{% /card %}
-
-{% card href="/docs/moving-from-another-cms/" %}
-**Moving from another CMS.** What carries over from WordPress, TinaCMS, Decap or Strapi.
+**Hosting.** Cloudflare by default, and the other hosts that work.
 {% /card %}
 
 {% card href="/docs/troubleshooting/" %}
 **Troubleshooting.** Errors you might see, and what to do about each.
 {% /card %}
+{% /grid %}
 
+## Move a site over
+
+{% grid columns=2 %}
+{% card href="/docs/existing-astro-sites/" %}
+**Existing Astro sites.** Add Carapace to a site you already have.
+{% /card %}
+
+{% card href="/docs/moving-from-another-cms/" %}
+**Moving from another CMS.** What carries over, and how to keep your addresses.
+{% /card %}
+{% /grid %}
+
+## For developers
+
+{% grid columns=2 %}
 {% card href="/docs/developers/" %}
 **For developers.** The files, the commands, the options and what runs in CI.
+{% /card %}
+
+{% card href="/docs/plugins/" %}
+**Plugins.** Add a metadata field, a block or a check of your own.
+{% /card %}
+
+{% card href="/docs/connectors/" %}
+**Recommended connectors.** Extras that let your agent see builds and search data.
 {% /card %}
 
 {% card href="/docs/other-git-hosts/" %}
@@ -71,10 +85,6 @@ These pages explain how that works, what you can write, how the safety model hol
 {% /card %}
 {% /grid %}
 
-## Where Carapace is today
-
 {% callout type="note" %}
-Carapace v2 is in development. Version 0.1 is built. It covers the block registry, the blocks as Markdoc tags, pages from the `content/` folder, images next to the page, the `carapace check` command, the check on the built HTML, the Content Security Policy, plugins, and `carapace format` with the `.carapace-version` file. Since then the package has gained the default layout and styles, a sitemap, share images, structured data, `llms.txt` and optional visitor counts. It is on npm as `@carapace-cms/astro`, and the starter is built on it. Each page marks what is planned and for which version.
+Carapace v2 is in beta. The package is on npm as `@carapace-cms/astro`, and the code is on GitHub at [Mike-pw/carapace-cms](https://github.com/Mike-pw/carapace-cms).
 {% /callout %}
-
-The code is on GitHub at [Mike-pw/carapace-cms](https://github.com/Mike-pw/carapace-cms). To try it, start at [Get started](/get-started/).

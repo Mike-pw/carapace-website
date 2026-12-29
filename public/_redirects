@@ -18,12 +18,12 @@
 # Comparisons
 /comparisons /compare/ 301
 /comparisons/ /compare/ 301
-/comparisons/vs-cloud-headless-contentful-sanity /compare/vs-contentful-and-sanity/ 301
-/comparisons/vs-cloud-headless-contentful-sanity/ /compare/vs-contentful-and-sanity/ 301
-/comparisons/vs-database-driven-cms-strapi-wordpress /compare/vs-wordpress-and-strapi/ 301
-/comparisons/vs-database-driven-cms-strapi-wordpress/ /compare/vs-wordpress-and-strapi/ 301
-/comparisons/vs-ghost /compare/vs-ghost/ 301
-/comparisons/vs-ghost/ /compare/vs-ghost/ 301
+/comparisons/vs-cloud-headless-contentful-sanity /compare/hosted-api/ 301
+/comparisons/vs-cloud-headless-contentful-sanity/ /compare/hosted-api/ 301
+/comparisons/vs-database-driven-cms-strapi-wordpress /compare/traditional/ 301
+/comparisons/vs-database-driven-cms-strapi-wordpress/ /compare/traditional/ 301
+/comparisons/vs-ghost /compare/traditional/ 301
+/comparisons/vs-ghost/ /compare/traditional/ 301
 
 # Docs
 /docs/architecture /docs/how-it-works/ 301
