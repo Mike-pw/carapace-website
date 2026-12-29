@@ -65,33 +65,40 @@ The parts that make a CMS slow, costly or easy to break are not there.
 
 The jobs a developer checks before a site goes live are done by the build, on every change. Nothing to remember.
 
-{% grid columns=3 %}
-{% stack gap="sm" %}
-### Found by search
-
-- A sitemap and `robots.txt`
-- Titles and descriptions, checked for length
-- Structured data for your business, prices and questions
-- A share image for links
-{% /stack %}
-
-{% stack gap="sm" %}
-### Read by AI
-
-- `llms.txt`, a map of the site for AI assistants
-- A Markdown copy of every page
-- Clean headings in the right order
-{% /stack %}
-
-{% stack gap="sm" %}
-### Kept working
-
-- A redirect when a page moves, checked to lead somewhere
-- Broken links stop the change
-- Accessibility checks on every page
-- Security headers from the build
-{% /stack %}
-{% /grid %}
+{% table %}
+- Taken care of
+- What the build does
+---
+- **Sitemap and `robots.txt`**
+- Written on every build, so search engines find every page.
+---
+- **Titles and descriptions**
+- Checked for length on every page.
+---
+- **Structured data**
+- Added for your business, prices and questions.
+---
+- **Share image**
+- Drawn for each page, for links in messages and social posts.
+---
+- **`llms.txt`**
+- A map of the site for AI assistants.
+---
+- **Markdown copies**
+- Every page as plain text an AI can read.
+---
+- **Redirects**
+- When a page moves, the old address still leads somewhere.
+---
+- **Broken links**
+- They stop the change before it goes live.
+---
+- **Accessibility**
+- Checked on every page.
+---
+- **Security headers**
+- Written by the build, with nothing to set up.
+{% /table %}
 {% /section %}
 
 {% section tone="plain" %}
@@ -99,28 +106,43 @@ The jobs a developer checks before a site goes live are done by the build, on ev
 
 Other systems sell these in a bigger plan. Here they come with git, on your own GitHub account.
 
-{% table %}
-- You get
-- What it means
----
-- **Content history**
-- Every version of every page, back to the first.
----
-- **Rollback**
-- Undo one change, or go back to any earlier day.
----
-- **Audit log**
-- Who changed what, and when.
----
-- **Drafts and previews**
-- A change is a draft with its own link until you approve it.
----
-- **Backups**
-- Every copy of the site holds all of it, history included.
----
-- **No lock-in**
-- Plain text files in a folder you own. Leave any time.
-{% /table %}
+{% grid columns=3 %}
+{% card %}
+### {% icon name="history" /%} Content history
+
+Every version of every page, back to the first.
+{% /card %}
+
+{% card %}
+### {% icon name="undo-2" /%} Rollback
+
+Undo one change, or go back to any earlier day.
+{% /card %}
+
+{% card %}
+### {% icon name="clipboard-list" /%} Audit log
+
+Who changed what, and when.
+{% /card %}
+
+{% card %}
+### {% icon name="eye" /%} Drafts and previews
+
+A change is a draft with its own link until you approve it.
+{% /card %}
+
+{% card %}
+### {% icon name="archive" /%} Backups
+
+Every copy of the site holds all of it, history included.
+{% /card %}
+
+{% card %}
+### {% icon name="lock-open" /%} No lock-in
+
+Plain text files in a folder you own. Leave any time.
+{% /card %}
+{% /grid %}
 {% /section %}
 
 {% section tone="accent" %}
