@@ -595,7 +595,7 @@ pre.language-md {
   margin-top: 0;
 }
 
-/* The kinds of field, inside the form. */
+/* What is part of another block, inside it: the kinds of field in the form, a person in people. */
 .docs-nav ul.docs-nav-inside {
   margin: 0.1rem 0 0.3rem 0.95rem;
   padding-left: 0.3rem;

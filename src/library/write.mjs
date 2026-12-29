@@ -175,10 +175,12 @@ const placed = {
 };
 const known = (names) => names.filter((name) => Object.hasOwn(registry, name) || Object.hasOwn(byHand, name) || name.endsWith('-field'));
 const unplaced = Object.keys(registry).filter((name) => !Object.values(placed).flat().includes(name)).sort();
-// The kinds of field sit inside the form, since a field is only ever part of one. Each is listed by its kind alone.
-const inside = { form: Object.keys(fields).map((kind) => `${kind}-field`) };
+// What is only ever part of another block sits inside it: the kinds of field in the form, a person in people, a plan in plans.
+// A kind of field is listed by its kind alone.
+const inside = { form: Object.keys(fields).map((kind) => `${kind}-field`), people: ['person'], plans: ['plan'] };
+const parts = Object.values(inside).flat();
 const groups = [
-  ...Object.entries(placed).map(([title, names]) => ({ title, names: known(names), ...(names.some((name) => inside[name]) ? { inside } : {}) })),
+  ...Object.entries(placed).map(([title, names]) => ({ title, names: known(names).filter((name) => !parts.includes(name)), ...(names.some((name) => inside[name]) ? { inside: Object.fromEntries(names.filter((name) => inside[name]).map((name) => [name, inside[name]])) } : {}) })),
   ...(unplaced.length > 0 ? [{ title: 'More', names: unplaced }] : []),
 ];
 const list = `${JSON.stringify({ groups }, null, 2)}\n`;
@@ -338,7 +340,7 @@ ${groups
 ${names.map((name) => `{% card href="${address(name)}" %}\n### ${name}\n\n${blurb(name)}\n{% /card %}`).join('\n\n')}
 {% /grid %}${names
       .filter((name) => inside[name])
-      .map((name) => `\n\nThe kinds of field a ${name} takes: ${inside[name].map((field) => `[${field.slice(0, -6).replaceAll('-', ' ')}](${address(field)})`).join(', ')}.`)
+      .map((name) => `\n\n${name === 'form' ? 'The kinds of field a form takes' : `Inside ${name}`}: ${inside[name].map((part) => `[${part.replace(/-field$/, '').replaceAll('-', ' ')}](${address(part)})`).join(', ')}.`)
       .join('')}`,
   )
   .join('\n\n')}

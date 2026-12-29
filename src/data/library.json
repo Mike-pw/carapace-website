@@ -58,19 +58,27 @@
         "table",
         "stats",
         "plans",
-        "plan",
         "timeline",
         "entries",
         "business"
-      ]
+      ],
+      "inside": {
+        "plans": [
+          "plan"
+        ]
+      }
     },
     {
       "title": "Social",
       "names": [
         "people",
-        "person",
         "quote"
-      ]
+      ],
+      "inside": {
+        "people": [
+          "person"
+        ]
+      }
     }
   ]
 }
