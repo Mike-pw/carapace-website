@@ -1,0 +1,10 @@
+---
+// The home page's opening picture: three drawn windows, one behind the next, that tell the whole
+// story in order. You ask, the agent builds, you get a link to look at.
+import Shot from './Shot.astro';
+---
+<div class="story" role="img" aria-label="You ask in plain words, your agent edits the files and checks them, and you get a preview link.">
+  <div class="story-step story-ask" aria-hidden="true"><span class="story-count">1</span><Shot kind="ask" /></div>
+  <div class="story-step story-build" aria-hidden="true"><span class="story-count">2</span><Shot kind="build" /></div>
+  <div class="story-step story-preview" aria-hidden="true"><span class="story-count">3</span><Shot kind="preview" /></div>
+</div>
