@@ -55,11 +55,65 @@ A link drawn as a button.
 
 A form a visitor fills in and sends. Its fields and where it goes are in the site’s settings, under its name.
 {% /card %}
+
+{% card href="/library/text-field/" %}
+### text-field
+
+One line of text.
+{% /card %}
+
+{% card href="/library/email-field/" %}
+### email-field
+
+An email address.
+{% /card %}
+
+{% card href="/library/phone-field/" %}
+### phone-field
+
+A phone number.
+{% /card %}
+
+{% card href="/library/number-field/" %}
+### number-field
+
+A number.
+{% /card %}
+
+{% card href="/library/date-field/" %}
+### date-field
+
+A day, picked from a calendar.
+{% /card %}
+
+{% card href="/library/long-text-field/" %}
+### long-text-field
+
+Several lines of text.
+{% /card %}
+
+{% card href="/library/choice-field/" %}
+### choice-field
+
+One pick from a short list.
+{% /card %}
+
+{% card href="/library/checkbox-field/" %}
+### checkbox-field
+
+A tick box.
+{% /card %}
 {% /grid %}
 
 ## Text
 
 {% grid columns=3 %}
+{% card href="/library/markdown/" %}
+### markdown
+
+What a page holds with no block at all.
+{% /card %}
+
 {% card href="/library/card/" %}
 ### card
 
@@ -100,6 +154,12 @@ An icon from the Lucide set.
 ## Media
 
 {% grid columns=3 %}
+{% card href="/library/image/" %}
+### image
+
+A picture, with its description.
+{% /card %}
+
 {% card href="/library/figure/" %}
 ### figure
 

@@ -1,0 +1,33 @@
+---
+title: date field
+description: "The date field of a Carapace form. A day, picked from a calendar. A booking or a visit has a day."
+---
+
+# date field
+
+A day, picked from a calendar. A booking or a visit has a day.
+
+## Example
+
+It is drawn here outside a form, so it sends nothing.
+
+{% section %}
+{% field kind="date" label="Which day" /%}
+{% /section %}
+
+## How it is written
+
+A field is a line in `carapace.settings.json`, under the form’s `fields`. A page never holds a field: it holds the [form](/library/form/) by its name.
+
+```json
+{
+  "name": "which",
+  "label": "Which day",
+  "type": "date",
+  "required": true
+}
+```
+
+## What the browser does
+
+The browser draws its own calendar, in the visitor’s language.

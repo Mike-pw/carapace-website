@@ -1,0 +1,60 @@
+---
+title: markdown
+description: What plain Markdown gives a Carapace page with no block at all. Headings, links, lists, quotes and code.
+---
+
+# markdown
+
+Most of a page is plain Markdown, with no block at all. Headings, paragraphs, links, lists, quotes and code are all Markdown, and the theme draws them.
+
+## Headings and text
+
+{% section %}
+### A heading
+
+A paragraph with **strong** words, *emphasis*, a [link to the docs](/docs/) and `code` in the line.
+{% /section %}
+
+```markdoc {% process=false %}
+### A heading
+
+A paragraph with **strong** words, *emphasis*, a [link to the docs](/docs/) and `code` in the line.
+```
+
+## Links
+
+A link is Markdown, never a block. The build follows every link to a page of the site, and stops when one leads nowhere. A link that should look like a button is the [button](/library/button/) block.
+
+## Lists
+
+{% section %}
+- Brakes
+- Gears
+- Wheels
+
+1. Book a day.
+1. Bring the bike.
+1. Ride it home.
+{% /section %}
+
+```markdoc {% process=false %}
+- Brakes
+- Gears
+- Wheels
+
+1. Book a day.
+2. Bring the bike.
+3. Ride it home.
+```
+
+## Quotes
+
+{% section %}
+> Measure twice, cut once.
+{% /section %}
+
+```markdoc {% process=false %}
+> Measure twice, cut once.
+```
+
+A quote from a named person, with their role and picture, is the [quote](/library/quote/) block.

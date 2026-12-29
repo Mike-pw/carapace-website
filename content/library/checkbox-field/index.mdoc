@@ -1,0 +1,33 @@
+---
+title: checkbox field
+description: "The checkbox field of a Carapace form. A tick box. A yes or no, such as agreeing to a newsletter."
+---
+
+# checkbox field
+
+A tick box. A yes or no, such as agreeing to a newsletter.
+
+## Example
+
+It is drawn here outside a form, so it sends nothing.
+
+{% section %}
+{% field kind="checkbox" label="Send me the newsletter too" /%}
+{% /section %}
+
+## How it is written
+
+A field is a line in `carapace.settings.json`, under the form’s `fields`. A page never holds a field: it holds the [form](/library/form/) by its name.
+
+```json
+{
+  "name": "send",
+  "label": "Send me the newsletter too",
+  "type": "checkbox",
+  "required": true
+}
+```
+
+## What the browser does
+
+The words beside the box tick it too, which is easier to hit on a phone.

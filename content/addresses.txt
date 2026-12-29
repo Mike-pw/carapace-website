@@ -47,7 +47,11 @@
 /library/callout/
 /library/card/
 /library/carousel/
+/library/checkbox-field/
+/library/choice-field/
+/library/date-field/
 /library/details/
+/library/email-field/
 /library/entries/
 /library/figure/
 /library/form/
@@ -55,10 +59,15 @@
 /library/grid/
 /library/hero/
 /library/icon/
+/library/image/
 /library/logos/
+/library/long-text-field/
+/library/markdown/
 /library/media/
+/library/number-field/
 /library/people/
 /library/person/
+/library/phone-field/
 /library/plan/
 /library/plans/
 /library/quote/
@@ -67,6 +76,7 @@
 /library/stats/
 /library/steps/
 /library/table/
+/library/text-field/
 /library/timeline/
 /pricing/
 /privacy/

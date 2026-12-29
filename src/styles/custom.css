@@ -610,6 +610,15 @@ html:has(.library) {
   scrollbar-gutter: stable;
 }
 
+/* The library's fields, each in its own box: the same space between them as inside a real form. */
+.field-shown {
+  margin-bottom: 0.9rem;
+}
+
+.field-shown:last-child {
+  margin-bottom: 0;
+}
+
 /* A heading's link, once it has been copied. */
 .heading-link[data-copied] {
   opacity: 1;

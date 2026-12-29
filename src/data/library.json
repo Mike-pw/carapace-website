@@ -14,12 +14,21 @@
       "title": "Forms",
       "names": [
         "button",
-        "form"
+        "form",
+        "text-field",
+        "email-field",
+        "phone-field",
+        "number-field",
+        "date-field",
+        "long-text-field",
+        "choice-field",
+        "checkbox-field"
       ]
     },
     {
       "title": "Text",
       "names": [
+        "markdown",
         "card",
         "callout",
         "details",
@@ -31,6 +40,7 @@
     {
       "title": "Media",
       "names": [
+        "image",
         "figure",
         "gallery",
         "carousel",

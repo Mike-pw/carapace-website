@@ -112,7 +112,7 @@ const shareImage = new URL('/share-image-1200x630.png', Astro.site).href;
                 <p class="docs-nav-group">{title}</p>
                 <ul>
                   {names.map((name) => (
-                    <li><a href={`/library/${name}/`} aria-current={block === name ? 'page' : undefined}>{name}</a></li>
+                    <li><a href={`/library/${name}/`} aria-current={block === name ? 'page' : undefined}>{name.replaceAll('-', ' ')}</a></li>
                   ))}
                 </ul>
               </>

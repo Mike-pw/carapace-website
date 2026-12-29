@@ -1,0 +1,20 @@
+---
+// One form field as the form block draws it, for the library's pages. It sits in a plain box and
+// not in a <form>, and its button is not a submit button, so nothing here can send anything.
+const { kind = 'text', label, options = '', required = false } = Astro.props;
+const inputs = { text: 'text', email: 'email', phone: 'tel', number: 'number', date: 'date' };
+const choices = String(options).split(',').map((option) => option.trim()).filter(Boolean);
+---
+<div class="form field-shown">
+  {kind === 'button' ? (
+    <button type="button">{label}</button>
+  ) : kind === 'checkbox' ? (
+    <label class="form-check"><input type="checkbox" required={required} /> {label}</label>
+  ) : kind === 'long-text' ? (
+    <label>{label} <textarea required={required}></textarea></label>
+  ) : kind === 'choice' ? (
+    <label>{label} <select required={required}><option value=""></option>{choices.map((choice) => <option>{choice}</option>)}</select></label>
+  ) : (
+    <label>{label} <input type={inputs[kind]} required={required} /></label>
+  )}
+</div>

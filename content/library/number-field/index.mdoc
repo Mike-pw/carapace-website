@@ -1,0 +1,33 @@
+---
+title: number field
+description: "The number field of a Carapace form. A number. A count, such as guests or items."
+---
+
+# number field
+
+A number. A count, such as guests or items.
+
+## Example
+
+It is drawn here outside a form, so it sends nothing.
+
+{% section %}
+{% field kind="number" label="How many people" /%}
+{% /section %}
+
+## How it is written
+
+A field is a line in `carapace.settings.json`, under the form’s `fields`. A page never holds a field: it holds the [form](/library/form/) by its name.
+
+```json
+{
+  "name": "many",
+  "label": "How many people",
+  "type": "number",
+  "required": true
+}
+```
+
+## What the browser does
+
+A phone shows its number keys, and letters are refused.

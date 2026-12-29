@@ -1,0 +1,41 @@
+---
+title: choice field
+description: "The choice field of a Carapace form. One pick from a short list. The answers are known ahead, such as a topic or a size."
+---
+
+# choice field
+
+One pick from a short list. The answers are known ahead, such as a topic or a size.
+
+## Example
+
+It is drawn here outside a form, so it sends nothing.
+
+{% section %}
+{% field
+   kind="choice"
+   label="What is it about"
+   options="A repair, A new bike, Something else" /%}
+{% /section %}
+
+## How it is written
+
+A field is a line in `carapace.settings.json`, under the form’s `fields`. A page never holds a field: it holds the [form](/library/form/) by its name.
+
+```json
+{
+  "name": "what",
+  "label": "What is it about",
+  "type": "choice",
+  "required": true,
+  "options": [
+    "A repair",
+    "A new bike",
+    "Something else"
+  ]
+}
+```
+
+## What the browser does
+
+A phone shows its own picker.

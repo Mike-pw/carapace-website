@@ -19,6 +19,24 @@ A link drawn as a button. The page has one thing it wants people to do, such as 
 {% button href="/pricing/" label="See the plans" /%}
 ```
 
+## Together
+
+{% section %}
+{% stack direction="row" %}
+{% button href="/get-started/" label="Get started" /%}
+
+{% button href="/pricing/" label="See the plans" tone="plain" /%}
+{% /stack %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% stack direction="row" %}
+{% button href="/get-started/" label="Get started" /%}
+
+{% button href="/pricing/" label="See the plans" tone="plain" /%}
+{% /stack %}
+```
+
 ## Options
 
 {% table %}
