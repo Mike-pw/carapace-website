@@ -1,0 +1,55 @@
+---
+title: stat
+description: "The stat block. One figure: a large number over a short label. A number makes the case: years open, jobs done, a rating. Put two to four in a grid."
+---
+
+# stat
+
+One figure: a large number over a short label. A number makes the case: years open, jobs done, a rating. Put two to four in a grid. Never invent one.
+
+[Options](#options)
+
+## Example
+
+{% section %}
+{% grid columns=3 %}
+{% stat value="1,200" label="bikes repaired a year" /%}
+
+{% stat value="38" label="years on Mill Lane" /%}
+
+{% stat value="4.9" label="out of 5 from our customers" /%}
+{% /grid %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% grid columns=3 %}
+{% stat value="1,200" label="bikes repaired a year" /%}
+
+{% stat value="38" label="years on Mill Lane" /%}
+
+{% stat value="4.9" label="out of 5 from our customers" /%}
+{% /grid %}
+```
+
+## Options
+
+{% table %}
+---
+- Option
+- What it does
+- Takes
+---
+- `value`&nbsp;*
+- The figure as it should read, such as "1,200", "4.9" or "38%".
+- Text
+---
+- `label`&nbsp;*
+- What the figure counts, in a few words.
+- Text
+---
+- `count`
+- Counts the figure up from 0 when a visitor scrolls to it. Decoration: leave it out unless the person asks for motion.
+- `true` or `false`. Default `false`.
+{% /table %}
+
+\* Required.

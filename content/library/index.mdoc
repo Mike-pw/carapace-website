@@ -37,7 +37,7 @@ Items in a row or column, with even spacing.
 {% card href="/library/aside/" %}
 ### aside
 
-Related content that is not part of the main text.
+A quiet side remark, set apart from the main text with no colour.
 {% /card %}
 {% /grid %}
 
@@ -77,13 +77,19 @@ A bordered box for one idea.
 {% card href="/library/callout/" %}
 ### callout
 
-A note, warning or tip.
+A note, tip, warning or error in a coloured box.
 {% /card %}
 
 {% card href="/library/details/" %}
 ### details
 
 Text that opens when the reader clicks its summary.
+{% /card %}
+
+{% card href="/library/tabs/" %}
+### tabs
+
+A few sections of which a visitor wants one, as tabs.
 {% /card %}
 
 {% card href="/library/steps/" %}
@@ -104,6 +110,8 @@ A word or two in a small pill.
 An icon from the Lucide set.
 {% /card %}
 {% /grid %}
+
+Inside tabs: [tab](/library/tab/).
 
 ## Media
 
@@ -132,10 +140,10 @@ Pictures in a grid, cropped to one shape.
 A row that scrolls sideways and stops at each item.
 {% /card %}
 
-{% card href="/library/media/" %}
-### media
+{% card href="/library/embed/" %}
+### embed
 
-An image, video, audio clip or embed, by reference.
+A video, an audio clip, or a page of another site such as a map.
 {% /card %}
 
 {% card href="/library/logos/" %}
@@ -154,16 +162,16 @@ A row of small logos, all the same height.
 Rows and columns of data, with a header row.
 {% /card %}
 
-{% card href="/library/stats/" %}
-### stats
+{% card href="/library/stat/" %}
+### stat
 
-A few large figures in a row.
+One figure.
 {% /card %}
 
-{% card href="/library/plans/" %}
-### plans
+{% card href="/library/plan/" %}
+### plan
 
-Prices side by side.
+One thing to buy or book.
 {% /card %}
 
 {% card href="/library/timeline/" %}
@@ -172,10 +180,10 @@ Prices side by side.
 Dated moments in order, down a line.
 {% /card %}
 
-{% card href="/library/entries/" %}
-### entries
+{% card href="/library/collection/" %}
+### collection
 
-The entries of one of the site’s lists, each as a card.
+The entries of one of the site’s collections, each as a card.
 {% /card %}
 
 {% card href="/library/business/" %}
@@ -185,15 +193,13 @@ The business’s address, phone and hours.
 {% /card %}
 {% /grid %}
 
-Inside plans: [plan](/library/plan/).
-
 ## Social
 
 {% grid columns=3 %}
-{% card href="/library/people/" %}
-### people
+{% card href="/library/person/" %}
+### person
 
-The people behind the business, in a grid.
+One person.
 {% /card %}
 
 {% card href="/library/quote/" %}
@@ -203,4 +209,12 @@ What someone said, with their name.
 {% /card %}
 {% /grid %}
 
-Inside people: [person](/library/person/).
+## More
+
+{% grid columns=3 %}
+{% card href="/library/tab/" %}
+### tab
+
+One section, inside `tabs`.
+{% /card %}
+{% /grid %}

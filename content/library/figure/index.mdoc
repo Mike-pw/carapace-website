@@ -5,7 +5,7 @@ description: "The figure block. A picture, quote or table with a caption. Someth
 
 # figure
 
-A picture, quote or table with a caption. Something needs a caption or credit that stays attached to it.
+A picture, quote or table with a caption. Something needs a caption or credit that stays attached to it. A picture with none is plain Markdown.
 
 [Options](#options)
 
@@ -13,13 +13,13 @@ A picture, quote or table with a caption. Something needs a caption or credit th
 
 {% section %}
 {% figure caption="Our workshop in 2026." %}
-{% media src="./workshop.jpg" alt="Two people repairing a bicycle" /%}
+![Two people repairing a bicycle](./workshop.jpg)
 {% /figure %}
 {% /section %}
 
 ```markdoc {% process=false %}
 {% figure caption="Our workshop in 2026." %}
-{% media src="./workshop.jpg" alt="Two people repairing a bicycle" /%}
+![Two people repairing a bicycle](./workshop.jpg)
 {% /figure %}
 ```
 
@@ -34,6 +34,10 @@ A picture, quote or table with a caption. Something needs a caption or credit th
 - `caption`&nbsp;*
 - The caption. Adds to the alt text, never repeats it.
 - Text
+---
+- `reveal`
+- Fades the figure in when a visitor scrolls to it. Decoration: leave it out unless the person asks for motion.
+- `true` or `false`. Default `false`.
 {% /table %}
 
 \* Required.

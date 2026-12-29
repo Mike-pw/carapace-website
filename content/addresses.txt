@@ -55,9 +55,11 @@
 /library/carousel/
 /library/checkbox-field/
 /library/choice-field/
+/library/collection/
 /library/date-field/
 /library/details/
 /library/email-field/
+/library/embed/
 /library/entries/
 /library/figure/
 /library/form/
@@ -79,9 +81,12 @@
 /library/quote/
 /library/section/
 /library/stack/
+/library/stat/
 /library/stats/
 /library/steps/
+/library/tab/
 /library/table/
+/library/tabs/
 /library/text-field/
 /library/timeline/
 /pricing/

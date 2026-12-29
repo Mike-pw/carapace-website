@@ -1,0 +1,51 @@
+---
+title: embed
+description: "The embed block. A video, an audio clip, or a page of another site such as a map. The page plays something, or shows a map or a video from its host. jpg)`."
+---
+
+# embed
+
+A video, an audio clip, or a page of another site such as a map. The page plays something, or shows a map or a video from its host. A picture is plain Markdown, `![alt](./file.jpg)`.
+
+[Options](#options)
+
+## Example
+
+{% section %}
+{% embed
+   src="https://www.youtube-nocookie.com/embed/M7lc1UVf-VE"
+   alt="A tour of the workshop" /%}
+{% /section %}
+
+```markdoc {% process=false %}
+{% embed
+   src="https://www.youtube-nocookie.com/embed/M7lc1UVf-VE"
+   alt="A tour of the workshop" /%}
+```
+
+## Options
+
+{% table %}
+---
+- Option
+- What it does
+- Takes
+---
+- `src`&nbsp;*
+- What to show. A file next to the page or an address that ends in mp4 or webm is a video. One that ends in mp3, m4a, ogg or wav is audio. Anything else is an embedded page, at an https address on the site’s `embeds` list.
+- A file or an address
+---
+- `alt`&nbsp;*
+- What it is, for people who cannot see it. A screen reader reads it as the name of the player or the frame.
+- Text
+---
+- `poster`
+- For a video: the picture shown before it plays, a file next to the page. With one, nothing of the video is downloaded until a visitor presses play.
+- A file or an address
+---
+- `captions`
+- For a video: its captions, a .vtt file next to the page.
+- A file or an address
+{% /table %}
+
+\* Required.

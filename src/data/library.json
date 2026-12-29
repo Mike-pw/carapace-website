@@ -36,10 +36,16 @@
         "card",
         "callout",
         "details",
+        "tabs",
         "steps",
         "badge",
         "icon"
-      ]
+      ],
+      "inside": {
+        "tabs": [
+          "tab"
+        ]
+      }
     },
     {
       "title": "Media",
@@ -48,7 +54,7 @@
         "figure",
         "gallery",
         "carousel",
-        "media",
+        "embed",
         "logos"
       ]
     },
@@ -56,29 +62,25 @@
       "title": "Data",
       "names": [
         "table",
-        "stats",
-        "plans",
+        "stat",
+        "plan",
         "timeline",
-        "entries",
+        "collection",
         "business"
-      ],
-      "inside": {
-        "plans": [
-          "plan"
-        ]
-      }
+      ]
     },
     {
       "title": "Social",
       "names": [
-        "people",
+        "person",
         "quote"
-      ],
-      "inside": {
-        "people": [
-          "person"
-        ]
-      }
+      ]
+    },
+    {
+      "title": "More",
+      "names": [
+        "tab"
+      ]
     }
   ]
 }
