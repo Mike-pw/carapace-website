@@ -9,6 +9,16 @@ Agents make mistakes, and a page can carry a prompt injection. Carapace is built
 
 Code is a different kind of change. An agent can write it when you ask for something like a quiz or a game. It goes in its own place, apart from content, and it reaches your site only with your yes. This page says what holds each of those lines, and which parts are built today.
 
+## In short
+
+- Content uses approved blocks with approved values. It can't hold code.
+- Code lives in protected folders, and a change there needs your yes.
+- The browser refuses any script the site didn't ship.
+- [The guard](/docs/guard/) sits outside your repository and holds anything that isn't content.
+- Every change is kept in git, so every mistake can be undone.
+
+The rest of this page has the detail behind each line.
+
 {% callout type="warning" %}
 A site made from the Deploy button before 24 December 2026 is on an earlier test starter. It has a security header and the agent's written rules, and none of the build checks on this page. A site made since then is on the Carapace package and has them. [Two real sites](/blog/just-play-kids-games/) show what the difference means in practice.
 {% /callout %}
