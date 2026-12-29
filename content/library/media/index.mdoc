@@ -1,0 +1,55 @@
+---
+title: media
+description: "The media block. An image, video, audio clip or embed, by reference. The page shows a picture, plays something or embeds a page."
+---
+
+# media
+
+An image, video, audio clip or embed, by reference. The page shows a picture, plays something or embeds a page. Wrap it in figure for a caption.
+
+[Options](#options)
+
+## Example
+
+{% section %}
+{% media src="./workshop.jpg" alt="Two people repairing a bicycle" /%}
+{% /section %}
+
+```markdoc {% process=false %}
+{% media src="./workshop.jpg" alt="Two people repairing a bicycle" /%}
+```
+
+## Options
+
+{% table %}
+---
+- Option
+- What it does
+- Takes
+---
+- `src`&nbsp;*
+- The file next to the page, or the address on the video, audio or embed host.
+- A file or an address
+---
+- `type`
+- What the source is.
+- `"image"` (default), `"video"`, `"audio"`, `"embed"`
+---
+- `alt`
+- What it shows, for people who cannot see it. Needed unless decorative is true.
+- Text
+---
+- `decorative`
+- True for an image that adds nothing to the meaning. Then leave alt out.
+- `true` or `false`. Default `false`.
+---
+- `poster`
+- For a video: the picture shown before it plays, a file next to the page. With one, nothing of the video is downloaded until a visitor presses play.
+- A file or an address
+---
+- `captions`
+- For a video: its captions, a .vtt file next to the page.
+- A file or an address
+{% /table %}
+
+\* Required.

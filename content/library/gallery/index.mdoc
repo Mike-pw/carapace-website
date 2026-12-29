@@ -1,0 +1,125 @@
+---
+title: gallery
+description: "The gallery block. Pictures in a grid, each cropped to the same shape, or in columns with each in its own shape."
+---
+
+# gallery
+
+Pictures in a grid, each cropped to the same shape, or in columns with each in its own shape. Several pictures of the same kind are shown together, such as finished work or the premises. Holds Markdown images and nothing else.
+
+[Options](#options)
+
+## Example
+
+{% section %}
+{% gallery columns=3 %}
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
+{% /gallery %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% gallery columns=3 %}
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
+{% /gallery %}
+```
+
+## Options
+
+{% table %}
+---
+- Option
+- What it does
+- Takes
+---
+- `columns`
+- How many columns on a wide screen. A phone gets two.
+- `3` (default), `2`, `4`
+---
+- `crop`
+- Whether each picture is cropped to the same shape. Set it to false for pictures of mixed shapes, tall and wide, such as a photographer’s: each keeps its own shape and they fill the columns.
+- `true` or `false`. Default `true`.
+---
+- `lightbox`
+- Whether a picture opens large, over the page, when it is pressed. A lightbox. No script: a browser too old for it leaves the gallery as it is.
+- `true` or `false`. Default `false`.
+{% /table %}
+
+## columns
+
+How many columns on a wide screen. A phone gets two.
+
+### 2
+
+{% section %}
+{% gallery columns=2 %}
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
+{% /gallery %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% gallery columns=2 %}
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
+{% /gallery %}
+```
+
+### 3 (default)
+
+{% section %}
+{% gallery columns=3 %}
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
+{% /gallery %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% gallery columns=3 %}
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
+{% /gallery %}
+```
+
+### 4
+
+{% section %}
+{% gallery columns=4 %}
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
+{% /gallery %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% gallery columns=4 %}
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
+{% /gallery %}
+```

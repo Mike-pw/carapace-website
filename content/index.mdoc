@@ -1,148 +1,128 @@
 ---
 title: "Carapace: Talk to an agent. Get a website."
-description: Build and run a website by asking an AI agent. Bring your own. Content is Markdoc in git, Astro builds plain HTML, and guardrails check every change. No server, no database, no admin.
+description: Build and run a website by asking an AI agent. Guardrails check every change, and you get a preview first. No server, no database, no admin.
 ---
 
 {% section tone="accent" %}
+{% grid columns=2 %}
+{% stack %}
 # Talk to an agent. Get a website.
 
-Your AI agent builds and updates the site, with guardrails on every change. No server, no database and no admin panel to maintain. You get a preview before anything goes live, with full history and rollback.
+Your AI agent builds and updates the site, with guardrails on every change. You get a preview before anything goes live, with full history and rollback.
 
 {% stack direction="row" gap="sm" %}
 [Get started](/get-started/)
 
 [How it works](/docs/how-it-works/)
-
-[See on GitHub](https://github.com/Mike-pw/carapace-cms)
 {% /stack %}
+{% /stack %}
+
+{% story /%}
+{% /grid %}
 {% /section %}
 
 {% section tone="plain" %}
 ## How a change happens
 
-You describe what you want in plain words. Everything after that is checked by a machine, not by trust.
+You say what you want in plain words. A machine checks everything after that.
 
-{% grid columns=4 %}
-{% card %}
-{% icon name="message-square" /%}
-
-### 1. Ask
-
-"Add a pricing page with three plans." The agent reads the site's rules and the block reference first.
-{% /card %}
-
-{% card %}
-{% icon name="file-pen-line" /%}
-
-### 2. Edit
-
-The agent writes Markdoc files on a branch. Pages are made from a fixed set of blocks, never raw HTML.
-{% /card %}
-
-{% card %}
-{% icon name="shield-check" /%}
-
-### 3. Check
-
-The build refuses any tag, attribute or link outside the allow-list, with the file and the fix.
-{% /card %}
-
-{% card %}
-{% icon name="rocket" /%}
-
-### 4. Preview and ship
-
-Your host builds a preview link. You look, then merge. If you change your mind later, undo it and the site is back as it was.
-{% /card %}
-{% /grid %}
+{% steps %}
+1. **Ask.** "Add a pricing page with three plans." Your agent reads the site's rules first.
+1. **Edit.** The agent writes the page on a branch, from a set of blocks and never raw HTML.
+1. **Check.** The build refuses anything outside the rules, and names the file and the fix.
+1. **Preview and ship.** You get a link, look, then merge. Undo it later and the site is back as it was.
+{% /steps %}
 {% /section %}
 
 {% section tone="accent" %}
+## Every change is checked
+
+An agent can be wrong. A mistake is caught before you see it, and a change to more than pages and pictures waits for your OK.
+
+{% grid columns=2 %}
+{% shot
+   kind="caught"
+   caption="A mistake stops at the check, with the fix beside it." /%}
+
+{% shot kind="checks" caption="Anything beyond content waits for you." /%}
+{% /grid %}
+
+[How the guard works](/docs/guard/)
+{% /section %}
+
+{% section tone="plain" %}
 ## What you don't run
 
-The parts that make a CMS slow, expensive or easy to break are simply not there.
+The parts that make a CMS slow, costly or easy to break are not there.
+
+{% stats %}
+- **~~Server~~** Visitors get plain HTML from a CDN. Nothing to patch or scale.
+- **~~Database~~** Pages are plain files in git. Nothing to host or back up.
+- **~~Admin~~** No login page and no plugin store to break into.
+{% /stats %}
+{% /section %}
+
+{% section tone="accent" %}
+## Taken care of, the way a developer would
+
+The jobs a developer checks before a site goes live are done by the build, on every change. Nothing to remember.
 
 {% grid columns=3 %}
-{% card %}
-{% icon name="server-off" /%}
+{% stack gap="sm" %}
+### Found by search
 
-### No server
+- A sitemap and `robots.txt`
+- Titles and descriptions, checked for length
+- Structured data for your business, prices and questions
+- A share image for links
+{% /stack %}
 
-A visitor gets plain HTML from a CDN. Nothing to patch, scale or keep awake.
-{% /card %}
+{% stack gap="sm" %}
+### Read by AI
 
-{% card %}
-{% icon name="database" /%}
+- `llms.txt`, a map of the site for AI assistants
+- A Markdown copy of every page
+- Clean headings in the right order
+{% /stack %}
 
-### No database
+{% stack gap="sm" %}
+### Kept working
 
-Your pages are plain files, kept in git, the tool programmers use to track every change to their work. Nothing to host, back up or pay for.
-{% /card %}
-
-{% card %}
-{% icon name="lock" /%}
-
-### No admin to break into
-
-There is no login page and no plugin store. Content can't run code, and the browser enforces a strict CSP.
-{% /card %}
+- A redirect when a page moves, checked to lead somewhere
+- Broken links stop the change
+- Accessibility checks on every page
+- Security headers from the build
+{% /stack %}
 {% /grid %}
 {% /section %}
 
 {% section tone="plain" %}
 ## What you get without paying for it
 
-Other systems sell these as features of a bigger plan. Here they come from where your content is kept: in git, on your own GitHub account.
+Other systems sell these in a bigger plan. Here they come with git, on your own GitHub account.
 
-{% grid columns=3 %}
-{% card %}
-{% icon name="history" /%}
-
-### Content history
-
-Every version of every page, back to the first. See what a page said last month, and what changed since.
-{% /card %}
-
-{% card %}
-{% icon name="undo-2" /%}
-
-### Rollback
-
-Undo one change or go back to any earlier day. The site returns to exactly how it was.
-{% /card %}
-
-{% card %}
-{% icon name="scroll-text" /%}
-
-### Audit log
-
-Who changed what, and when, for every change. The record is kept with the change itself, on your GitHub account.
-{% /card %}
-
-{% card %}
-{% icon name="eye" /%}
-
-### Drafts and previews
-
-A change is a draft until you approve it, with a link of its own to see it as a real site first.
-{% /card %}
-
-{% card %}
-{% icon name="copy" /%}
-
-### Backups
-
-Every copy of the site holds all of it, history included. There is no backup to set up.
-{% /card %}
-
-{% card %}
-{% icon name="door-open" /%}
-
-### No lock-in
-
-Your content is plain text files in a folder you own. Leave any time and take everything with you.
-{% /card %}
-{% /grid %}
+{% table %}
+- You get
+- What it means
+---
+- **Content history**
+- Every version of every page, back to the first.
+---
+- **Rollback**
+- Undo one change, or go back to any earlier day.
+---
+- **Audit log**
+- Who changed what, and when.
+---
+- **Drafts and previews**
+- A change is a draft with its own link until you approve it.
+---
+- **Backups**
+- Every copy of the site holds all of it, history included.
+---
+- **No lock-in**
+- Plain text files in a folder you own. Leave any time.
+{% /table %}
 {% /section %}
 
 {% section tone="accent" %}
@@ -151,7 +131,7 @@ Your content is plain text files in a folder you own. Leave any time and take ev
 Carapace is one Astro integration. A single block registry is the whole grammar. The Markdoc schema, the block reference and the instructions your agent reads are all generated from it, so they can't drift apart.
 
 {% grid columns=2 %}
-{% card href="/docs/blocks/" %}
+{% card href="/library/" %}
 ### Blocks
 
 Sections, grids, cards, callouts, media, forms and more. Every attribute and value is listed.
@@ -199,7 +179,7 @@ Export, convert to Markdoc, check, and keep your URLs.
 {% /grid %}
 
 {% callout type="note" %}
-**Status.** Carapace v2 is in development, and this site is its first real user. The block registry, the blocks, routing from `content/`, `carapace check`, the check on the built HTML, the Content Security Policy, plugins and `carapace format` are built, which is all of v0.1. The package is on npm and the starter is built on it, with a sitemap, share images and `llms.txt` written by the build. The guardrail files are being built now, and the recommended preset is after them. See the [blog](/blog/) for progress.
+**Status.** Carapace v2 is in beta and this site is built with it. The [blog](/blog/) has the progress.
 {% /callout %}
 {% /section %}
 

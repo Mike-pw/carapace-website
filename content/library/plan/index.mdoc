@@ -1,0 +1,79 @@
+---
+title: plan
+description: "The plan block. One plan, inside `plans`. Only inside `plans`: one for each price. What it includes goes between the tags, as a list."
+---
+
+# plan
+
+One plan, inside `plans`. Only inside `plans`: one for each price. What it includes goes between the tags, as a list. Use the prices the person gave you, and never invent one.
+
+[Options](#options)
+
+## Example
+
+{% section %}
+{% plans %}
+{% plan
+   name="Tune-up"
+   price="$60"
+   per="per bike"
+   href="/contact/"
+   action="Book a tune-up" %}
+- Gears and brakes adjusted
+- Chain cleaned and oiled
+{% /plan %}
+{% /plans %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% plans %}
+{% plan
+   name="Tune-up"
+   price="$60"
+   per="per bike"
+   href="/contact/"
+   action="Book a tune-up" %}
+- Gears and brakes adjusted
+- Chain cleaned and oiled
+{% /plan %}
+{% /plans %}
+```
+
+## Options
+
+{% table %}
+---
+- Option
+- What it does
+- Takes
+---
+- `name`&nbsp;*
+- What the plan is called.
+- Text
+---
+- `price`&nbsp;*
+- The price as it should read, with its currency, such as "$60" or "Free".
+- Text
+---
+- `per`
+- What the price is for, such as "per month" or "per bike".
+- Text
+---
+- `href`
+- Where the plan’s button goes. With no href there is no button.
+- link
+---
+- `action`
+- The words on the button. Needed with href.
+- Text
+---
+- `featured`
+- True for the one plan to draw the eye to.
+- `true` or `false`. Default `false`.
+{% /table %}
+
+\* Required.
+
+## Structured data
+
+Each plan with a price is also written into the page as structured data, an offer tied to the business (JSON-LD, schema.org `Offer`). Search engines and AI answer engines read it. Nothing extra to write.

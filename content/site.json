@@ -1,9 +1,10 @@
 {
   "name": "Carapace",
+  "url": "https://carapace-cms.com",
   "nav": [
     { "label": "About", "href": "/about/" },
     { "label": "Docs", "href": "/docs/" },
-    { "label": "Demo", "href": "/demo/" },
+    { "label": "Library", "href": "/library/" },
     { "label": "Compare", "href": "/compare/" },
     { "label": "Blog", "href": "/blog/" },
     { "label": "Pricing", "href": "/pricing/" }

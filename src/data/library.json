@@ -1,0 +1,84 @@
+{
+  "groups": [
+    {
+      "title": "Layout",
+      "names": [
+        "hero",
+        "section",
+        "grid",
+        "stack",
+        "aside"
+      ]
+    },
+    {
+      "title": "Input",
+      "names": [
+        "button",
+        "form"
+      ],
+      "inside": {
+        "form": [
+          "text-field",
+          "email-field",
+          "phone-field",
+          "number-field",
+          "date-field",
+          "long-text-field",
+          "choice-field",
+          "checkbox-field"
+        ]
+      }
+    },
+    {
+      "title": "Text",
+      "names": [
+        "markdown",
+        "card",
+        "callout",
+        "details",
+        "steps",
+        "badge",
+        "icon"
+      ]
+    },
+    {
+      "title": "Media",
+      "names": [
+        "image",
+        "figure",
+        "gallery",
+        "carousel",
+        "media",
+        "logos"
+      ]
+    },
+    {
+      "title": "Data",
+      "names": [
+        "table",
+        "stats",
+        "plans",
+        "timeline",
+        "entries",
+        "business"
+      ],
+      "inside": {
+        "plans": [
+          "plan"
+        ]
+      }
+    },
+    {
+      "title": "Social",
+      "names": [
+        "people",
+        "quote"
+      ],
+      "inside": {
+        "people": [
+          "person"
+        ]
+      }
+    }
+  ]
+}

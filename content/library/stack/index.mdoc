@@ -1,0 +1,143 @@
+---
+title: stack
+description: "The stack block. Items in a row or column, with even spacing. A few unlike items belong together in a line. For matching items in columns, use grid."
+---
+
+# stack
+
+Items in a row or column, with even spacing. A few unlike items belong together in a line. For matching items in columns, use grid.
+
+[Options](#options)
+
+## Example
+
+{% section %}
+{% stack direction="row" gap="sm" %}
+{% button href="/pricing/" label="See the plans" /%}
+
+{% button href="/contact/" label="Talk to us" tone="plain" /%}
+{% /stack %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% stack direction="row" gap="sm" %}
+{% button href="/pricing/" label="See the plans" /%}
+
+{% button href="/contact/" label="Talk to us" tone="plain" /%}
+{% /stack %}
+```
+
+## Options
+
+{% table %}
+---
+- Option
+- What it does
+- Takes
+---
+- `direction`
+- Which way the items run.
+- `"column"` (default), `"row"`
+---
+- `gap`
+- The space between items.
+- `"md"` (default), `"sm"`, `"lg"`
+{% /table %}
+
+## direction
+
+Which way the items run.
+
+### "column" (default)
+
+{% section %}
+{% stack direction="column" gap="sm" %}
+{% button href="/pricing/" label="See the plans" /%}
+
+{% button href="/contact/" label="Talk to us" tone="plain" /%}
+{% /stack %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% stack direction="column" gap="sm" %}
+{% button href="/pricing/" label="See the plans" /%}
+
+{% button href="/contact/" label="Talk to us" tone="plain" /%}
+{% /stack %}
+```
+
+### "row"
+
+{% section %}
+{% stack direction="row" gap="sm" %}
+{% button href="/pricing/" label="See the plans" /%}
+
+{% button href="/contact/" label="Talk to us" tone="plain" /%}
+{% /stack %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% stack direction="row" gap="sm" %}
+{% button href="/pricing/" label="See the plans" /%}
+
+{% button href="/contact/" label="Talk to us" tone="plain" /%}
+{% /stack %}
+```
+
+## gap
+
+The space between items.
+
+### "sm"
+
+{% section %}
+{% stack direction="row" gap="sm" %}
+{% button href="/pricing/" label="See the plans" /%}
+
+{% button href="/contact/" label="Talk to us" tone="plain" /%}
+{% /stack %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% stack direction="row" gap="sm" %}
+{% button href="/pricing/" label="See the plans" /%}
+
+{% button href="/contact/" label="Talk to us" tone="plain" /%}
+{% /stack %}
+```
+
+### "md" (default)
+
+{% section %}
+{% stack direction="row" gap="md" %}
+{% button href="/pricing/" label="See the plans" /%}
+
+{% button href="/contact/" label="Talk to us" tone="plain" /%}
+{% /stack %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% stack direction="row" gap="md" %}
+{% button href="/pricing/" label="See the plans" /%}
+
+{% button href="/contact/" label="Talk to us" tone="plain" /%}
+{% /stack %}
+```
+
+### "lg"
+
+{% section %}
+{% stack direction="row" gap="lg" %}
+{% button href="/pricing/" label="See the plans" /%}
+
+{% button href="/contact/" label="Talk to us" tone="plain" /%}
+{% /stack %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% stack direction="row" gap="lg" %}
+{% button href="/pricing/" label="See the plans" /%}
+
+{% button href="/contact/" label="Talk to us" tone="plain" /%}
+{% /stack %}
+```

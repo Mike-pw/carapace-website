@@ -1,0 +1,131 @@
+---
+title: grid
+description: "The grid block. Columns of equal or spanned items. Several items of the same kind sit side by side, such as plans, features or people."
+---
+
+# grid
+
+Columns of equal or spanned items. Several items of the same kind sit side by side, such as plans, features or people.
+
+[Options](#options)
+
+## Example
+
+{% section %}
+{% grid columns=2 %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% grid columns=2 %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+```
+
+## Options
+
+{% table %}
+---
+- Option
+- What it does
+- Takes
+---
+- `columns`
+- How many columns on a wide screen.
+- `3` (default), `2`, `4`
+{% /table %}
+
+## columns
+
+How many columns on a wide screen.
+
+### 2
+
+{% section %}
+{% grid columns=2 %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% grid columns=2 %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+```
+
+### 3 (default)
+
+{% section %}
+{% grid columns=3 %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% grid columns=3 %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+```
+
+### 4
+
+{% section %}
+{% grid columns=4 %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% grid columns=4 %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+```

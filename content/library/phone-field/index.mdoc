@@ -1,0 +1,33 @@
+---
+title: phone field
+description: "The phone field of a Carapace form. A phone number. Someone will call or text back."
+---
+
+# phone field
+
+A phone number. Someone will call or text back.
+
+## Example
+
+It is drawn here outside a form, so it sends nothing.
+
+{% section %}
+{% field kind="phone" label="Phone" /%}
+{% /section %}
+
+## How it is written
+
+A field is a line in `carapace.settings.json`, under the form’s `fields`. A page never holds a field: it holds the [form](/library/form/) by its name.
+
+```json
+{
+  "name": "phone",
+  "label": "Phone",
+  "type": "phone",
+  "required": true
+}
+```
+
+## What the browser does
+
+A phone shows its number pad, and the browser offers the saved number.

@@ -1,0 +1,43 @@
+---
+title: details
+description: "The details block. Text that opens when the reader clicks its summary. Only some readers need the detail, such as an answer in a list of questions."
+---
+
+# details
+
+Text that opens when the reader clicks its summary. Only some readers need the detail, such as an answer in a list of questions.
+
+[Options](#options)
+
+## Example
+
+{% section %}
+{% details summary="Can I change my booking?" %}
+Yes, up to a day before.
+{% /details %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% details summary="Can I change my booking?" %}
+Yes, up to a day before.
+{% /details %}
+```
+
+## Options
+
+{% table %}
+---
+- Option
+- What it does
+- Takes
+---
+- `summary`&nbsp;*
+- The line that is always visible.
+- Text
+{% /table %}
+
+\* Required.
+
+## Structured data
+
+When a page has two or more of these whose summary ends in a question mark, the page also carries them as structured data, a list of questions and answers (JSON-LD, schema.org `FAQPage`). Search engines and AI answer engines read it. Nothing extra to write.

@@ -1,0 +1,33 @@
+---
+title: email field
+description: "The email field of a Carapace form. An email address. The reply goes to the visitor by email."
+---
+
+# email field
+
+An email address. The reply goes to the visitor by email.
+
+## Example
+
+It is drawn here outside a form, so it sends nothing.
+
+{% section %}
+{% field kind="email" label="Email" /%}
+{% /section %}
+
+## How it is written
+
+A field is a line in `carapace.settings.json`, under the form’s `fields`. A page never holds a field: it holds the [form](/library/form/) by its name.
+
+```json
+{
+  "name": "email",
+  "label": "Email",
+  "type": "email",
+  "required": true
+}
+```
+
+## What the browser does
+
+A phone shows the keyboard with @ on it, the browser offers the saved address, and one that can’t be an address is refused before the form is sent.

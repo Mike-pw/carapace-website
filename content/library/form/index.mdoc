@@ -1,0 +1,75 @@
+---
+title: form
+description: "The form block. A form a visitor fills in and sends. Its fields and where it goes are in the site’s settings, under its name."
+---
+
+# form
+
+A form a visitor fills in and sends. Its fields and where it goes are in the site’s settings, under its name. Visitors should send a message or join a list from the page itself.
+
+[Options](#options)
+
+## Example
+
+A form drawn here would send a real message, so the block is shown as Markdoc only. Its fields are drawn under it, where they send nothing, and the [contact page](/contact/) has a form you can use.
+
+```markdoc {% process=false %}
+{% form name="contact" %}
+We reply within two working days.
+{% /form %}
+```
+
+## Every field
+
+Each kind of field a form takes, drawn here outside a form, so nothing is sent. Each has its own page.
+
+{% section %}
+{% field kind="text" label="Your name" /%}
+
+{% field kind="email" label="Email" /%}
+
+{% field kind="phone" label="Phone" /%}
+
+{% field kind="number" label="How many people" /%}
+
+{% field kind="date" label="Which day" /%}
+
+{% field kind="long-text" label="Message" /%}
+
+{% field
+   kind="choice"
+   label="What is it about"
+   options="A repair, A new bike, Something else" /%}
+
+{% field kind="checkbox" label="Send me the newsletter too" /%}
+
+{% field kind="button" label="Send message" /%}
+{% /section %}
+
+- [text field](/library/text-field/)
+- [email field](/library/email-field/)
+- [phone field](/library/phone-field/)
+- [number field](/library/number-field/)
+- [date field](/library/date-field/)
+- [long-text field](/library/long-text-field/)
+- [choice field](/library/choice-field/)
+- [checkbox field](/library/checkbox-field/)
+
+## Options
+
+{% table %}
+---
+- Option
+- What it does
+- Takes
+---
+- `name`&nbsp;*
+- Which form in carapace.settings.json, such as contact. Its fields, its button and the address it posts to are set there, never in the page.
+- Text
+---
+- `submit`
+- The words on the button, when this page wants other words than the settings give.
+- Text
+{% /table %}
+
+\* Required.

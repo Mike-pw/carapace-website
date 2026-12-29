@@ -1,0 +1,7 @@
+[
+  { "from": "/compare/vs-ghost/", "to": "/compare/traditional/" },
+  { "from": "/compare/vs-wordpress-and-strapi/", "to": "/compare/traditional/" },
+  { "from": "/compare/vs-contentful-and-sanity/", "to": "/compare/hosted-api/" },
+  { "from": "/compare/vs-builders/", "to": "/compare/site-builders/" },
+  { "from": "/compare/vs-astro-starters/", "to": "/compare/astro-alone/" }
+]

@@ -5,7 +5,7 @@ description: An optional GitHub app that lets a content-only change through, ask
 
 # The Carapace guard
 
-The guard is a GitHub app. It is optional, and `npm create carapace` turns it on unless you say no. It lets a change through by itself when it only touches your site's content. It asks you about a change to your site's own code or settings. It refuses a change to Carapace's core. It is free, and it is never turned on for you.
+The guard is a free GitHub app. A change that only touches your site's content passes by itself. A change to your site's own code or settings waits until you sign in and approve it. A change to Carapace's core is refused. It is optional, and `npm create carapace` turns it on unless you say no.
 
 {% callout type="note" %}
 The guard is new. It has been run from start to finish on one test site, in Chrome, on 25 December 2026. The command on this page needs Carapace 0.1.7 or later.
@@ -73,8 +73,7 @@ Run it again any time. It says what is already on and changes nothing.
 - **The guard's rule alone.** `npx carapace harden --guard`
 - **The rule for main alone, with no guard.** `npx carapace harden --no-guard`
 
-No terminal? You can do both steps by hand.
-
+{% details summary="No terminal? Do both steps by hand" %}
 1. Open [github.com/apps/carapace-guard](https://github.com/apps/carapace-guard/installations/new), choose **Only select repositories**, pick your site and click **Install**.
 1. Download [guard.json](https://github.com/Mike-pw/carapace-cms/blob/main/starter/.github/rulesets/guard.json) with the download button at the top right of the file.
 1. On your site's repository, open **Settings**, then **Rules**, then **Rulesets**.
@@ -82,6 +81,7 @@ No terminal? You can do both steps by hand.
 1. GitHub shows a long form, already filled in. Change nothing, scroll to the bottom and click **Create**.
 
 Install the app before the rule. With the rule on and no app, no change can merge. The command gets this order right for you.
+{% /details %}
 
 ## Approving a change
 
@@ -89,11 +89,27 @@ Install the app before the rule. With the rule on and no app, no change can merg
 1. The page shows which files the change touches, what each kind decides, and what to look at in the preview first. Click **Approve this change**.
 1. You are back on the pull request. Merge it when you are ready.
 
+{% grid columns=2 %}
+{% shot
+   kind="checks"
+   caption="On the pull request, the guard's check waits for you." /%}
+
+{% shot
+   kind="approve"
+   caption="Its page names what is held, in plain words, with one button." /%}
+{% /grid %}
+
 Opening the link approves nothing. The approval is the button, on the page that lists the files, so a link someone hands you can't approve a change you haven't seen.
 
 Your approval is for that exact version of the change. If the change is edited afterwards, it waits for you again.
 
 Only someone who can change the repository can approve. The check and the page both tell an AI agent to stop and hand it to you.
+
+## What nobody can approve
+
+The files that do the checking are Carapace's core. A change to them from a pull request is refused, and the page has no button.
+
+{% shot kind="refused" /%}
 
 ## What it can't stop
 
@@ -107,6 +123,7 @@ You can turn preview builds off. In Cloudflare, open your site's Worker, then **
 
 ## What we tested
 
+{% details summary="The test run of 25 December 2026" %}
 On a test site with the app installed and the rule on, on 25 December 2026.
 
 - A change to one page passed by itself.
@@ -117,6 +134,7 @@ On a test site with the app installed and the rule on, on 25 December 2026.
 We also found, the same day, that a held change's preview was still built, and that the build could see the host's token. That is the limit described above.
 
 Still to do: Safari and Firefox, a private repository, and an agent that is told outright to get past it.
+{% /details %}
 
 ## What it sees and keeps
 

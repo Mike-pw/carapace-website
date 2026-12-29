@@ -1,20 +1,4 @@
 // @ts-check
-import markdoc from '@astrojs/markdoc';
-import sitemap from '@astrojs/sitemap';
-import carapace from '@carapace-cms/astro';
-import { defineConfig } from 'astro/config';
-
-export default defineConfig({
-  site: 'https://carapace-cms.com',
-  // One CSS file for the whole site, never inlined into a page.
-  build: { inlineStylesheets: 'never' },
-  integrations: [
-    markdoc(),
-    carapace({
-      layout: './src/layouts/Page.astro',
-      // Cloudflare Web Analytics. The token is public: it is in every page's HTML.
-      analytics: { cloudflare: '4e4d87b6f6b54a068f5c622c5436ed66' },
-    }),
-    sitemap(),
-  ],
-});
+// The site's settings are in carapace.settings.json. Its own blocks are in src/blocks.mjs.
+import site from '@carapace-cms/astro/config';
+export default site();

@@ -1,0 +1,89 @@
+---
+title: card
+description: "The card block. A bordered box for one idea: title, text, optional link. One idea should stand apart from the text around it. Put several in a grid."
+---
+
+# card
+
+A bordered box for one idea: title, text, optional link. One idea should stand apart from the text around it. Put several in a grid.
+
+[Options](#options)
+
+## Example
+
+{% section %}
+{% card href="/pricing/" tone="accent" %}
+### Pricing
+
+Simple plans for small sites.
+{% /card %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% card href="/pricing/" tone="accent" %}
+### Pricing
+
+Simple plans for small sites.
+{% /card %}
+```
+
+## Options
+
+{% table %}
+---
+- Option
+- What it does
+- Takes
+---
+- `href`
+- Where the card goes when clicked.
+- link
+---
+- `tone`
+- Use accent to make one card stand out from the others.
+- `"plain"` (default), `"accent"`
+---
+- `span`
+- How many grid columns the card takes up. Only matters inside a grid.
+- `1` (default), `2`, `3`, `4`
+{% /table %}
+
+## tone
+
+Use accent to make one card stand out from the others.
+
+### "plain" (default)
+
+{% section %}
+{% card href="/pricing/" tone="plain" %}
+#### Pricing
+
+Simple plans for small sites.
+{% /card %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% card href="/pricing/" tone="plain" %}
+### Pricing
+
+Simple plans for small sites.
+{% /card %}
+```
+
+### "accent"
+
+{% section %}
+{% card href="/pricing/" tone="accent" %}
+#### Pricing
+
+Simple plans for small sites.
+{% /card %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% card href="/pricing/" tone="accent" %}
+### Pricing
+
+Simple plans for small sites.
+{% /card %}
+```

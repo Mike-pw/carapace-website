@@ -10,6 +10,10 @@ import headingFont from '../assets/fonts/manrope-latin-wght-normal.woff2?url';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import CopyCode from '../behaviours/CopyCode.astro';
+import ThemeSwitch from '../behaviours/ThemeSwitch.astro';
+import KeepPlace from '../behaviours/KeepPlace.astro';
+import CopyLink from '../behaviours/CopyLink.astro';
+import library from '../data/library.json';
 import nav from '../data/nav.json';
 import site from '../../content/site.json';
 
@@ -27,7 +31,21 @@ const isDoc = section === 'docs';
 const isPost = section === 'blog' && page.id !== 'blog/index' && page.id !== 'blog';
 // The three install pages share one format, and a list of their headings beside them.
 const isInstall = section === 'get-started';
-const toc = isDoc || isPost || isInstall ? headings.filter((h) => h.depth === 2) : [];
+// The library: a page for all the blocks, and one for each block.
+const isLibrary = section === 'library';
+const [, block] = page.id.split('/');
+const blockAddress = block && block !== 'index' ? `/library/${block}/` : undefined;
+const groups = isLibrary ? library.groups : [];
+// Where a block's page is: its group, and for a kind of field the block it is part of.
+const home = groups.find(({ names, inside }) => names.includes(block) || Object.values(inside ?? {}).some((parts) => parts.includes(block)));
+const holder = Object.entries(home?.inside ?? {}).find(([, parts]) => parts.includes(block))?.[0];
+// The group leads to its part of the library's front page, and the page itself is the last step, with no link.
+const trail = [
+  ...(home ? [{ text: home.title, href: `/library/#${home.title.toLowerCase()}` }] : []),
+  ...(holder ? [{ text: holder, href: `/library/${holder}/` }] : []),
+  ...(block ? [{ text: block.replace(/-field$/, '').replaceAll('-', ' ') }] : []),
+];
+const toc = isDoc || isPost || isInstall || blockAddress ? headings.filter((h) => h.depth === 2) : [];
 const day = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 // The one address search engines should list for this page.
 const canonical = new URL(path, Astro.site).href;
@@ -94,6 +112,53 @@ const shareImage = new URL('/share-image-1200x630.png', Astro.site).href;
             </nav>
           ) : <div class="toc"></div>}
         </div>
+      ) : isLibrary ? (
+        <div class="wrap docs-shell library">
+          <nav class="docs-nav" aria-label="Library">
+            {groups.map(({ title, names, inside }) => (
+              <>
+                <p class="docs-nav-group">{title}</p>
+                <ul>
+                  {names.map((name) => (
+                    <li>
+                      <a href={`/library/${name}/`} aria-current={block === name ? 'page' : undefined}>{name}</a>
+                      {inside?.[name] && (
+                        <ul class="docs-nav-inside">
+                          {inside[name].map((part) => (
+                            <li><a href={`/library/${part}/`} aria-current={block === part ? 'page' : undefined}>{part.replace(/-field$/, '').replaceAll('-', ' ')}</a></li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ))}
+          </nav>
+          <main id="content" class="prose">
+            {blockAddress && (
+              <nav class="library-trail" aria-label="Breadcrumb">
+                <a href="/library/">Library</a>
+                {trail.map((step) => <><span aria-hidden="true">/</span>{step.href ? <a href={step.href}>{step.text}</a> : <span aria-current="page">{step.text}</span>}</>)}
+              </nav>
+            )}
+            <slot />
+          </main>
+          <div class="toc">
+            {toc.length > 1 && (
+              <nav aria-label="On this page">
+                <p class="docs-nav-title">On this page</p>
+                <ul>
+                  {toc.map((h) => (
+                    <li><a href={`#${h.slug}`}>{h.text}</a></li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+            {blockAddress && <ThemeSwitch />}
+            <KeepPlace />
+          </div>
+        </div>
       ) : isPost || isInstall ? (
         <div class="wrap post-shell">
           <main id="content" class="prose">
@@ -117,7 +182,7 @@ const shareImage = new URL('/share-image-1200x630.png', Astro.site).href;
           )}
         </div>
       ) : (
-        <main id="content" class={section === 'home' ? 'home' : section === 'demo' ? 'wrap prose prose-wide' : 'wrap prose'}>
+        <main id="content" class={section === 'home' ? 'home' : 'wrap prose'}>
           <slot />
         </main>
       )
@@ -141,5 +206,6 @@ const shareImage = new URL('/share-image-1200x630.png', Astro.site).href;
         <li><a href="/privacy/">Privacy</a></li>
       </ul>
     </div>
+    <CopyLink />
   </footer>
 </Default>

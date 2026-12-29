@@ -1,13 +1,61 @@
 ---
 title: How Carapace works
-description: The parts of Carapace, how content is stored and checked, and the path from a request to Claude to a live page.
+description: The parts of Carapace, how content is stored and checked, and the path from a request to your agent to a live page.
 ---
 
 # How Carapace works
 
 Carapace has no server, no database and no admin screen. Git holds the content, an agent does the editing, and guardrails do the job an admin would. A visitor gets plain HTML files from a CDN.
 
-## The parts
+## From a request to a live page
+
+This is the path Carapace is built around: you ask, a machine checks, you decide.
+
+{% grid columns=2 %}
+{% shot
+   kind="command"
+   caption="1. One command sets up the repository, the host and the guard." /%}
+
+{% shot
+   kind="connect"
+   caption="2. Two clicks let them reach that one repository." /%}
+
+{% shot
+   kind="ask"
+   caption="3. You ask your agent for a change, in plain words." /%}
+
+{% shot
+   kind="build"
+   caption="4. It edits on a branch of its own, runs the checks and opens a pull request." /%}
+
+{% shot
+   kind="checks"
+   caption="5. The checks report on the pull request, with a preview to open." /%}
+
+{% shot
+   kind="approve"
+   caption="6. A change to more than pages waits for your OK. Then you click Merge and it is live." /%}
+{% /grid %}
+
+Any agent that can work with a GitHub repository can do this. The agent leaves the merge to you, after you have seen the preview. If you change your mind later, undo the merge and the site is back as it was.
+
+### When something is wrong
+
+{% grid columns=2 %}
+{% shot
+   kind="caught"
+   caption="A mistake fails the check with the line and a fix, and the agent tries again before you see anything." /%}
+
+{% shot
+   kind="refused"
+   caption="A change to the files that do the checking is refused. Nobody can approve it from the pull request." /%}
+{% /grid %}
+
+## How it is built
+
+The rest of this page is for the curious and for developers. You don't need it to run a site.
+
+### The parts
 
 Astro is the engine. Carapace is one Astro integration on top of it, and everything else plugs into Carapace.
 
@@ -18,13 +66,9 @@ Astro is the engine. Carapace is one Astro integration on top of it, and everyth
 - **Tokens.** Colour, type, spacing and radius, stored as data. A theme ships with a default set, and you swap in your brand.
 - **Agent layer.** AGENTS.md, skills and a block reference, generated from the same source the checks use.
 
-{% callout type="note" %}
-Partly built. `carapace check` and plugins work today. The recommended preset and the theme are v0.2. The agent layer is v0.3.
-{% /callout %}
-
 The [starter](https://github.com/Mike-pw/carapace-cms/tree/main/starter) is what you deploy. It holds only what is your own (the config, your stylesheet, content and the agent files). The rules live in the npm packages, so `npm update` brings new checks to every site.
 
-## Content is Markdoc in git
+### Content is Markdoc in git
 
 Every page is a `.mdoc` file in a top-level `content/` folder. Prose is Markdown, and structure comes from Markdoc tags such as `{% card %}`. Routing follows the folder.
 
@@ -35,40 +79,21 @@ Every page is a `.mdoc` file in a top-level `content/` folder. Prose is Markdown
 
 Carapace adds the route itself, so a site has no page files to maintain. Because everything is in git, drafts are branches, history is commits, and undoing a change is `git revert`. You can leave at any time and take everything with you.
 
-## The registry is the whole grammar
+### The registry is the whole grammar
 
 One block registry lists every block, its attributes and the values each attribute takes. The Markdoc schema is generated from it, and so are the block reference and the agent docs. The instructions an agent reads come from the same source the build enforces, so they can't drift apart.
 
-Anything that isn't in the registry fails. That includes Markdoc features that would put logic in content, like `if`, variables and functions. See [Writing content](/docs/writing-content/) for the full list, and [Blocks](/docs/blocks/) for every block.
+Anything that isn't in the registry fails. That includes Markdoc features that would put logic in content, like `if`, variables and functions. See [Writing content](/docs/writing-content/) for the full list, and [Blocks](/library/) for every block.
 
-## The allow-list, enforced twice
+### The allow-list, enforced twice
 
 1. **When a page is read.** The Markdoc schema refuses an unknown tag, attribute or value, with the file and what to change. Markdoc can't run code.
 1. **On the built HTML.** A check reads every built page and compares it with the allow-list. This catches anything that got past the first check.
 
 Links and sources are checked at both points too. They must be a site path, a relative path or an http(s) address.
 
-{% callout type="note" %}
-Both are built. A build checks the content first and prints every problem at once, with a fix line for each. Then it checks every built page, and fails on anything outside the allow-list with the page and the element. `carapace check` does both as well, building into a temporary folder. Dev shows the page, and check proves it.
-{% /callout %}
+A build prints every problem at once, with a fix line for each. `carapace check` runs both checks too, on a build in a temporary folder.
 
-## The build
+### The build
 
 Astro builds the site to a folder of plain HTML, one CSS file and the images it optimised. There is no generated class name and no framework runtime in the output. The site is static by default. A page can opt into server rendering when something is truly dynamic, such as a form handler, and `check` will list every page that does, so it is always a visible choice.
-
-## From a request to a live page
-
-This is the path Carapace is built around. It was last run end to end on 24 December 2026, on the starter the Deploy button gives you. The steps name Claude, which is the agent it has been run with.
-
-1. You open Claude Code on the web, pick your site's repository and ask in plain words. For example, "Add a page for our opening hours."
-1. Claude works on its own branch in a cloud sandbox, guided by the instructions in your repository.
-1. It runs the checks, fixes what they report, and pushes the branch.
-1. Claude opens a pull request, which is a proposed change. Where its tools can't, you click **Create PR**. Your host builds a preview of that branch.
-1. You open the preview link and ask for changes if something is off.
-1. You click **Merge** on GitHub. The host rebuilds and the change is live.
-
-Claude leaves the merge to you, after you have seen the preview. Branch protection on `main`, once you turn it on, keeps an agent from pushing there directly. GitHub offers it on a public repository, and on a private one with a paid account.
-
-{% callout type="note" %}
-Planned for v0.3. The generated AGENTS.md and CLAUDE.md with the short guides they point to, and an independent agent that checks every pull request's preview. Planned for v0.2. The files that set up branch protection.
-{% /callout %}

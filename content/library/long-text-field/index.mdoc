@@ -1,0 +1,33 @@
+---
+title: long-text field
+description: "The long-text field of a Carapace form. Several lines of text. The message itself."
+---
+
+# long-text field
+
+Several lines of text. The message itself.
+
+## Example
+
+It is drawn here outside a form, so it sends nothing.
+
+{% section %}
+{% field kind="long-text" label="Message" /%}
+{% /section %}
+
+## How it is written
+
+A field is a line in `carapace.settings.json`, under the form’s `fields`. A page never holds a field: it holds the [form](/library/form/) by its name.
+
+```json
+{
+  "name": "message",
+  "label": "Message",
+  "type": "long-text",
+  "required": true
+}
+```
+
+## What the browser does
+
+The box can be dragged taller.

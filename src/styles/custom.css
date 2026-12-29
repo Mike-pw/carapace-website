@@ -1,7 +1,7 @@
 /*
  * What is carapace-cms.com's own, on top of Carapace's stylesheet (the page frame and the
  * blocks, in the package). This file loads after it: the brand first, then the header's extras,
- * the docs, the home page and the demo page.
+ * the docs, the home page and the library.
  */
 
 /*
@@ -58,6 +58,9 @@
     --warn: #b45309;
     --warn-soft: #fff8eb;
     --warn-line: #f6dfb5;
+    --error: #b91c1c;
+    --error-soft: #fef2f2;
+    --error-line: #f5c6c6;
     --shadow: 0 1px 2px rgb(13 27 42 / 6%), 0 8px 24px rgb(13 27 42 / 6%);
   }
 }
@@ -73,6 +76,24 @@
 
 a.card-accent h2::after,
 a.card-accent h3::after {
+  color: var(--accent-ink);
+}
+
+/* A plan's button fits its words on a wide screen and fills the card on a phone (Mike, 2026-12-29). */
+.plan .button {
+  justify-content: center;
+}
+
+@media (min-width: 40rem) {
+  .plan .button {
+    align-self: flex-start;
+  }
+}
+
+/* An icon in a card's heading sits beside the words, a little apart. */
+.card :is(h2, h3) > .icon {
+  margin-right: 0.35rem;
+  vertical-align: -0.15em;
   color: var(--accent-ink);
 }
 
@@ -318,6 +339,7 @@ a.card-accent h3::after {
   margin-bottom: 0.35em;
 }
 
+.home > .section-accent:first-child :is(.stack, .section-inner) > p,
 .home > .section-accent:first-child > p {
   color: #c9d4de;
   font-size: clamp(1.1rem, 2vw, 1.3rem);
@@ -376,33 +398,33 @@ a.card-accent h3::after {
   background: var(--paper-2);
 }
 
-.home > .section-accent:last-child {
+.home > .section-accent:last-of-type {
   background: var(--ink);
   color: #c9d4de;
   text-align: center;
 }
 
-.home > .section-accent:last-child h2 {
+.home > .section-accent:last-of-type h2 {
   color: #fff;
   margin-inline: auto;
 }
 
-.home > .section-accent:last-child > p {
+.home > .section-accent:last-of-type > p {
   color: #c9d4de;
   margin-inline: auto;
 }
 
-.home > .section-accent:last-child .stack-row {
+.home > .section-accent:last-of-type .stack-row {
   justify-content: center;
 }
 
-.home > .section-accent:last-child .stack-row > p > a {
+.home > .section-accent:last-of-type .stack-row > p > a {
   background: rgb(255 255 255 / 8%);
   color: #fff;
   border: 1px solid rgb(255 255 255 / 22%);
 }
 
-.home > .section-accent:last-child .stack-row > p:first-child > a {
+.home > .section-accent:last-of-type .stack-row > p:first-child > a {
   background: var(--accent);
   color: var(--ink);
   border-color: var(--accent);
@@ -571,4 +593,612 @@ pre.language-md {
 .language-md .token.list {
   color: #ff9d7a;
   font-weight: 700;
+}
+
+/* ---------- The library ---------- */
+
+/* The blocks in the side list, under their groups. */
+.docs-nav-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.docs-nav-group {
+  margin: 1.4rem 0 0.4rem;
+  padding-inline: 0.7rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.docs-nav-group:first-child {
+  margin-top: 0;
+}
+
+/* What is part of another block, inside it: the kinds of field in the form, a person in people. */
+.docs-nav ul.docs-nav-inside {
+  margin: 0.1rem 0 0.3rem 0.95rem;
+  padding-left: 0.3rem;
+  border-left: 1px solid var(--line);
+}
+
+.docs-nav-inside a {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* The way back to the whole library, over a block's page. */
+.library-trail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.library-trail a {
+  color: inherit;
+}
+
+.library-trail [aria-current] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.library .docs-nav li + li {
+  margin-top: 0;
+}
+
+.library .docs-nav a {
+  padding-block: 0.28rem;
+}
+
+.library .docs-nav {
+  max-height: calc(100vh - 5.5rem);
+  overflow-y: auto;
+  /* The room for the scroll bar is always kept, so the names don't move sideways when it comes and goes. */
+  scrollbar-gutter: stable;
+  padding-bottom: 2rem;
+}
+
+/* The page keeps the room for its own scroll bar too: a short page and a long one sit in the same place. */
+html:has(.library) {
+  scrollbar-gutter: stable;
+}
+
+/* The library's fields, each in its own box: the same space between them as inside a real form. */
+.field-shown {
+  margin-bottom: 0.9rem;
+}
+
+.field-shown:last-child {
+  margin-bottom: 0;
+}
+
+/* A heading's link, once it has been copied. */
+.heading-link[data-copied] {
+  opacity: 1;
+}
+
+.heading-link[data-copied]::before {
+  content: 'Link copied';
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.library .prose {
+  max-width: 52rem;
+}
+
+/* The frame an example is drawn in. It is a plain section, so it holds whatever a page can. */
+.library main > .section {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--text);
+  margin-bottom: 0.9rem;
+  overflow: hidden;
+}
+
+/* A hero spans the page it opens. In a frame it stays inside, with a heading sized for the frame. */
+.library main > .section .hero {
+  --hero-width: 100%;
+  margin-bottom: 0;
+}
+
+.library main > .section .hero :is(h2, h3, h4) {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+/* The looks to try. The buttons are shown by the script that makes them work. */
+.looks {
+  margin-top: 2rem;
+}
+
+.looks ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.looks li + li {
+  margin: 0;
+}
+
+.looks button {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.looks button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.looks-note {
+  margin: 0.8rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/*
+ * Each look is a set of the theme's values, set on the frames only. A block reads nothing else,
+ * so it is redrawn with no rule of its own changed. "Carapace's own" is what a new site starts with.
+ */
+[data-look='plain'] .library main > .section {
+  --accent: #2f5bd3;
+  --on-accent: #ffffff;
+  --accent-ink: #2f5bd3;
+  --accent-soft: #eef3ff;
+  --font-heading: var(--font);
+}
+
+[data-look='dark'] .library main > .section {
+  --paper: #0d1b2a;
+  --paper-2: #1b2b3c;
+  --line: #2f4154;
+  --line-strong: #5f758a;
+  --text: #e7edf3;
+  --muted: #b8c4d0;
+  --ink: #ffffff;
+  --band: #1b2b3c;
+  --on-ink-faint: #9aa9b8;
+  --accent: #8fb0ff;
+  --on-accent: #0d1b2a;
+  --accent-ink: #9dbaff;
+  --accent-soft: #16294a;
+  --note: #8fb0ff;
+  --note-soft: #14274a;
+  --note-line: #2c4680;
+  --tip: #5fd4c4;
+  --tip-soft: #0f2e30;
+  --tip-line: #1f5250;
+  --warn: #f2b25c;
+  --warn-soft: #33260f;
+  --warn-line: #5e461d;
+  --error: #ff9a9a;
+  --error-soft: #3a1717;
+  --error-line: #6e2c2c;
+  --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 30%);
+  --font: ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif;
+  --font-heading: var(--font);
+  --radius: 26px;
+  --radius-sm: 999px;
+  --speed: 320ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  font-family: var(--font);
+  color-scheme: dark;
+}
+
+[data-look='forest'] .library main > .section {
+  --paper: #fbfaf5;
+  --paper-2: #f1efe4;
+  --line: #dfdccb;
+  --line-strong: #c4c0a8;
+  --text: #25301f;
+  --muted: #5b6652;
+  --ink: #16210f;
+  --band: #16210f;
+  --accent: #2f6b3a;
+  --on-accent: #ffffff;
+  --accent-ink: #2a6134;
+  --accent-soft: #e6f1e3;
+  --font: Georgia, 'Times New Roman', serif;
+  --font-heading: Georgia, 'Times New Roman', serif;
+  --radius: 0;
+  --radius-sm: 0;
+  --shadow: 6px 6px 0 #dfdccb;
+  --speed: 0ms;
+  font-family: var(--font);
+}
+
+@media (max-width: 68rem) {
+  /* The looks are beside the page on a wide screen. Below that the page has no side column for them. */
+  .library .toc {
+    display: none;
+  }
+}
+
+@media (max-width: 52rem) {
+  /* On a phone the list of blocks would fill the first screen, so it goes. The line over each page leads back to the library, which lists them all. */
+  .library .docs-nav {
+    display: none;
+  }
+}
+
+/* Every icon, on the library's icon page. */
+.icon-list-find {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-width: 22rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.icon-list-find[hidden] {
+  display: none;
+}
+
+.icon-list-find input {
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+}
+
+.icon-list-count {
+  margin: 0.6rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.prose .icon-list ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prose .icon-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.9rem 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  /* The browser draws only the ones near the screen. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 5.2rem;
+}
+
+.icon-list li[hidden] {
+  display: none;
+}
+
+.icon-list li code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.68rem;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- The drawn pictures of how it works ---------- */
+
+.shot {
+  margin: 0 0 1.5rem;
+}
+
+.shot-window {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.shot-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-2);
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.shot-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-height: 10.5rem;
+  padding: 1rem 0.95rem 1.1rem;
+}
+
+.shot-body p {
+  margin: 0;
+}
+
+.shot-icon {
+  flex: none;
+}
+
+.shot-line,
+.shot-row,
+.shot-file {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.shot-row > span:nth-of-type(1) {
+  font-weight: 600;
+}
+
+.shot-row > :last-child:not(:first-child) {
+  margin-left: auto;
+}
+
+.shot-dim,
+.shot-note,
+.shot-file {
+  color: var(--muted);
+}
+
+.shot-row .shot-dim {
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.shot-note {
+  font-size: 0.82rem;
+}
+
+.shot-ok .shot-icon {
+  color: var(--tip);
+}
+
+.shot-wait .shot-icon {
+  color: var(--warn);
+}
+
+.shot-stop,
+.shot-stop .shot-icon {
+  color: var(--error, #b91c1c);
+}
+
+.shot-plus {
+  color: var(--tip);
+  font-weight: 600;
+}
+
+.shot-minus {
+  color: var(--error, #b91c1c);
+  font-weight: 600;
+}
+
+.shot-code,
+.shot-address {
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: var(--band);
+  color: var(--on-ink);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.shot-code .shot-dim {
+  color: var(--on-ink-faint);
+}
+
+.shot-small {
+  font-size: 0.76rem;
+}
+
+.shot-fix {
+  background: var(--tip-soft);
+  color: var(--text);
+}
+
+.shot-address {
+  background: var(--paper-2);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding-block: 0.35rem;
+}
+
+.shot-bubble {
+  align-self: flex-end;
+  max-width: 90%;
+  padding: 0.6rem 0.9rem;
+  border-radius: 1rem 1rem 0.25rem;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.shot-button {
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.8rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.shot-off {
+  background: var(--paper-2);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+/* A page, as three grey bars. */
+.shot-page {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.shot-page span {
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.shot-page span:first-child {
+  width: 45%;
+  height: 0.8rem;
+  background: var(--accent);
+}
+
+.shot-page span:last-child {
+  width: 70%;
+}
+
+.shot figcaption {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* In a grid the windows are the same height. */
+.grid > .shot {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.grid > .shot > .shot-window {
+  flex: 1;
+}
+
+/* ---------- The home page's opening picture ---------- */
+
+/* Three windows, each a step lower and further right than the last, so the eye reads them in order. */
+.story {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+}
+
+.story-step {
+  position: relative;
+  max-width: 21rem;
+}
+
+.story-step .shot {
+  margin: 0;
+}
+
+.story-build {
+  margin-left: 12%;
+}
+
+.story-preview {
+  margin-left: 24%;
+}
+
+.story-count {
+  position: absolute;
+  top: -0.6rem;
+  left: -0.6rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+@media (max-width: 40rem) {
+  .story-build,
+  .story-preview {
+    margin-left: 0;
+  }
+
+  .story-step {
+    max-width: none;
+  }
+}
+
+/* ---------- The header on a phone ---------- */
+
+/* One row: the name, the button, then the menu as its three lines alone (Mike, 2026-12-29).
+   The word "Menu" stays for a screen reader. The GitHub link is in the footer. */
+@media (max-width: 52rem) {
+  .header-inner:has(.site-menu) {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+
+  .header-actions {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .header-github {
+    display: none;
+  }
+
+  .header-actions .button-small {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
+  .site-menu {
+    order: 3;
+    margin-left: 0;
+  }
+
+  .site-menu summary {
+    gap: 0;
+    padding: 0 0.85rem;
+    font-size: 0;
+  }
+}
+
+/* On the narrowest phones the mark stands alone. The link keeps its name for a screen reader. */
+@media (max-width: 22.5rem) {
+  .brand span {
+    display: none;
+  }
 }

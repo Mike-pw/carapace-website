@@ -1,0 +1,81 @@
+---
+title: section
+description: "The section block. A full-width band of the page. A page has distinct parts and one needs its own background or breathing room."
+---
+
+# section
+
+A full-width band of the page. A page has distinct parts and one needs its own background or breathing room.
+
+[Options](#options)
+
+## Example
+
+{% section %}
+{% section tone="accent" %}
+### Opening hours
+
+We are open Monday to Friday, 9 to 5.
+{% /section %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% section tone="accent" %}
+## Opening hours
+
+We are open Monday to Friday, 9 to 5.
+{% /section %}
+```
+
+## Options
+
+{% table %}
+---
+- Option
+- What it does
+- Takes
+---
+- `tone`
+- The background of the band. `accent` is a pale wash of the site’s accent colour.
+- `"plain"` (default), `"accent"`
+{% /table %}
+
+## tone
+
+The background of the band. `accent` is a pale wash of the site’s accent colour.
+
+### "plain" (default)
+
+{% section %}
+{% section tone="plain" %}
+#### Opening hours
+
+We are open Monday to Friday, 9 to 5.
+{% /section %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% section tone="plain" %}
+## Opening hours
+
+We are open Monday to Friday, 9 to 5.
+{% /section %}
+```
+
+### "accent"
+
+{% section %}
+{% section tone="accent" %}
+#### Opening hours
+
+We are open Monday to Friday, 9 to 5.
+{% /section %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% section tone="accent" %}
+## Opening hours
+
+We are open Monday to Friday, 9 to 5.
+{% /section %}
+```
