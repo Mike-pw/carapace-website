@@ -12,7 +12,10 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, write
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { registry } from '@carapace-cms/astro';
+import { registry as everyBlock } from '@carapace-cms/astro';
+
+// A block with a newer way to write it still builds, with a warning, and has no page here.
+const registry = Object.fromEntries(Object.entries(everyBlock).filter(([, block]) => !block.replacedBy));
 
 // The kinds of field are the build's own list. The package doesn't export it by name, so it is read from beside its entry file.
 const { fieldTypes } = await import(new URL('./form-fields.js', import.meta.resolve('@carapace-cms/astro')).href);
@@ -159,7 +162,7 @@ ${fence('![A bike on a repair stand in the workshop](./workshop.jpg)')}
 
 - A caption or a credit: the [figure](/library/figure/) block.
 - Several pictures that open large: the [gallery](/library/gallery/) block.
-- A video or a map: the [media](/library/media/) block.
+- A video or a map: the [embed](/library/embed/) block.
 `,
 };
 
@@ -168,16 +171,16 @@ ${fence('![A bike on a repair stand in the workshop](./workshop.jpg)')}
 const placed = {
   Layout: ['hero', 'section', 'grid', 'stack', 'aside'],
   Input: ['button', 'form'],
-  Text: ['markdown', 'card', 'callout', 'details', 'steps', 'badge', 'icon'],
-  Media: ['image', 'figure', 'gallery', 'carousel', 'media', 'logos'],
-  Data: ['table', 'stats', 'plans', 'plan', 'timeline', 'entries', 'business'],
-  Social: ['people', 'person', 'quote'],
+  Text: ['markdown', 'card', 'callout', 'details', 'tabs', 'steps', 'badge', 'icon'],
+  Media: ['image', 'figure', 'gallery', 'carousel', 'embed', 'logos'],
+  Data: ['table', 'stat', 'plan', 'timeline', 'collection', 'business'],
+  Social: ['person', 'quote'],
 };
 const known = (names) => names.filter((name) => Object.hasOwn(registry, name) || Object.hasOwn(byHand, name) || name.endsWith('-field'));
 const unplaced = Object.keys(registry).filter((name) => !Object.values(placed).flat().includes(name)).sort();
-// What is only ever part of another block sits inside it: the kinds of field in the form, a person in people, a plan in plans.
+// What is only ever part of another block sits inside it: the kinds of field in the form, a tab in tabs.
 // A kind of field is listed by its kind alone.
-const inside = { form: Object.keys(fields).map((kind) => `${kind}-field`), people: ['person'], plans: ['plan'] };
+const inside = { form: Object.keys(fields).map((kind) => `${kind}-field`), tabs: ['tab'] };
 const parts = Object.values(inside).flat();
 const groups = [
   ...Object.entries(placed).map(([title, names]) => ({ title, names: known(names).filter((name) => !parts.includes(name)), ...(names.some((name) => inside[name]) ? { inside: Object.fromEntries(names.filter((name) => inside[name]).map((name) => [name, inside[name]])) } : {}) })),
@@ -200,18 +203,16 @@ const picture = (file) => {
 const searchEngines = {
   business: 'The details this block draws are the site’s business details. The home page also carries them as structured data (JSON-LD, schema.org `LocalBusiness`): the name, address, phone and opening hours. Search engines and AI answer engines read it. Nothing extra to write.',
   plan: 'Each plan with a price is also written into the page as structured data, an offer tied to the business (JSON-LD, schema.org `Offer`). Search engines and AI answer engines read it. Nothing extra to write.',
-  plans: 'Each plan inside it with a price is also written into the page as structured data, an offer (JSON-LD, schema.org `Offer`). Search engines and AI answer engines read it. Nothing extra to write.',
   details: 'When a page has two or more of these whose summary ends in a question mark, the page also carries them as structured data, a list of questions and answers (JSON-LD, schema.org `FAQPage`). Search engines and AI answer engines read it. Nothing extra to write.',
 };
 
 const notDrawn = {
   form: 'A form drawn here would send a real message, so the block is shown as Markdoc only. Its fields are drawn under it, where they send nothing, and the [contact page](/contact/) has a form you can use.',
-  entries: 'This block draws one of the site’s lists, and this site has none. So it is shown as Markdoc only.',
+  collection: 'This block draws one of the site’s collections, and this site has none. So it is shown as Markdoc only.',
   business: 'This block draws the business’s details from `content/site.json`, and this site is not a shop. So it is shown as Markdoc only.',
 };
 /** Options that can't be shown by changing one word of the example: they need other content with them. */
 const notShown = {
-  media: ['type'],
   card: ['span'],
   // A page takes one hero, so its example is the only one drawn.
   hero: ['layout', 'focus'],
@@ -241,7 +242,7 @@ const more = {
 `,
   carousel: (example) => example.replace('{% /carousel %}', '\n{% quote by="Priya Shah" %}\nThey fixed what two other shops couldn’t.\n{% /quote %}\n{% /carousel %}'),
 };
-const shown = (name, block) => (name === 'people' || name === 'person' ? faces(block.example) : typeof more[name] === 'function' ? more[name](block.example) : (more[name] ?? block.example));
+const shown = (name, block) => (name === 'person' ? faces(block.example) : typeof more[name] === 'function' ? more[name](block.example) : (more[name] ?? block.example));
 
 /** What an option takes, in words a person uses. */
 const kinds = { string: 'Text', boolean: '`true` or `false`', number: 'A number', url: 'A file or an address' };
@@ -347,7 +348,6 @@ const shorter = {
   business: 'The business’s address, phone and hours.',
   steps: 'A numbered list drawn as steps.',
   badge: 'A word or two in a small pill.',
-  stats: 'A few large figures in a row.',
   quote: 'What someone said, with their name.',
 };
 const blurb = (name) => shorter[name] ?? short(registry[name]?.description ?? (name.endsWith('-field') ? fields[name.slice(0, -6)].what : name === 'markdown' ? 'What a page holds with no block at all.' : 'A picture, with its description.'));

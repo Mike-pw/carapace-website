@@ -1,0 +1,49 @@
+---
+title: tabs
+description: "The tabs block. A few sections of which a visitor wants one, as tabs. A visitor wants one of a few ways to do a thing, such as by phone or online."
+---
+
+# tabs
+
+A few sections of which a visitor wants one, as tabs. A visitor wants one of a few ways to do a thing, such as by phone or online. Holds `tab` blocks and nothing else.
+
+[Options](#options)
+
+## Example
+
+{% section %}
+{% tabs label="Ways to book" %}
+{% tab label="By phone" %}
+Call the workshop between 9 and 5.
+{% /tab %}
+
+{% tab label="Online" %}
+Pick a day on the booking page.
+{% /tab %}
+{% /tabs %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% tabs label="Ways to book" %}
+{% tab label="By phone" %}
+Call the workshop between 9 and 5.
+{% /tab %}
+
+{% tab label="Online" %}
+Pick a day on the booking page.
+{% /tab %}
+{% /tabs %}
+```
+
+## Options
+
+{% table %}
+---
+- Option
+- What it does
+- Takes
+---
+- `label`
+- What the tabs are a choice of, for a screen reader, such as "Ways to install".
+- Text
+{% /table %}

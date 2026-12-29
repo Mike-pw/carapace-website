@@ -84,7 +84,7 @@ The one exception is `icon`, which belongs inside a line of text.
 Delivery {% icon name="check" label="Included" /%} and returns at a glance.
 ```
 
-There are 13 blocks today: `section`, `grid`, `stack`, `card`, `media`, `callout`, `button`, `icon`, `form`, `figure`, `details`, `aside` and `table`. The [Blocks](/library/) page lists each one with its attributes, the values they take and an example.
+There are 28 blocks today, in six groups: layout, input, text, media, data and social. The [Library](/library/) draws each one, with its options and an example.
 
 Markdoc has no Markdown tables, so a table is a `table` block, with each row written as a list.
 
@@ -94,21 +94,19 @@ Put an image in the same folder as the page that uses it, and point to it with `
 
 ```markdoc {% process=false %}
 ![Two people repairing a bicycle](./workshop.png)
-
-{% media src="./workshop.png" alt="Two people repairing a bicycle" /%}
 ```
 
-Use the Markdown form for a plain image, and `media` when you need more, such as a caption.
+A picture is plain Markdown. For a caption or a credit, put it in a `figure`.
 
 ```markdoc {% process=false %}
 {% figure caption="Our workshop in 2026." %}
-{% media src="./workshop.png" alt="Two people repairing a bicycle" /%}
+![Two people repairing a bicycle](./workshop.png)
 {% /figure %}
 ```
 
-Every image needs alt text, which says what it shows for people who can't see it. An image that adds nothing to the meaning, such as a divider, takes `decorative=true` instead.
+Every image needs alt text, which says what it shows for people who can't see it. A hero's picture that adds nothing to the meaning takes `decorative=true` instead.
 
-Video and audio don't go in the repository. Use `media` with a link to the video host. Embeds come only from YouTube's privacy-enhanced player and Vimeo's player (see [Security model](/docs/security-model/)).
+Video and audio don't go in the repository. Use `embed` with a link to the video host. Embeds come only from YouTube's privacy-enhanced player and Vimeo's player (see [Security model](/docs/security-model/)).
 
 ## What content can't contain
 

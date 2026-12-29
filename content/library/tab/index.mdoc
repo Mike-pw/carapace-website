@@ -1,0 +1,51 @@
+---
+title: tab
+description: "The tab block. One section, inside `tabs`. Only inside `tabs`: one for each choice."
+---
+
+# tab
+
+One section, inside `tabs`. Only inside `tabs`: one for each choice.
+
+[Options](#options)
+
+## Example
+
+{% section %}
+{% tabs %}
+{% tab label="By phone" %}
+Call the workshop between 9 and 5.
+{% /tab %}
+
+{% tab label="Online" %}
+Pick a day on the booking page.
+{% /tab %}
+{% /tabs %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% tabs %}
+{% tab label="By phone" %}
+Call the workshop between 9 and 5.
+{% /tab %}
+
+{% tab label="Online" %}
+Pick a day on the booking page.
+{% /tab %}
+{% /tabs %}
+```
+
+## Options
+
+{% table %}
+---
+- Option
+- What it does
+- Takes
+---
+- `label`&nbsp;*
+- The words on the tab. Short: one to three words.
+- Text
+{% /table %}
+
+\* Required.

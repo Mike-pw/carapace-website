@@ -1,30 +1,38 @@
 ---
 title: person
-description: "The person block. One person, inside `people`. Only inside `people`: one for each person. Use only what the person gave you, and never invent someone."
+description: "The person block. One person: a picture, a name, what they do and a line about them. A page introduces a team or a few people. One for each, in a grid."
 ---
 
 # person
 
-One person, inside `people`. Only inside `people`: one for each person. Use only what the person gave you, and never invent someone.
+One person: a picture, a name, what they do and a line about them. A page introduces a team or a few people. One for each, in a grid. Never invent someone.
 
 [Options](#options)
 
 ## Example
 
 {% section %}
-{% people %}
+{% grid columns=2 %}
 {% person name="Ana Ruiz" role="Head mechanic" image="./portrait-1.jpg" %}
 Twenty years of building wheels.
 {% /person %}
-{% /people %}
+
+{% person name="Tom Becker" role="Front of shop" image="./portrait-2.jpg" %}
+Knows every part number by heart.
+{% /person %}
+{% /grid %}
 {% /section %}
 
 ```markdoc {% process=false %}
-{% people %}
+{% grid columns=2 %}
 {% person name="Ana Ruiz" role="Head mechanic" image="./portrait-1.jpg" %}
 Twenty years of building wheels.
 {% /person %}
-{% /people %}
+
+{% person name="Tom Becker" role="Front of shop" image="./portrait-2.jpg" %}
+Knows every part number by heart.
+{% /person %}
+{% /grid %}
 ```
 
 ## Options

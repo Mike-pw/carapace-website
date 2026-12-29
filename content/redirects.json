@@ -3,5 +3,10 @@
   { "from": "/compare/vs-wordpress-and-strapi/", "to": "/compare/traditional/" },
   { "from": "/compare/vs-contentful-and-sanity/", "to": "/compare/hosted-api/" },
   { "from": "/compare/vs-builders/", "to": "/compare/site-builders/" },
-  { "from": "/compare/vs-astro-starters/", "to": "/compare/astro-alone/" }
+  { "from": "/compare/vs-astro-starters/", "to": "/compare/astro-alone/" },
+  { "from": "/library/entries/", "to": "/library/collection/" },
+  { "from": "/library/media/", "to": "/library/embed/" },
+  { "from": "/library/stats/", "to": "/library/stat/" },
+  { "from": "/library/plans/", "to": "/library/plan/" },
+  { "from": "/library/people/", "to": "/library/person/" }
 ]

@@ -1,0 +1,61 @@
+---
+title: collection
+description: "The collection block. The entries of one of the site’s collections, each as a card: recipes, events, people, posts."
+---
+
+# collection
+
+The entries of one of the site’s collections, each as a card: recipes, events, people, posts. A page shows every entry of a collection, or the newest few. Read the `collections.md` guide first.
+
+[Options](#options)
+
+## Example
+
+This block draws one of the site’s collections, and this site has none. So it is shown as Markdoc only.
+
+```markdoc {% process=false %}
+{% collection from="drinks" show="serves, minutes" /%}
+```
+
+## Options
+
+{% table %}
+---
+- Option
+- What it does
+- Takes
+---
+- `from`&nbsp;*
+- The collection’s folder in `content/`.
+- Text
+---
+- `show`
+- The collection’s fields to show on each card: `show="serves, minutes"`. The title, description, picture and date are always shown.
+- Text
+---
+- `sort`
+- By title, newest first by `date`, or by `order`, low numbers first.
+- `"title"` (default), `"newest"`, `"order"`
+---
+- `limit`
+- Show only this many, from the top.
+- A number
+---
+- `perPage`
+- Split the collection over pages, this many to each: `/drinks/`, then `/drinks/2/`. One such collection to a page, and not with `limit`.
+- A number
+---
+- `columns`
+- How many columns on a wide screen.
+- `3` (default), `2`, `4`
+---
+- `heading`
+- The level of each entry’s title: 3 under a `##`.
+- `2` (default), `3`
+---
+- `filter`
+- A search box above the entries, with this as its label. Not with `perPage`.
+- Text
+{% /table %}
+
+\* Required.

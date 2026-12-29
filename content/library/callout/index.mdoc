@@ -1,11 +1,11 @@
 ---
 title: callout
-description: "The callout block. A note, warning or tip. The reader must not miss one short point. Use sparingly, or none of them stand out."
+description: "The callout block. A note, tip, warning or error in a coloured box. The reader must not miss one short point, so it gets a coloured box."
 ---
 
 # callout
 
-A note, warning or tip. The reader must not miss one short point. Use sparingly, or none of them stand out.
+A note, tip, warning or error in a coloured box. The reader must not miss one short point, so it gets a coloured box. Use sparingly, or none of them stand out. For a quiet side remark, use aside.
 
 [Options](#options)
 
@@ -32,13 +32,13 @@ We are closed on public holidays.
 - Takes
 ---
 - `type`
-- What kind of point it is.
-- `"note"` (default), `"tip"`, `"warning"`
+- What kind of point it is. `error` is for what is wrong or must not be done.
+- `"note"` (default), `"tip"`, `"warning"`, `"error"`
 {% /table %}
 
 ## type
 
-What kind of point it is.
+What kind of point it is. `error` is for what is wrong or must not be done.
 
 ### "note" (default)
 
@@ -78,6 +78,20 @@ We are closed on public holidays.
 
 ```markdoc {% process=false %}
 {% callout type="warning" %}
+We are closed on public holidays.
+{% /callout %}
+```
+
+### "error"
+
+{% section %}
+{% callout type="error" %}
+We are closed on public holidays.
+{% /callout %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% callout type="error" %}
 We are closed on public holidays.
 {% /callout %}
 ```
