@@ -5,7 +5,7 @@ description: What Carapace, this website and the Carapace Guard app collect abou
 
 # Privacy
 
-Last changed on 28 December 2026.
+Last changed on 29 December 2026.
 
 Carapace is built to hold as little about you as it can. There is no Carapace account and no database, and the guard keeps nothing between one request and the next. This page says what each part sees.
 
@@ -29,7 +29,7 @@ The guard is an optional GitHub app. You install it on the repositories you choo
 
 It asks for three permissions and no more.
 
-- **Checks, read and write.** To put its check on a pull request.
+- **Checks, read and write.** To put its check on a pull request, and to read the result of one other check (see below).
 - **Pull requests, read.** To see which files a pull request changes.
 - **Metadata, read.** GitHub gives this to every app.
 
@@ -38,7 +38,8 @@ It can't read your code or your content, and it can't write to your repository.
 ### What it sees
 
 - **When a pull request is opened or changed,** GitHub tells the guard. The guard reads the list of changed file paths, decides whether the change touches anything outside your content, and posts its check. It reads the paths and never what is in the files.
-- **When you approve a held change,** you sign in with GitHub. The guard asks GitHub for your username, then asks whether that username may write to the repository. It uses GitHub's answer once and then drops the sign-in. It never sees your password or your email address.
+- **When a change touches what your site installs,** the guard asks GitHub for the result of one job on that commit: Carapace's own check, which runs in your repository. It reads whether the job passed, failed or is still running, and nothing else about it.
+- **When you approve a change,** you sign in with GitHub. The guard asks GitHub for your username, then asks whether that username may write to the repository. It uses GitHub's answer once and then drops the sign-in. It never sees your password or your email address.
 
 ### What it keeps
 
