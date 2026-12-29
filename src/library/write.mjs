@@ -349,7 +349,7 @@ description: Every block a Carapace site is built from, each drawn with its Mark
 
 # Library
 
-A Carapace page is Markdown plus these ${Object.keys(registry).length} blocks. Nothing else is accepted, so what you see here is everything an agent can put on a page without writing code. Each block has a page that draws it, with its Markdoc and its options.
+A Carapace page is Markdown plus blocks. These ${Object.keys(registry).length} come with it and cover most of what a site needs. Each has a page that draws it, with its Markdoc and its options. A site can add blocks of its own, and a [plugin](/docs/plugins/) can bring more.
 
 ${groups
   .map(
