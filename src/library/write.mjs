@@ -195,6 +195,15 @@ const picture = (file) => {
  * The few things a registry entry can't say about this site. Everything else on a page is the registry's.
  * A block here still gets its page: its example is shown as Markdoc, with the reason it isn't drawn.
  */
+// The blocks whose content also goes into the page's structured data (JSON-LD), with no extra work.
+// Read from the package's src/structured.ts. It belongs in the registry, and moves there with the next release.
+const searchEngines = {
+  business: 'The details this block draws are the site’s business details. The home page also tells them to search engines in their own format (JSON-LD, schema.org `LocalBusiness`): the name, address, phone and opening hours. Nothing extra to write.',
+  plan: 'Each plan with a price is also told to search engines as an offer (JSON-LD, schema.org `Offer`), tied to the business. Nothing extra to write.',
+  plans: 'Each plan inside it with a price is also told to search engines as an offer (JSON-LD, schema.org `Offer`). Nothing extra to write.',
+  details: 'When a page has two or more of these whose summary ends in a question mark, the page is also told to search engines as a list of questions and answers (JSON-LD, schema.org `FAQPage`). Nothing extra to write.',
+};
+
 const notDrawn = {
   form: 'A form drawn here would send a real message, so the block is shown as Markdoc only. Its fields are drawn under it, where they send nothing, and the [contact page](/contact/) has a form you can use.',
   entries: 'This block draws one of the site’s lists, and this site has none. So it is shown as Markdoc only.',
@@ -317,7 +326,7 @@ ${values
   .join('\n\n')}
 `,
   )
-  .join('')}`);
+  .join('')}${searchEngines[name] ? `\n## For search engines\n\n${searchEngines[name]}\n` : ''}`);
 };
 
 const blurb = (name) => registry[name]?.description ?? (name.endsWith('-field') ? fields[name.slice(0, -6)].what : name === 'markdown' ? 'What a page holds with no block at all.' : 'A picture, with its description.');
