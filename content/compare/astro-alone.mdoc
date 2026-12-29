@@ -1,16 +1,22 @@
 ---
-title: Carapace vs AstroDeck and Astro starters
+title: Carapace vs Astro alone
 description: AstroDeck and plain Astro starters are templates you copy and own. Carapace is an integration you update. Where AstroDeck is better, and who should choose what.
 date: 2026-12-23
 ---
 
-# Carapace vs AstroDeck and Astro starters
+# Carapace vs Astro alone
 
 Carapace is built on Astro, so the closest alternatives are other ways to start an Astro site with an agent. The closest of all is [AstroDeck](https://www.astrodeck.dev/) ([source](https://github.com/holger1411/astrodeck)). I studied its 4.0.1 source on 2026-12-22, before writing any v2 code. It's good, and in places it's ahead.
 
 {% callout type="note" %}
 Carapace v2 is in development. This page describes how it is designed to work. The [about page](/about/) says what is built today. It will be rechecked with each Carapace release.
 {% /callout %}
+
+## Astro's content collections
+
+Carapace is built on Astro, and Astro already reads Markdown files well. Its [content collections](https://docs.astro.build/en/guides/content-collections/) check each file's metadata against a schema and stop the build on a mistake.
+
+What they leave to you is everything around the files. There is no fixed set of blocks for the page body, no check on the built HTML, no redirects, share images or `llms.txt` written for you, and nothing that holds a change until you approve it. Carapace adds those, and its own collections sit on the same idea.
 
 ## What AstroDeck does well
 

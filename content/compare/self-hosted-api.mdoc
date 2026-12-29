@@ -1,0 +1,53 @@
+---
+title: Carapace vs Strapi and Payload
+description: Strapi and Payload are open-source CMSs you host yourself, with a database and an API. Carapace has neither. When each is the right choice.
+date: 2026-12-29
+---
+
+# Carapace vs Strapi and Payload
+
+Strapi and Payload are open-source CMSs that you run yourself. Each is a server program with a database, an admin screen and an API that your site or app calls. Carapace is a build step, with no server and no database.
+
+{% callout type="note" %}
+Facts about other products were read on their own sites on 29 December 2026. Prices change, so each one links to its source.
+{% /callout %}
+
+## Side by side
+
+{% table %}
+- 
+- Strapi, Payload
+- Carapace
+---
+- Where content is kept
+- Your database
+- Files in your git repository
+---
+- What you run
+- A server and a database
+- Nothing
+---
+- How you edit
+- Log in to an admin screen
+- Ask your agent, check a preview, merge
+---
+- Logins and user data
+- Built in
+- None. Static pages only
+---
+- Licence
+- MIT
+- MIT
+{% /table %}
+
+## Choose Strapi if
+
+You need a custom API behind an app as well as a site. The free Community edition includes roles and both REST and GraphQL. Preview and content history are in the [paid plans](https://strapi.io/pricing-self-hosted), from $45 a month.
+
+## Choose Payload if
+
+You are a developer building an application with logins and your own data. [Payload](https://github.com/payloadcms/payload) is a Next.js framework, and its free core includes drafts, versions, live preview and access control.
+
+## Choose Carapace if
+
+You need a website, not an application. There is no server to keep running, and content history, rollback and previews come free from git. [Get started](/get-started/).

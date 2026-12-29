@@ -15,6 +15,12 @@
 /blog/style-guide-pattern/
 /blog/what-is-carapace/
 /compare/
+/compare/astro-alone/
+/compare/git-based/
+/compare/hosted-api/
+/compare/self-hosted-api/
+/compare/site-builders/
+/compare/traditional/
 /compare/vs-astro-starters/
 /compare/vs-builders/
 /compare/vs-contentful-and-sanity/
