@@ -125,4 +125,4 @@ A deploy doesn't change the secrets, the app or anyone's rule.
 
 ## What it keeps and logs
 
-Nothing is kept, and there is no database. Each log line holds four values: the kind of event, the installation's number, the outcome and the time taken. `wrangler.jsonc` turns invocation logs off and strips query strings. Leave both as they are, because the addresses of two of the guard's pages carry a sealed token and a sign-in code.
+Nothing is kept, and there is no database. A person who signs in gets one sealed cookie in their own browser for 15 minutes. Each log line holds four values: the kind of event, the installation's number, the outcome and the time taken. `wrangler.jsonc` turns invocation logs off and strips query strings. Leave both as they are, because the addresses of two of the guard's pages carry a sealed token and a sign-in code.

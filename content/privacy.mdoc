@@ -39,11 +39,13 @@ It can't read your code or your content, and it can't write to your repository.
 
 - **When a pull request is opened or changed,** GitHub tells the guard. The guard reads the list of changed file paths, decides whether the change touches anything outside your content, and posts its check. It reads the paths and never what is in the files.
 - **When a change touches what your site installs,** the guard asks GitHub for the result of one job on that commit: Carapace's own check, which runs in your repository. It reads whether the job passed, failed or is still running, and nothing else about it.
-- **When you approve a change,** you sign in with GitHub. The guard asks GitHub for your username, then asks whether that username may write to the repository. It uses GitHub's answer once and then drops the sign-in. It never sees your password or your email address.
+- **When you approve a change,** you sign in with GitHub. The guard asks GitHub for your username, then asks whether that username may write to the repository. It uses GitHub's answer once and then drops the sign-in. For the next 15 minutes your browser holds one cookie, described below, so a second approval doesn't send you through GitHub's sign-in again. The guard still asks GitHub each time whether you may approve. It never sees your password or your email address.
 
 ### What it keeps
 
-Nothing. The guard has no database and no storage of any kind, and it sets no cookies.
+Nothing on our side. The guard has no database and no storage of any kind.
+
+It sets one cookie, in your own browser, when you sign in to approve a change. The cookie holds your GitHub username and account number, sealed so that only the guard can read it, and it is gone after 15 minutes. It goes to the guard and to no other site, no script can read it, and it isn't used to count or follow anyone.
 
 What it needs to remember between the check and your approval travels inside the link on the check, sealed so nobody can read or change it. That link holds the repository's name, the pull request's number, the commit and the app's installation number. It lives on GitHub, in the check, and nowhere of ours.
 
