@@ -167,15 +167,20 @@ ${fence('![A bike on a repair stand in the workshop](./workshop.jpg)')}
 // libraries use, so nobody has to learn ours. A block the registry gains shows under "More" until it is placed.
 const placed = {
   Layout: ['hero', 'section', 'grid', 'stack', 'aside'],
-  Forms: ['button', 'form', ...Object.keys(fields).map((kind) => `${kind}-field`)],
+  Input: ['button', 'form'],
   Text: ['markdown', 'card', 'callout', 'details', 'steps', 'badge', 'icon'],
   Media: ['image', 'figure', 'gallery', 'carousel', 'media', 'logos'],
   Data: ['table', 'stats', 'plans', 'plan', 'timeline', 'entries', 'business'],
-  People: ['people', 'person', 'quote'],
+  Social: ['people', 'person', 'quote'],
 };
 const known = (names) => names.filter((name) => Object.hasOwn(registry, name) || Object.hasOwn(byHand, name) || name.endsWith('-field'));
 const unplaced = Object.keys(registry).filter((name) => !Object.values(placed).flat().includes(name)).sort();
-const groups = [...Object.entries(placed).map(([title, names]) => ({ title, names: known(names) })), ...(unplaced.length > 0 ? [{ title: 'More', names: unplaced }] : [])];
+// The kinds of field sit inside the form, since a field is only ever part of one. Each is listed by its kind alone.
+const inside = { form: Object.keys(fields).map((kind) => `${kind}-field`) };
+const groups = [
+  ...Object.entries(placed).map(([title, names]) => ({ title, names: known(names), ...(names.some((name) => inside[name]) ? { inside } : {}) })),
+  ...(unplaced.length > 0 ? [{ title: 'More', names: unplaced }] : []),
+];
 const list = `${JSON.stringify({ groups }, null, 2)}\n`;
 /** A picture an example names is a copy of the one with that name beside this script, or of the workshop. */
 const picture = (file) => {
@@ -326,7 +331,10 @@ ${groups
 
 {% grid columns=3 %}
 ${names.map((name) => `{% card href="${address(name)}" %}\n### ${name}\n\n${blurb(name)}\n{% /card %}`).join('\n\n')}
-{% /grid %}`,
+{% /grid %}${names
+      .filter((name) => inside[name])
+      .map((name) => `\n\nThe kinds of field a ${name} takes: ${inside[name].map((field) => `[${field.slice(0, -6).replaceAll('-', ' ')}](${address(field)})`).join(', ')}.`)
+      .join('')}`,
   )
   .join('\n\n')}
 `);

@@ -582,11 +582,43 @@ pre.language-md {
 }
 
 .docs-nav-group {
-  margin: 1.1rem 0 0.35rem;
+  margin: 1.4rem 0 0.4rem;
   padding-inline: 0.7rem;
   color: var(--muted);
-  font-size: 0.78rem;
-  font-weight: 650;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.docs-nav-group:first-child {
+  margin-top: 0;
+}
+
+/* The kinds of field, inside the form. */
+.docs-nav ul.docs-nav-inside {
+  margin: 0.1rem 0 0.3rem 0.95rem;
+  padding-left: 0.3rem;
+  border-left: 1px solid var(--line);
+}
+
+.docs-nav-inside a {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* The way back to the whole library, over a block's page. */
+.library-trail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.library-trail a {
+  color: inherit;
 }
 
 .library .docs-nav li + li {
@@ -768,23 +800,8 @@ html:has(.library) {
 }
 
 @media (max-width: 52rem) {
-  /* On a phone the list of 28 blocks would fill the first screen. The link back to the library, which lists them all, stays. */
+  /* On a phone the list of blocks would fill the first screen, so it goes. The line over each page leads back to the library, which lists them all. */
   .library .docs-nav {
-    max-height: none;
-    overflow: visible;
-    padding-bottom: 0;
-  }
-
-  .library .docs-nav-group,
-  .library .docs-nav ul {
     display: none;
-  }
-
-  .library .docs-nav-title a::before {
-    content: '\2190\00a0';
-  }
-
-  .library .docs-nav-title a[aria-current='page']::before {
-    content: none;
   }
 }

@@ -11,19 +11,23 @@
       ]
     },
     {
-      "title": "Forms",
+      "title": "Input",
       "names": [
         "button",
-        "form",
-        "text-field",
-        "email-field",
-        "phone-field",
-        "number-field",
-        "date-field",
-        "long-text-field",
-        "choice-field",
-        "checkbox-field"
-      ]
+        "form"
+      ],
+      "inside": {
+        "form": [
+          "text-field",
+          "email-field",
+          "phone-field",
+          "number-field",
+          "date-field",
+          "long-text-field",
+          "choice-field",
+          "checkbox-field"
+        ]
+      }
     },
     {
       "title": "Text",
@@ -61,7 +65,7 @@
       ]
     },
     {
-      "title": "People",
+      "title": "Social",
       "names": [
         "people",
         "person",
