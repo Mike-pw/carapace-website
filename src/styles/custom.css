@@ -271,8 +271,11 @@ a.card-accent h3::after {
     display: none;
   }
 
-  .site-header {
+  /* The package lets a header with a folded menu scroll away on a phone. Ours stays at the top (Mike, 2026-12-29). */
+  .site-header,
+  .site-header:has(.site-menu) {
     position: sticky;
+    top: 0;
   }
 
   .docs-shell {
