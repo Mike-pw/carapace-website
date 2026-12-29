@@ -1102,3 +1102,47 @@ html:has(.library) {
 .grid > .shot > .shot-window {
   flex: 1;
 }
+
+/* ---------- The header on a phone ---------- */
+
+/* One row: the name, the button, then the menu as its three lines alone (Mike, 2026-12-29).
+   The word "Menu" stays for a screen reader. The GitHub link is in the footer. */
+@media (max-width: 52rem) {
+  .header-inner:has(.site-menu) {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+
+  .header-actions {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .header-github {
+    display: none;
+  }
+
+  .header-actions .button-small {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
+  .site-menu {
+    order: 3;
+    margin-left: 0;
+  }
+
+  .site-menu summary {
+    gap: 0;
+    padding: 0 0.85rem;
+    font-size: 0;
+  }
+}
+
+/* On the narrowest phones the mark stands alone. The link keeps its name for a screen reader. */
+@media (max-width: 22.5rem) {
+  .brand span {
+    display: none;
+  }
+}
