@@ -1107,28 +1107,53 @@ html:has(.library) {
 
 /* ---------- The home page's opening picture ---------- */
 
-/* Three windows, each a step lower and further right than the last, so the eye reads them in order. */
+/* Three windows in a row under the heading, read left to right, with an arrow from each to the next.
+   On a narrow screen they stack, and the arrows point down. */
 .story {
   display: grid;
-  gap: 0.9rem;
-  margin: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.75rem;
+  margin: 3.5rem 0 0;
 }
 
 .story-step {
   position: relative;
-  max-width: 21rem;
+  display: grid;
 }
 
 .story-step .shot {
+  display: grid;
   margin: 0;
 }
 
-.story-build {
-  margin-left: 12%;
+.story-step .shot-window {
+  height: 100%;
 }
 
-.story-preview {
-  margin-left: 24%;
+/* A window is as tall as what it holds, or as its row. The address stays on one line. */
+.story-step .shot-body {
+  min-height: 0;
+}
+
+.story-step .shot-address {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* The arrow to the next window, drawn in the gap. */
+.story-step:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  right: -2.75rem;
+  width: 2.75rem;
+  translate: 0 -50%;
+  color: var(--accent);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
 }
 
 .story-count {
@@ -1148,14 +1173,42 @@ html:has(.library) {
   font-weight: 700;
 }
 
-@media (max-width: 40rem) {
-  .story-build,
-  .story-preview {
-    margin-left: 0;
+/* With the windows in a row, the words above them sit in the middle. */
+@media (min-width: 52.01rem) {
+  .home > .section-accent:first-child {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
   }
 
-  .story-step {
+  .home > .section-accent:first-child > .stack {
+    align-items: center;
+    text-align: center;
+    margin-top: 0;
+  }
+
+  .home > .section-accent:first-child h1 {
     max-width: none;
+  }
+
+  .home > .section-accent:first-child > .stack > .stack-row {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 52rem) {
+  .story {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .story-step:not(:last-child)::after {
+    content: "↓";
+    top: auto;
+    right: auto;
+    bottom: -2.1rem;
+    left: 0;
+    width: 100%;
+    translate: none;
   }
 }
 
