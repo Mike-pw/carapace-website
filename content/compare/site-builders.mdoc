@@ -9,7 +9,7 @@ date: 2026-12-23
 There are two kinds of builder people reach for today. AI app builders like Lovable, v0 and Bolt turn a prompt into a working app. Visual builders like Wix, Squarespace, Webflow and Framer let you design on a canvas and host the result. Both are good at getting something on screen fast. Carapace is about what happens to the site after that.
 
 {% callout type="note" %}
-Carapace v2 is in development. This page describes how it is designed to work. The [about page](/about/) says what is built today.
+Carapace v2 is in beta. The [about page](/about/) says what is built today.
 {% /callout %}
 
 ## AI app builders
@@ -19,7 +19,7 @@ AI builds websites fast, and unchecked it builds them badly. AudioEye gave five 
 That isn't one tool's fault. The study's five tools included Anthropic's, and Carapace uses Claude too. The difference is what checks the work.
 
 - **What the agent writes.** An app builder writes code, so every content edit is a code edit. In Carapace the agent writes Markdoc content that can only use allowed blocks.
-- **What checks it.** Carapace is designed to run every check (accessibility, links, one H1, metadata, no third-party scripts) on every change, with each failure written as a fix the agent applies before anything merges.
+- **What checks it.** Carapace runs its checks (accessibility basics, links, one H1, metadata, no third-party scripts) on every change, with each failure written as a fix the agent applies before anything merges.
 - **What you see.** Every change gets a preview link, and you click Merge.
 
 ## Visual builders
