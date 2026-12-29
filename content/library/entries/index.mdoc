@@ -25,7 +25,7 @@ This block draws one of the site’s lists, and this site has none. So it is sho
 - What it does
 - Takes
 ---
-- `from` (needed)
+- `from` *
 - The list’s name, which is its folder in `content/`.
 - Text
 ---
@@ -35,7 +35,7 @@ This block draws one of the site’s lists, and this site has none. So it is sho
 ---
 - `sort`
 - The order: by title, newest first by `date`, or by `order`, low numbers first.
-- `"title"`, `"newest"`, `"order"`. Left out, it is `"title"`.
+- `"title"` (default), `"newest"`, `"order"`
 ---
 - `limit`
 - Show only this many, from the top of the order.
@@ -47,9 +47,11 @@ This block draws one of the site’s lists, and this site has none. So it is sho
 ---
 - `columns`
 - How many columns on a wide screen.
-- `2`, `3`, `4`. Left out, it is `3`.
+- `3` (default), `2`, `4`
 ---
 - `heading`
 - The level of each entry’s title: 3 when the list sits under a `##`.
-- `2`, `3`. Left out, it is `2`.
+- `2` (default), `3`
 {% /table %}
+
+\* Required.

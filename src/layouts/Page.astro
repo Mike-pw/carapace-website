@@ -36,6 +36,10 @@ const isLibrary = section === 'library';
 const [, block] = page.id.split('/');
 const blockAddress = block && block !== 'index' ? `/library/${block}/` : undefined;
 const groups = isLibrary ? library.groups : [];
+// Where a block's page is: its group, and for a kind of field the block it is part of.
+const home = groups.find(({ names, inside }) => names.includes(block) || Object.values(inside ?? {}).some((parts) => parts.includes(block)));
+const holder = Object.entries(home?.inside ?? {}).find(([, parts]) => parts.includes(block))?.[0];
+const trail = [...(home ? [{ text: home.title }] : []), ...(holder ? [{ text: holder, href: `/library/${holder}/` }] : [])];
 const toc = isDoc || isPost || isInstall || blockAddress ? headings.filter((h) => h.depth === 2) : [];
 const day = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 // The one address search engines should list for this page.
@@ -106,19 +110,33 @@ const shareImage = new URL('/share-image-1200x630.png', Astro.site).href;
       ) : isLibrary ? (
         <div class="wrap docs-shell library">
           <nav class="docs-nav" aria-label="Library">
-            <p class="docs-nav-title"><a href="/library/" aria-current={path === '/library/' ? 'page' : undefined}>Library</a></p>
-            {groups.map(({ title, names }) => (
+            {groups.map(({ title, names, inside }) => (
               <>
                 <p class="docs-nav-group">{title}</p>
                 <ul>
                   {names.map((name) => (
-                    <li><a href={`/library/${name}/`} aria-current={block === name ? 'page' : undefined}>{name.replaceAll('-', ' ')}</a></li>
+                    <li>
+                      <a href={`/library/${name}/`} aria-current={block === name ? 'page' : undefined}>{name}</a>
+                      {inside?.[name] && (
+                        <ul class="docs-nav-inside">
+                          {inside[name].map((part) => (
+                            <li><a href={`/library/${part}/`} aria-current={block === part ? 'page' : undefined}>{part.replace(/-field$/, '').replaceAll('-', ' ')}</a></li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
                   ))}
                 </ul>
               </>
             ))}
           </nav>
           <main id="content" class="prose">
+            {blockAddress && (
+              <nav class="library-trail" aria-label="Breadcrumb">
+                <a href="/library/">Library</a>
+                {trail.map((step) => <><span aria-hidden="true">/</span>{step.href ? <a href={step.href}>{step.text}</a> : <span>{step.text}</span>}</>)}
+              </nav>
+            )}
             <slot />
           </main>
           <div class="toc">

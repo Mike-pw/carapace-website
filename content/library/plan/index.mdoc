@@ -47,11 +47,11 @@ One plan, inside `plans`. Only inside `plans`: one for each price. What it inclu
 - What it does
 - Takes
 ---
-- `name` (needed)
+- `name` *
 - What the plan is called.
 - Text
 ---
-- `price` (needed)
+- `price` *
 - The price as it should read, with its currency, such as "$60" or "Free".
 - Text
 ---
@@ -69,5 +69,11 @@ One plan, inside `plans`. Only inside `plans`: one for each price. What it inclu
 ---
 - `featured`
 - True for the one plan to draw the eye to.
-- `true` or `false`. Left out, it is `false`.
+- `true` or `false`. Default `false`.
 {% /table %}
+
+\* Required.
+
+## For search engines
+
+Each plan with a price is also told to search engines as an offer (JSON-LD, schema.org `Offer`), tied to the business. Nothing extra to write.

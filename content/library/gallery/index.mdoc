@@ -12,16 +12,18 @@ Pictures in a grid, each cropped to the same shape, or in columns with each in i
 ## Example
 
 {% section %}
-{% gallery columns=2 %}
-![Two people repairing a bicycle](./workshop.jpg)
-![The same bicycle, repaired](./workshop.jpg)
+{% gallery columns=3 %}
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
 {% /gallery %}
 {% /section %}
 
 ```markdoc {% process=false %}
-{% gallery columns=2 %}
-![Two people repairing a bicycle](./workshop.jpg)
-![The same bicycle, repaired](./workshop.jpg)
+{% gallery columns=3 %}
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
 {% /gallery %}
 ```
 
@@ -35,15 +37,15 @@ Pictures in a grid, each cropped to the same shape, or in columns with each in i
 ---
 - `columns`
 - How many columns on a wide screen. A phone gets two.
-- `2`, `3`, `4`. Left out, it is `3`.
+- `3` (default), `2`, `4`
 ---
 - `crop`
 - Whether each picture is cropped to the same shape. Set it to false for pictures of mixed shapes, tall and wide, such as a photographer’s: each keeps its own shape and they fill the columns.
-- `true` or `false`. Left out, it is `true`.
+- `true` or `false`. Default `true`.
 ---
 - `lightbox`
 - Whether a picture opens large, over the page, when it is pressed. A lightbox. No script: a browser too old for it leaves the gallery as it is.
-- `true` or `false`. Left out, it is `false`.
+- `true` or `false`. Default `false`.
 {% /table %}
 
 ## columns
@@ -54,47 +56,47 @@ How many columns on a wide screen. A phone gets two.
 
 {% section %}
 {% gallery columns=2 %}
-![Two people repairing a bicycle](./workshop.jpg)
-![The same bicycle, repaired](./workshop.jpg)
-![Two people repairing a bicycle](./workshop.jpg)
-![The same bicycle, repaired](./workshop.jpg)
-![Two people repairing a bicycle](./workshop.jpg)
-![The same bicycle, repaired](./workshop.jpg)
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
 {% /gallery %}
 {% /section %}
 
 ```markdoc {% process=false %}
 {% gallery columns=2 %}
-![Two people repairing a bicycle](./workshop.jpg)
-![The same bicycle, repaired](./workshop.jpg)
-![Two people repairing a bicycle](./workshop.jpg)
-![The same bicycle, repaired](./workshop.jpg)
-![Two people repairing a bicycle](./workshop.jpg)
-![The same bicycle, repaired](./workshop.jpg)
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
 {% /gallery %}
 ```
 
-### 3 (the default)
+### 3 (default)
 
 {% section %}
 {% gallery columns=3 %}
-![Two people repairing a bicycle](./workshop.jpg)
-![The same bicycle, repaired](./workshop.jpg)
-![Two people repairing a bicycle](./workshop.jpg)
-![The same bicycle, repaired](./workshop.jpg)
-![Two people repairing a bicycle](./workshop.jpg)
-![The same bicycle, repaired](./workshop.jpg)
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
 {% /gallery %}
 {% /section %}
 
 ```markdoc {% process=false %}
 {% gallery columns=3 %}
-![Two people repairing a bicycle](./workshop.jpg)
-![The same bicycle, repaired](./workshop.jpg)
-![Two people repairing a bicycle](./workshop.jpg)
-![The same bicycle, repaired](./workshop.jpg)
-![Two people repairing a bicycle](./workshop.jpg)
-![The same bicycle, repaired](./workshop.jpg)
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
 {% /gallery %}
 ```
 
@@ -102,22 +104,22 @@ How many columns on a wide screen. A phone gets two.
 
 {% section %}
 {% gallery columns=4 %}
-![Two people repairing a bicycle](./workshop.jpg)
-![The same bicycle, repaired](./workshop.jpg)
-![Two people repairing a bicycle](./workshop.jpg)
-![The same bicycle, repaired](./workshop.jpg)
-![Two people repairing a bicycle](./workshop.jpg)
-![The same bicycle, repaired](./workshop.jpg)
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
 {% /gallery %}
 {% /section %}
 
 ```markdoc {% process=false %}
 {% gallery columns=4 %}
-![Two people repairing a bicycle](./workshop.jpg)
-![The same bicycle, repaired](./workshop.jpg)
-![Two people repairing a bicycle](./workshop.jpg)
-![The same bicycle, repaired](./workshop.jpg)
-![Two people repairing a bicycle](./workshop.jpg)
-![The same bicycle, repaired](./workshop.jpg)
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
 {% /gallery %}
 ```

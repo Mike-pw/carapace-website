@@ -167,15 +167,22 @@ ${fence('![A bike on a repair stand in the workshop](./workshop.jpg)')}
 // libraries use, so nobody has to learn ours. A block the registry gains shows under "More" until it is placed.
 const placed = {
   Layout: ['hero', 'section', 'grid', 'stack', 'aside'],
-  Forms: ['button', 'form', ...Object.keys(fields).map((kind) => `${kind}-field`)],
+  Input: ['button', 'form'],
   Text: ['markdown', 'card', 'callout', 'details', 'steps', 'badge', 'icon'],
   Media: ['image', 'figure', 'gallery', 'carousel', 'media', 'logos'],
   Data: ['table', 'stats', 'plans', 'plan', 'timeline', 'entries', 'business'],
-  People: ['people', 'person', 'quote'],
+  Social: ['people', 'person', 'quote'],
 };
 const known = (names) => names.filter((name) => Object.hasOwn(registry, name) || Object.hasOwn(byHand, name) || name.endsWith('-field'));
 const unplaced = Object.keys(registry).filter((name) => !Object.values(placed).flat().includes(name)).sort();
-const groups = [...Object.entries(placed).map(([title, names]) => ({ title, names: known(names) })), ...(unplaced.length > 0 ? [{ title: 'More', names: unplaced }] : [])];
+// What is only ever part of another block sits inside it: the kinds of field in the form, a person in people, a plan in plans.
+// A kind of field is listed by its kind alone.
+const inside = { form: Object.keys(fields).map((kind) => `${kind}-field`), people: ['person'], plans: ['plan'] };
+const parts = Object.values(inside).flat();
+const groups = [
+  ...Object.entries(placed).map(([title, names]) => ({ title, names: known(names).filter((name) => !parts.includes(name)), ...(names.some((name) => inside[name]) ? { inside: Object.fromEntries(names.filter((name) => inside[name]).map((name) => [name, inside[name]])) } : {}) })),
+  ...(unplaced.length > 0 ? [{ title: 'More', names: unplaced }] : []),
+];
 const list = `${JSON.stringify({ groups }, null, 2)}\n`;
 /** A picture an example names is a copy of the one with that name beside this script, or of the workshop. */
 const picture = (file) => {
@@ -188,6 +195,15 @@ const picture = (file) => {
  * The few things a registry entry can't say about this site. Everything else on a page is the registry's.
  * A block here still gets its page: its example is shown as Markdoc, with the reason it isn't drawn.
  */
+// The blocks whose content also goes into the page's structured data (JSON-LD), with no extra work.
+// Read from the package's src/structured.ts. It belongs in the registry, and moves there with the next release.
+const searchEngines = {
+  business: 'The details this block draws are the site’s business details. The home page also tells them to search engines in their own format (JSON-LD, schema.org `LocalBusiness`): the name, address, phone and opening hours. Nothing extra to write.',
+  plan: 'Each plan with a price is also told to search engines as an offer (JSON-LD, schema.org `Offer`), tied to the business. Nothing extra to write.',
+  plans: 'Each plan inside it with a price is also told to search engines as an offer (JSON-LD, schema.org `Offer`). Nothing extra to write.',
+  details: 'When a page has two or more of these whose summary ends in a question mark, the page is also told to search engines as a list of questions and answers (JSON-LD, schema.org `FAQPage`). Nothing extra to write.',
+};
+
 const notDrawn = {
   form: 'A form drawn here would send a real message, so the block is shown as Markdoc only. Its fields are drawn under it, where they send nothing, and the [contact page](/contact/) has a form you can use.',
   entries: 'This block draws one of the site’s lists, and this site has none. So it is shown as Markdoc only.',
@@ -203,7 +219,7 @@ const notShown = {
 
 /** Two pictures look the same in two, three or four columns. Where the options are drawn, a gallery holds six. */
 const fuller = {
-  gallery: (example) => example.replace(/((?:^!\[.*\n)+)/m, (pictures) => pictures.repeat(3)),
+  gallery: (example) => example.replace(/((?:^!\[.*\n)+)/m, (pictures) => pictures.repeat(2)),
 };
 
 /** The registry's people have no pictures, since it can't ship any. Here each gets a drawn stand-in. */
@@ -215,7 +231,17 @@ const together = {
   // Both tones in one row, since a page puts them together: the one thing to do, and the quieter one beside it.
   button: '{% stack direction="row" %}\n{% button href="/get-started/" label="Get started" /%}\n\n{% button href="/pricing/" label="See the plans" tone="plain" /%}\n{% /stack %}\n',
 };
-const shown = (name, block) => (name === 'people' || name === 'person' ? faces(block.example) : block.example);
+// The registry's gallery and carousel hold two things each, which is the least that shows them. Three shows what they are for.
+const more = {
+  gallery: `{% gallery columns=3 %}
+![Hills at dawn](./workshop.jpg)
+![Hills at noon](./hills-noon.jpg)
+![Hills at dusk](./hills-dusk.jpg)
+{% /gallery %}
+`,
+  carousel: (example) => example.replace('{% /carousel %}', '\n{% quote by="Priya Shah" %}\nThey fixed what two other shops couldn’t.\n{% /quote %}\n{% /carousel %}'),
+};
+const shown = (name, block) => (name === 'people' || name === 'person' ? faces(block.example) : typeof more[name] === 'function' ? more[name](block.example) : (more[name] ?? block.example));
 
 /** What an option takes, in words a person uses. */
 const kinds = { string: 'Text', boolean: '`true` or `false`', number: 'A number', url: 'A file or an address' };
@@ -258,19 +284,24 @@ const about = (name, block) => {
 
 const address = (name) => `/library/${name}/`;
 
-/** The options of a block as one table of three columns, which a phone can show: what each does, what it takes, and what it is when left out. */
+/** The options of a block as one table of three columns, which a phone can show: what each does, what it takes, and and its default. */
 const table = (block) => {
   const attributes = Object.entries(block.attributes);
   if (attributes.length === 0) return 'This block takes no options.';
   const cell = (text) => `- ${text}`;
   const rows = attributes.map(([attribute, a]) =>
     [
-      cell(`${code(attribute)}${a.required ? ' (needed)' : ''}`),
+      cell(`${code(attribute)}${a.required ? ' \\*' : ''}`),
       cell(a.description),
-      cell(`${a.values ? a.values.map((value) => code(show(value))).join(', ') : (kinds[a.type] ?? a.type)}${a.default === undefined ? '' : `. Left out, it is ${code(show(a.default))}.`}`),
+      // The default comes first and says so. Where there is no list of values, it is named after the kind.
+      cell(
+        a.values
+          ? [...a.values.filter((value) => value === a.default), ...a.values.filter((value) => value !== a.default)].map((value) => `${code(show(value))}${value === a.default ? ' (default)' : ''}`).join(', ')
+          : `${kinds[a.type] ?? a.type}${a.default === undefined ? '' : `. Default ${code(show(a.default))}.`}`,
+      ),
     ].join('\n'),
   );
-  return ['{% table %}', ['- Option', '- What it does', '- Takes'].join('\n'), ...rows].join('\n---\n') + '\n{% /table %}';
+  return ['{% table %}', ['- Option', '- What it does', '- Takes'].join('\n'), ...rows].join('\n---\n') + '\n{% /table %}' + (attributes.some(([, a]) => a.required) ? '\n\n\\* Required.' : '');
 };
 
 /** The page of one block. */
@@ -290,7 +321,7 @@ ${Object.keys(block.attributes).length > 0 ? '[Options](#options)\n\n' : ''}## E
 
 ${notDrawn[name] ? `${notDrawn[name]}\n\n` : ''}${drawn(name, example, 3)}
 
-${together[name] ? `## Together\n\n${drawn(name, together[name], 3)}\n\n` : ''}${name === 'form' ? `## Every field\n\nEach kind of field a form takes, drawn here outside a form, so nothing is sent. Each has its own page.\n\n{% section %}\n${Object.entries(fields).map(([kind, field]) => fieldTag(kind, field)).join('\n\n')}\n\n{% field kind="button" label="Send message" /%}\n{% /section %}\n\n${Object.keys(fields).map((kind) => `- [${kind} field](/library/${kind}-field/)`).join('\n')}\n\n` : ''}## Options
+${together[name] ? `## Together\n\n${drawn(name, together[name], 3)}\n\n` : ''}${name === 'icon' ? `## Every icon\n\nThe name under each one is what goes in \`name\`.\n\n{% icons /%}\n\n` : ''}${name === 'form' ? `## Every field\n\nEach kind of field a form takes, drawn here outside a form, so nothing is sent. Each has its own page.\n\n{% section %}\n${Object.entries(fields).map(([kind, field]) => fieldTag(kind, field)).join('\n\n')}\n\n{% field kind="button" label="Send message" /%}\n{% /section %}\n\n${Object.keys(fields).map((kind) => `- [${kind} field](/library/${kind}-field/)`).join('\n')}\n\n` : ''}## Options
 
 ${table(block)}
 ${options
@@ -301,11 +332,11 @@ ${options
 ${description}
 
 ${values
-  .map((value) => `### ${show(value)}${value === usual ? ' (the default)' : ''}\n\n${drawn(name, withValue(name, fuller[name]?.(example) ?? example, attribute, value), 4)}`)
+  .map((value) => `### ${show(value)}${value === usual ? ' (default)' : ''}\n\n${drawn(name, withValue(name, fuller[name]?.(example) ?? example, attribute, value), 4)}`)
   .join('\n\n')}
 `,
   )
-  .join('')}`);
+  .join('')}${searchEngines[name] ? `\n## For search engines\n\n${searchEngines[name]}\n` : ''}`);
 };
 
 const blurb = (name) => registry[name]?.description ?? (name.endsWith('-field') ? fields[name.slice(0, -6)].what : name === 'markdown' ? 'What a page holds with no block at all.' : 'A picture, with its description.');
@@ -318,7 +349,7 @@ description: Every block a Carapace site is built from, each drawn with its Mark
 
 # Library
 
-A Carapace page is Markdown plus these ${Object.keys(registry).length} blocks. Nothing else is accepted, so what you see here is everything an agent can put on a page without writing code. Each block has a page that draws it, with its Markdoc and its options.
+A Carapace page is Markdown plus blocks. These ${Object.keys(registry).length} come with it and cover most of what a site needs. Each has a page that draws it, with its Markdoc and its options. A site can add blocks of its own, and a [plugin](/docs/plugins/) can bring more.
 
 ${groups
   .map(
@@ -326,7 +357,10 @@ ${groups
 
 {% grid columns=3 %}
 ${names.map((name) => `{% card href="${address(name)}" %}\n### ${name}\n\n${blurb(name)}\n{% /card %}`).join('\n\n')}
-{% /grid %}`,
+{% /grid %}${names
+      .filter((name) => inside[name])
+      .map((name) => `\n\n${name === 'form' ? 'The kinds of field a form takes' : `Inside ${name}`}: ${inside[name].map((part) => `[${part.replace(/-field$/, '').replaceAll('-', ' ')}](${address(part)})`).join(', ')}.`)
+      .join('')}`,
   )
   .join('\n\n')}
 `);

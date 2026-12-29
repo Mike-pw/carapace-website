@@ -5,7 +5,7 @@ description: Every block a Carapace site is built from, each drawn with its Mark
 
 # Library
 
-A Carapace page is Markdown plus these 28 blocks. Nothing else is accepted, so what you see here is everything an agent can put on a page without writing code. Each block has a page that draws it, with its Markdoc and its options.
+A Carapace page is Markdown plus blocks. These 28 come with it and cover most of what a site needs. Each has a page that draws it, with its Markdoc and its options. A site can add blocks of its own, and a [plugin](/docs/plugins/) can bring more.
 
 ## Layout
 
@@ -41,7 +41,7 @@ Related content that is not part of the main text.
 {% /card %}
 {% /grid %}
 
-## Forms
+## Input
 
 {% grid columns=3 %}
 {% card href="/library/button/" %}
@@ -55,55 +55,9 @@ A link drawn as a button.
 
 A form a visitor fills in and sends. Its fields and where it goes are in the site’s settings, under its name.
 {% /card %}
-
-{% card href="/library/text-field/" %}
-### text-field
-
-One line of text.
-{% /card %}
-
-{% card href="/library/email-field/" %}
-### email-field
-
-An email address.
-{% /card %}
-
-{% card href="/library/phone-field/" %}
-### phone-field
-
-A phone number.
-{% /card %}
-
-{% card href="/library/number-field/" %}
-### number-field
-
-A number.
-{% /card %}
-
-{% card href="/library/date-field/" %}
-### date-field
-
-A day, picked from a calendar.
-{% /card %}
-
-{% card href="/library/long-text-field/" %}
-### long-text-field
-
-Several lines of text.
-{% /card %}
-
-{% card href="/library/choice-field/" %}
-### choice-field
-
-One pick from a short list.
-{% /card %}
-
-{% card href="/library/checkbox-field/" %}
-### checkbox-field
-
-A tick box.
-{% /card %}
 {% /grid %}
+
+The kinds of field a form takes: [text](/library/text-field/), [email](/library/email-field/), [phone](/library/phone-field/), [number](/library/number-field/), [date](/library/date-field/), [long text](/library/long-text-field/), [choice](/library/choice-field/), [checkbox](/library/checkbox-field/).
 
 ## Text
 
@@ -212,12 +166,6 @@ A few figures in a row, each a large number over a short label.
 Prices side by side: each plan’s name, its price, what it includes and a button.
 {% /card %}
 
-{% card href="/library/plan/" %}
-### plan
-
-One plan, inside `plans`.
-{% /card %}
-
 {% card href="/library/timeline/" %}
 ### timeline
 
@@ -237,7 +185,9 @@ The business’s address, phone, email and opening hours, from `content/site.jso
 {% /card %}
 {% /grid %}
 
-## People
+Inside plans: [plan](/library/plan/).
+
+## Social
 
 {% grid columns=3 %}
 {% card href="/library/people/" %}
@@ -246,15 +196,11 @@ The business’s address, phone, email and opening hours, from `content/site.jso
 The people behind the business, in a grid: a picture, a name, what they do and a line about them.
 {% /card %}
 
-{% card href="/library/person/" %}
-### person
-
-One person, inside `people`.
-{% /card %}
-
 {% card href="/library/quote/" %}
 ### quote
 
 What someone said about the business, with their name under it.
 {% /card %}
 {% /grid %}
+
+Inside people: [person](/library/person/).

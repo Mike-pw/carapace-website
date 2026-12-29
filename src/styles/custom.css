@@ -58,6 +58,9 @@
     --warn: #b45309;
     --warn-soft: #fff8eb;
     --warn-line: #f6dfb5;
+    --error: #b91c1c;
+    --error-soft: #fef2f2;
+    --error-line: #f5c6c6;
     --shadow: 0 1px 2px rgb(13 27 42 / 6%), 0 8px 24px rgb(13 27 42 / 6%);
   }
 }
@@ -582,11 +585,43 @@ pre.language-md {
 }
 
 .docs-nav-group {
-  margin: 1.1rem 0 0.35rem;
+  margin: 1.4rem 0 0.4rem;
   padding-inline: 0.7rem;
   color: var(--muted);
-  font-size: 0.78rem;
-  font-weight: 650;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.docs-nav-group:first-child {
+  margin-top: 0;
+}
+
+/* What is part of another block, inside it: the kinds of field in the form, a person in people. */
+.docs-nav ul.docs-nav-inside {
+  margin: 0.1rem 0 0.3rem 0.95rem;
+  padding-left: 0.3rem;
+  border-left: 1px solid var(--line);
+}
+
+.docs-nav-inside a {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* The way back to the whole library, over a block's page. */
+.library-trail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.library-trail a {
+  color: inherit;
 }
 
 .library .docs-nav li + li {
@@ -727,6 +762,9 @@ html:has(.library) {
   --warn: #f2b25c;
   --warn-soft: #33260f;
   --warn-line: #5e461d;
+  --error: #ff9a9a;
+  --error-soft: #3a1717;
+  --error-line: #6e2c2c;
   --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 30%);
   --font: ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif;
   --font-heading: var(--font);
@@ -768,23 +806,75 @@ html:has(.library) {
 }
 
 @media (max-width: 52rem) {
-  /* On a phone the list of 28 blocks would fill the first screen. The link back to the library, which lists them all, stays. */
+  /* On a phone the list of blocks would fill the first screen, so it goes. The line over each page leads back to the library, which lists them all. */
   .library .docs-nav {
-    max-height: none;
-    overflow: visible;
-    padding-bottom: 0;
-  }
-
-  .library .docs-nav-group,
-  .library .docs-nav ul {
     display: none;
   }
+}
 
-  .library .docs-nav-title a::before {
-    content: '\2190\00a0';
-  }
+/* Every icon, on the library's icon page. */
+.icon-list-find {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-width: 22rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
 
-  .library .docs-nav-title a[aria-current='page']::before {
-    content: none;
-  }
+.icon-list-find[hidden] {
+  display: none;
+}
+
+.icon-list-find input {
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+}
+
+.icon-list-count {
+  margin: 0.6rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.prose .icon-list ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prose .icon-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.9rem 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  /* The browser draws only the ones near the screen. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 5.2rem;
+}
+
+.icon-list li[hidden] {
+  display: none;
+}
+
+.icon-list li code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.68rem;
+  overflow-wrap: anywhere;
 }
