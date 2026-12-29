@@ -47,27 +47,24 @@ const icon = (name) => {
       )}
       {kind === 'ask' && (
         <>
-          <p class="shot-bubble">Update “Services offered” to “What we do”</p>
+          <p class="shot-bubble">Change the shop title to “Fern &amp; Flour Bakery”</p>
           <p class="shot-note">Plain words, in the agent you already use.</p>
         </>
       )}
       {kind === 'build' && (
         <>
-          <p class="shot-line"><strong>Edited 3 files</strong> <span class="shot-plus">+4</span> <span class="shot-minus">−4</span></p>
+          <p class="shot-line"><strong>Edited 1 file</strong> <span class="shot-plus">+1</span> <span class="shot-minus">−1</span></p>
           <p class="shot-file"><Fragment set:html={icon('file')} /> site.json</p>
-          <p class="shot-file"><Fragment set:html={icon('file')} /> index.mdoc</p>
-          <p class="shot-file"><Fragment set:html={icon('file')} /> services.mdoc</p>
           <p class="shot-line shot-ok"><Fragment set:html={icon('check')} /> Checked and pushed</p>
         </>
       )}
       {kind === 'talk' && (
         <>
-          <p class="shot-bubble">Update “Services offered” to “What we do”</p>
+          <p class="shot-bubble">Change the shop title to “Fern &amp; Flour Bakery”</p>
           <div class="shot-reply">
-            <p class="shot-line"><strong>Edited 3 files</strong> <span class="shot-plus">+4</span> <span class="shot-minus">−4</span></p>
+            <p class="shot-line"><strong>Edited 1 file</strong> <span class="shot-plus">+1</span> <span class="shot-minus">−1</span></p>
             <p class="shot-file"><Fragment set:html={icon('file')} /> site.json</p>
-            <p class="shot-file"><Fragment set:html={icon('file')} /> index.mdoc</p>
-            <p class="shot-file"><Fragment set:html={icon('file')} /> services.mdoc</p>
+            <p class="shot-line shot-ok"><Fragment set:html={icon('check')} /> Title changed</p>
           </div>
         </>
       )}
@@ -83,17 +80,17 @@ const icon = (name) => {
       )}
       {kind === 'site' && (
         <>
-          <p class="shot-address">what-we-do-your-site.workers.dev</p>
+          <p class="shot-address">new-title-your-site.workers.dev</p>
           <div class="shot-mini">
             <p class="shot-mini-nav"><span></span><span></span><span></span><span></span></p>
-            <p class="shot-mini-title"><mark>What we do</mark></p>
+            <p class="shot-mini-title"><mark>Fern &amp; Flour Bakery</mark></p>
             <p class="shot-mini-cards"><span></span><span></span><span></span></p>
           </div>
         </>
       )}
       {kind === 'preview' && (
         <>
-          <p class="shot-address">what-we-do-your-site.workers.dev</p>
+          <p class="shot-address">new-title-your-site.workers.dev</p>
           <div class="shot-page" aria-hidden="true"><span></span><span></span><span></span></div>
           <p class="shot-note">A private copy of the site with the change in it.</p>
         </>
