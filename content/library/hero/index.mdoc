@@ -60,3 +60,49 @@ Repairs, parts and honest advice since 1987.
 - The part of the picture to keep in view when it is cropped.
 - `"center"` (default), `"top"`, `"bottom"`, `"left"`, `"right"`
 {% /table %}
+
+## layout
+
+Where the picture goes. A page takes one hero, so each layout is shown here as a picture of a real page.
+
+### split (default)
+
+![The hero with the picture beside the words](./hero-split.jpg)
+
+```markdoc {% process=false %}
+{% hero image="./workshop.jpg" alt="Two people repairing a bicycle" %}
+# Bikes fixed while you wait
+
+Repairs, parts and honest advice since 1987.
+
+{% button href="/contact/" label="Book a repair" /%}
+{% /hero %}
+```
+
+### stacked
+
+![The hero with the words centred and the picture under them](./hero-stacked.jpg)
+
+```markdoc {% process=false %}
+{% hero image="./workshop.jpg" alt="Two people repairing a bicycle" layout="stacked" %}
+# Bikes fixed while you wait
+
+Repairs, parts and honest advice since 1987.
+
+{% button href="/contact/" label="Book a repair" /%}
+{% /hero %}
+```
+
+### cover
+
+![The hero with the picture behind the words, darkened, from edge to edge](./hero-cover.jpg)
+
+```markdoc {% process=false %}
+{% hero image="./workshop.jpg" alt="Two people repairing a bicycle" layout="cover" %}
+# Bikes fixed while you wait
+
+Repairs, parts and honest advice since 1987.
+
+{% button href="/contact/" label="Book a repair" /%}
+{% /hero %}
+```
