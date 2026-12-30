@@ -631,6 +631,15 @@ pre[data-language='md'] {
   padding-bottom: 2rem;
 }
 
+/*
+ * The side list sticks a little below where it starts. On a short page (aside) the row was only as tall
+ * as the list, so the list had no room to move down to that place and sat higher than on a long page.
+ * A row at least as tall as the screen gives it the room, and the list starts in one place on every page.
+ */
+.docs-shell.library {
+  min-height: 100vh;
+}
+
 /* The page keeps the room for its own scroll bar too: a short page and a long one sit in the same place. */
 html:has(.library) {
   scrollbar-gutter: stable;
