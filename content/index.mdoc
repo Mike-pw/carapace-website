@@ -22,25 +22,25 @@ Your AI agent builds and updates the site, with guardrails on every change. You 
 {% section tone="plain" %}
 ## Why it is different
 
-An AI agent can build a site in minutes. Carapace is what makes it safe to let one.
+An agent can make changes to a site quickly. Carapace makes sure it's safe.
 
 {% grid columns=3 %}
 {% card %}
 ### {% icon name="shield-check" /%} Your agent can't break it
 
-Pages can't hold code, and every change is checked before you see it.
+Pages are words and blocks, never code. A wrong edit can't take the site down.
 {% /card %}
 
 {% card %}
-### {% icon name="eye" /%} You decide what goes live
+### {% icon name="trending-up" /%} Safe as it grows
 
-Every change has a preview, and anything beyond content waits for your OK.
+AI-built sites tend to break later. Here change 100 is held to the same rules as change 1.
 {% /card %}
 
 {% card %}
 ### {% icon name="folder-open" /%} It stays yours
 
-Plain files in your own repository, on your own host. Leave any time.
+Your repository and your host. Leave any time.
 {% /card %}
 {% /grid %}
 
@@ -74,15 +74,9 @@ The build refuses a mistake and names the fix.
 {% card %}
 ### {% icon name="rocket" /%} 4. Preview and ship
 
-You get a link, look, then merge. Undo it any time.
+You get a link, look, then publish.
 {% /card %}
 {% /grid %}
-{% /section %}
-
-{% section tone="plain" %}
-## Every change is checked
-
-An agent can be wrong. A mistake is caught before you see it, and a change to the site’s code or settings waits for your OK.
 
 {% grid columns=2 %}
 {% shot
@@ -95,7 +89,7 @@ An agent can be wrong. A mistake is caught before you see it, and a change to th
 [How the guard works](/docs/guard/)
 {% /section %}
 
-{% section tone="accent" %}
+{% section tone="plain" %}
 ## What you don't run
 
 The parts that make a CMS slow, costly or easy to break are not there.
@@ -109,7 +103,7 @@ The parts that make a CMS slow, costly or easy to break are not there.
 {% /grid %}
 {% /section %}
 
-{% section tone="plain" %}
+{% section tone="accent" %}
 ## The basics, covered
 
 Checked by the build on every change. Nothing to set up, nothing to remember.
@@ -135,51 +129,39 @@ Checked by the build on every change. Nothing to set up, nothing to remember.
 {% /grid %}
 {% /section %}
 
-{% section tone="accent" %}
+{% section tone="plain" %}
 ## What's included
 
 Other systems sell these in a bigger plan. Here they come with git.
 
-{% grid columns=3 %}
+{% grid columns=4 %}
 {% card %}
 ### {% icon name="history" /%} Content history
 
-Every version of every page.
+Every version kept.
 {% /card %}
 
 {% card %}
 ### {% icon name="undo-2" /%} Rollback
 
-Undo any change, any time.
+Undo any change.
 {% /card %}
 
 {% card %}
 ### {% icon name="clipboard-list" /%} Audit log
 
-Who changed what, and when.
-{% /card %}
-
-{% card %}
-### {% icon name="eye" /%} Drafts and previews
-
-See a change before it goes live.
+Who changed what.
 {% /card %}
 
 {% card %}
 ### {% icon name="archive" /%} Backups
 
-Every copy holds the whole site.
-{% /card %}
-
-{% card %}
-### {% icon name="lock-open" /%} No lock-in
-
-Plain files you own. Leave any time.
+Every copy is complete.
 {% /card %}
 {% /grid %}
 {% /section %}
 
-{% section tone="plain" %}
+{% section tone="accent" %}
 ## Go deeper
 
 Carapace is one integration for [Astro](https://astro.build). One list of blocks decides what a page may hold, and the checks and your agent both read it.
@@ -211,7 +193,7 @@ Export, convert to Markdoc, check, and keep your URLs.
 {% /grid %}
 {% /section %}
 
-{% section tone="accent" %}
+{% section tone="plain" %}
 ## Is it a fit?
 
 {% grid columns=2 %}
@@ -237,7 +219,7 @@ Export, convert to Markdoc, check, and keep your URLs.
 {% /callout %}
 {% /section %}
 
-{% section tone="plain" %}
+{% section tone="accent" %}
 ## Try it on your own site
 
 One command sets up the site and its guard, and takes you to your host. Then make your first change by asking your agent.
