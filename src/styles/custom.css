@@ -449,6 +449,46 @@ a.card-accent h3::after {
   margin-top: 2rem;
 }
 
+/* The basics on the home page read like a passed check: the name on the left, what was found on the right. */
+.home .section:has(#the-basics-covered) .card ul {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+.home .section:has(#the-basics-covered) .card li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.6rem;
+  padding: 0.45rem 0;
+  color: var(--muted);
+}
+
+.home .section:has(#the-basics-covered) .card li strong {
+  margin-right: auto;
+  color: var(--ink);
+}
+
+.home .section:has(#the-basics-covered) .card li .icon {
+  color: var(--ok, #0f766e);
+}
+
+/* On a phone the name takes the row and what was found sits under it, the same on every line. */
+@media (max-width: 39.99rem) {
+  .home .section:has(#the-basics-covered) .card li strong {
+    flex-basis: calc(100% - 2.5rem);
+  }
+}
+
+/* The home page's figures are words ("No database"), so on a phone each takes a row and none wraps. */
+@media (max-width: 39.99rem) {
+  .home .grid:has(> .stat) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.5rem;
+  }
+}
+
 /* A row of links in a reading page is a row of buttons. */
 .prose .stack-row > p > a {
   display: inline-flex;

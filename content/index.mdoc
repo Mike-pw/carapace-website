@@ -22,25 +22,25 @@ Your AI agent builds and updates the site, with guardrails on every change. You 
 {% section tone="plain" %}
 ## Why it is different
 
-An AI agent can build a site in minutes. Carapace is what makes it safe to let one.
+An agent can make changes to a site quickly. Carapace makes sure it's safe.
 
 {% grid columns=3 %}
 {% card %}
 ### {% icon name="shield-check" /%} Your agent can't break it
 
-Pages can't hold code, and every change is checked before you see it.
+Pages are words and blocks, never code. A wrong edit can't take the site down.
 {% /card %}
 
 {% card %}
-### {% icon name="eye" /%} You decide what goes live
+### {% icon name="trending-up" /%} Safe as it grows
 
-Every change has a preview, and anything beyond content waits for your OK.
+AI-built sites tend to break later. Here change 100 is held to the same rules as change 1.
 {% /card %}
 
 {% card %}
 ### {% icon name="folder-open" /%} It stays yours
 
-Plain files in your own repository, on your own host. Leave any time.
+Your repository and your host. Leave any time.
 {% /card %}
 {% /grid %}
 
@@ -54,35 +54,29 @@ You say what you want in plain words. A machine checks everything after that.
 
 {% grid columns=2 %}
 {% card %}
-### 1. Ask
+### {% icon name="message-circle" /%} 1. Ask
 
-"Add a pricing page with three plans." Your agent reads the site's rules first.
+"Add a pricing page." Your agent reads the site's rules first.
 {% /card %}
 
 {% card %}
-### 2. Edit
+### {% icon name="pencil" /%} 2. Edit
 
-The agent writes the page on a branch, from a set of blocks and never raw HTML.
+It writes the page from a set of blocks, never raw HTML.
 {% /card %}
 
 {% card %}
-### 3. Check
+### {% icon name="shield-check" /%} 3. Check
 
-The build refuses anything outside the rules, and names the file and the fix.
+The build refuses a mistake and names the fix.
 {% /card %}
 
 {% card %}
-### 4. Preview and ship
+### {% icon name="rocket" /%} 4. Preview and ship
 
-You get a link, look, then merge. Undo it later and the site is back as it was.
+You get a link, look, then publish.
 {% /card %}
 {% /grid %}
-{% /section %}
-
-{% section tone="plain" %}
-## Every change is checked
-
-An agent can be wrong. A mistake is caught before you see it, and a change to the site’s code or settings waits for your OK.
 
 {% grid columns=2 %}
 {% shot
@@ -95,99 +89,79 @@ An agent can be wrong. A mistake is caught before you see it, and a change to th
 [How the guard works](/docs/guard/)
 {% /section %}
 
-{% section tone="accent" %}
+{% section tone="plain" %}
 ## What you don't run
 
 The parts that make a CMS slow, costly or easy to break are not there.
 
 {% grid columns=3 %}
-{% stat
-   value="No server"
-   label="Visitors get plain HTML from a CDN. Nothing to patch or scale." /%}
+{% stat value="No server" label="Plain HTML from a CDN." /%}
 
-{% stat
-   value="No database"
-   label="Pages are plain files in git. Nothing to host or back up." /%}
+{% stat value="No database" label="Plain files in git." /%}
 
-{% stat
-   value="No admin"
-   label="No login page and no plugin store to break into." /%}
-{% /grid %}
-{% /section %}
-
-{% section tone="plain" %}
-## Taken care of, the way a developer would
-
-The jobs a developer checks before a site goes live are done by the build, on every change. Nothing to remember.
-
-{% grid columns=2 %}
-{% icon name="check" /%} **Sitemap and robots file.** Written on every build, for search engines.
-
-{% icon name="check" /%} **Titles and descriptions.** Checked for length on every page.
-
-{% icon name="check" /%} **Structured data.** Added for your business, prices and questions.
-
-{% icon name="check" /%} **Share image.** Drawn for each page, for links people share.
-
-{% icon name="check" /%} **`llms.txt`** A map of the site for AI assistants.
-
-{% icon name="check" /%} **Markdown copies.** Every page as plain text an AI can read.
-
-{% icon name="check" /%} **Redirects.** When a page moves, the old address still leads somewhere.
-
-{% icon name="check" /%} **Broken links.** They stop the change before it goes live.
-
-{% icon name="check" /%} **Accessibility.** Checked on every page.
-
-{% icon name="check" /%} **Security headers.** Written by the build, with nothing to set up.
+{% stat value="No admin" label="No login to break into." /%}
 {% /grid %}
 {% /section %}
 
 {% section tone="accent" %}
-## What you get without paying for it
+## The basics, covered
 
-Other systems sell these in a bigger plan. Here they come with git, on your own GitHub account.
+Checked by the build on every change. Nothing to set up, nothing to remember.
 
-{% grid columns=3 %}
+{% grid columns=2 %}
+{% card %}
+### Get found
+
+- {% icon name="circle-check" /%} **Search (SEO)** Sitemap, titles, structured data
+- {% icon name="circle-check" /%} **AI answers (AEO)** A map and a text copy for AI
+- {% icon name="circle-check" /%} **Sharing** An image for every page
+- {% icon name="circle-check" /%} **Old links** Redirected when a page moves
+{% /card %}
+
+{% card %}
+### Stay solid
+
+- {% icon name="circle-check" /%} **Security** No unsafe code, headers set
+- {% icon name="circle-check" /%} **Accessibility** Checked on every page
+- {% icon name="circle-check" /%} **Broken links** Stopped before they go live
+- {% icon name="circle-check" /%} **Speed** Plain HTML, no heavy scripts
+{% /card %}
+{% /grid %}
+{% /section %}
+
+{% section tone="plain" %}
+## What's included
+
+Other systems sell these in a bigger plan. Here they come with git.
+
+{% grid columns=4 %}
 {% card %}
 ### {% icon name="history" /%} Content history
 
-Every version of every page, back to the first.
+Every version kept.
 {% /card %}
 
 {% card %}
 ### {% icon name="undo-2" /%} Rollback
 
-Undo one change, or go back to any earlier day.
+Undo any change.
 {% /card %}
 
 {% card %}
 ### {% icon name="clipboard-list" /%} Audit log
 
-Who changed what, and when.
-{% /card %}
-
-{% card %}
-### {% icon name="eye" /%} Drafts and previews
-
-A change is a draft with its own link until you approve it.
+Who changed what.
 {% /card %}
 
 {% card %}
 ### {% icon name="archive" /%} Backups
 
-Every copy of the site holds all of it, history included.
-{% /card %}
-
-{% card %}
-### {% icon name="lock-open" /%} No lock-in
-
-Plain text files in a folder you own. Leave any time.
+Every copy is complete.
 {% /card %}
 {% /grid %}
 {% /section %}
 
-{% section tone="plain" %}
+{% section tone="accent" %}
 ## Go deeper
 
 Carapace is one integration for [Astro](https://astro.build). One list of blocks decides what a page may hold, and the checks and your agent both read it.
@@ -219,7 +193,7 @@ Export, convert to Markdoc, check, and keep your URLs.
 {% /grid %}
 {% /section %}
 
-{% section tone="accent" %}
+{% section tone="plain" %}
 ## Is it a fit?
 
 {% grid columns=2 %}
@@ -245,7 +219,7 @@ Export, convert to Markdoc, check, and keep your URLs.
 {% /callout %}
 {% /section %}
 
-{% section tone="plain" %}
+{% section tone="accent" %}
 ## Try it on your own site
 
 One command sets up the site and its guard, and takes you to your host. Then make your first change by asking your agent.
