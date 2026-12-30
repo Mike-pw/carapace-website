@@ -197,6 +197,11 @@ a.card-accent h3::after {
   font-size: 0.93rem;
 }
 
+/* The folded copy of the side list is for a phone only. */
+.docs-shell details.docs-menu {
+  display: none;
+}
+
 .docs-nav-title {
   font-size: 0.75rem;
   font-weight: 700;
@@ -281,19 +286,29 @@ a.card-accent h3::after {
     display: block;
   }
 
-  .docs-nav {
+  /* On a phone the side list is folded under one line, "Docs menu", above the page. */
+  .docs-nav-side {
+    display: none;
+  }
+
+  .docs-shell details.docs-menu {
+    display: block;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: none;
+  }
+
+  .docs-menu > summary {
+    padding: 0.7rem 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .docs-menu .docs-nav {
     position: static;
-    padding-top: 1.5rem;
-  }
-
-  .docs-nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem;
-  }
-
-  .docs-nav li + li {
-    margin: 0;
+    padding: 0.4rem 0.3rem 0.8rem;
   }
 }
 
@@ -501,87 +516,35 @@ pre[data-language='md'] {
   text-decoration: none;
 }
 
-.docs-nav-group {
-  margin: 1.4rem 0 0.4rem;
-  padding-inline: 0.7rem;
-  color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.docs-nav-group:first-child {
-  margin-top: 0;
-}
-
 /*
- * A type in the library's side list: Blocks, Site, Behaviours, Animation. It looks like the docs' list:
- * a small heading in capitals and plain links under it, with no box. Each opens and shuts by itself,
- * with no script, and the one that holds the page being shown starts open.
+ * The side list can be taller than a short screen, so it scrolls on its own, and the room for its scroll
+ * bar is always kept. The row is at least as tall as the screen: on a short page the list then has room
+ * to sit where it sticks, and starts in one place on every page.
  */
-.docs-nav details.docs-nav-type {
-  margin: 0 0 0.4rem;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
+.docs-nav-side {
+  max-height: calc(100vh - 5.5rem);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding-bottom: 2rem;
 }
 
-.docs-nav-type > summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.45rem 0.7rem;
-  color: var(--muted);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
-  list-style: none;
+.docs-shell {
+  min-height: 100vh;
 }
 
-.docs-nav-type > summary:hover {
+.docs-nav-side a {
+  padding-block: 0.28rem;
+}
+
+/* The docs' side list is in groups. Each has a small heading, with room above every one but the first. */
+.docs-nav .docs-nav-title:not(:first-child) {
+  margin-top: 1.4rem;
+}
+
+/* The link the page being shown is under: Blocks, on a block's page. */
+.docs-nav a.docs-nav-here {
   color: var(--ink);
-}
-
-/* Inside Blocks, a group's name is a quiet label in ordinary letters, so it reads as under the type. */
-.docs-nav-type > .docs-nav-group {
-  margin: 0.9rem 0 0.2rem;
-  color: var(--ink);
-  font-size: 0.82rem;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.docs-nav-type > summary::-webkit-details-marker {
-  display: none;
-}
-
-/* The mark at the end of the line: a plus that turns to a minus when the type is open. */
-.docs-nav-type > summary::after {
-  content: '+';
-  color: var(--muted);
-  font-weight: 400;
-}
-
-.docs-nav-type[open] > summary::after {
-  content: '\2212';
-}
-
-.docs-nav-type > summary:focus-visible {
-  outline: 3px solid var(--accent-ink);
-  outline-offset: -3px;
-}
-
-.docs-nav-type > ul:last-child {
-  margin-bottom: 0.8rem;
-}
-
-.docs-nav-type > .docs-nav-group:first-of-type {
-  margin-top: 0.4rem;
+  font-weight: 600;
 }
 
 /* What is part of another block, inside it: the kinds of field in the form, a person in people. */
@@ -613,31 +576,6 @@ pre[data-language='md'] {
 .library-trail [aria-current] {
   color: var(--text);
   font-weight: 600;
-}
-
-.library .docs-nav li + li {
-  margin-top: 0;
-}
-
-.library .docs-nav a {
-  padding-block: 0.28rem;
-}
-
-.library .docs-nav {
-  max-height: calc(100vh - 5.5rem);
-  overflow-y: auto;
-  /* The room for the scroll bar is always kept, so the names don't move sideways when it comes and goes. */
-  scrollbar-gutter: stable;
-  padding-bottom: 2rem;
-}
-
-/*
- * The side list sticks a little below where it starts. On a short page (aside) the row was only as tall
- * as the list, so the list had no room to move down to that place and sat higher than on a long page.
- * A row at least as tall as the screen gives it the room, and the list starts in one place on every page.
- */
-.docs-shell.library {
-  min-height: 100vh;
 }
 
 /* The page keeps the room for its own scroll bar too: a short page and a long one sit in the same place. */
@@ -756,12 +694,6 @@ html:has(.library) {
   }
 }
 
-@media (max-width: 52rem) {
-  /* On a phone the list of blocks would fill the first screen, so it goes. The line over each page leads back to the library, which lists them all. */
-  .library .docs-nav {
-    display: none;
-  }
-}
 
 /* Every icon, on the library's icon page. */
 .icon-list-find {

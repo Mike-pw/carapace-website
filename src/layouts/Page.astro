@@ -9,7 +9,6 @@ import Default from '@carapace-cms/astro/layouts/Default.astro';
 import headingFont from '../assets/fonts/manrope-latin-wght-normal.woff2?url';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import KeepPlace from '../behaviours/KeepPlace.astro';
 import library from '../data/library.json';
 import nav from '../data/nav.json';
 import site from '../../content/site.json';
@@ -40,14 +39,20 @@ const type = types.find((one) => pagesOf(one).includes(block));
 const home = (type?.groups ?? []).find(({ names, inside }) => names.includes(block) || Object.values(inside ?? {}).some((parts) => parts.includes(block)));
 const holder = Object.entries(home?.inside ?? {}).find(([, parts]) => parts.includes(block))?.[0];
 const slug = (text) => text.toLowerCase().replaceAll(' ', '-');
-// Each step leads to its part of the library's front page, and the page itself is the last step, with no link.
+// Where the page sits in the docs' side list. A library page is under one of four links: Blocks, Site,
+// Behaviours or Animation. Under that link the list shows what is beside the page: its group of blocks,
+// or the four parts of Site. So the list stays short however many blocks there are.
+const under = !isLibrary ? undefined : !block || block === 'index' || type?.title === 'Blocks' ? '/library/' : type?.title === 'Site' || block === 'site' ? '/library/site/' : type?.page ? `/library/${type.page}/` : undefined;
+const beside = home ? home.names : under === '/library/site/' ? (types.find(({ title }) => title === 'Site')?.names ?? []) : [];
+const besideTitle = home?.title;
+// Each step leads up one level, and the page itself is the last step, with no link.
 const trail = [
-  ...(type && type.page !== block ? [{ text: type.title, href: `/library/#${slug(type.title)}` }] : []),
+  ...(type && type.page !== block ? [{ text: type.title, href: type.title === 'Blocks' ? '/library/' : type.title === 'Site' ? '/library/site/' : `/library/${type.page}/` }] : []),
   ...(home ? [{ text: home.title, href: `/library/#${slug(home.title)}` }] : []),
   ...(holder ? [{ text: holder, href: `/library/${holder}/` }] : []),
   ...(block ? [{ text: block.replace(/-field$/, '').replaceAll('-', ' ') }] : []),
 ];
-const toc = isDoc || isPost || isInstall || blockAddress ? headings.filter((h) => h.depth === 2) : [];
+const toc = isDoc || isPost || isInstall || isLibrary ? headings.filter((h) => h.depth === 2) : [];
 const day = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 // The one address search engines should list for this page.
 const canonical = new URL(path, Astro.site).href;
@@ -90,17 +95,45 @@ const shareImage = new URL('/share-image-1200x630.png', Astro.site).href;
 
   <Fragment slot="main">
     {
-      isDoc ? (
-        <div class="wrap docs-shell">
-          <nav class="docs-nav" aria-label="Docs">
-            <p class="docs-nav-title">Docs</p>
-            <ul>
-              {nav.docs.map((item) => (
-                <li><a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a></li>
-              ))}
-            </ul>
-          </nav>
-          <main id="content" class="prose">
+      isDoc || isLibrary ? (
+        <div class:list={['wrap', 'docs-shell', { library: isLibrary }]}>
+          {/* The side list, twice: beside the page on a wide screen, and folded under one line on a phone, where it would fill the first screen. No script either way. */}
+          {['side', 'fold'].map((kind) => {
+            const list = nav.docs.map(({ title: group, items }) => (
+              <>
+                <p class="docs-nav-title">{group}</p>
+                <ul>
+                  {items.map((item) => (
+                    <li>
+                      <a href={item.href} aria-current={path === item.href ? 'page' : undefined} class:list={{ 'docs-nav-here': under === item.href && path !== item.href }}>{item.label}</a>
+                      {under === item.href && beside.length > 0 && (
+                        <ul class="docs-nav-inside" aria-label={besideTitle}>
+                          {beside.map((name) => (
+                            <li><a href={`/library/${name}/`} aria-current={block === name ? 'page' : undefined} class:list={{ 'docs-nav-here': holder === name }}>{name}</a></li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ));
+            return kind === 'side' ? (
+              <nav class="docs-nav docs-nav-side" aria-label="Docs">{list}</nav>
+            ) : (
+              <details class="docs-menu">
+                <summary>Docs menu</summary>
+                <nav class="docs-nav" aria-label="Docs menu">{list}</nav>
+              </details>
+            );
+          })}
+          <main id="content" class="prose" data-page={isLibrary ? block : undefined}>
+            {blockAddress && trail.length > 1 && (
+              <nav class="library-trail" aria-label="Breadcrumb">
+                <a href="/docs/">Docs</a>
+                {trail.map((step) => <><span aria-hidden="true">/</span>{step.href ? <a href={step.href}>{step.text}</a> : <span aria-current="page">{step.text}</span>}</>)}
+              </nav>
+            )}
             <slot />
           </main>
           {toc.length > 1 ? (
@@ -113,68 +146,6 @@ const shareImage = new URL('/share-image-1200x630.png', Astro.site).href;
               </ul>
             </nav>
           ) : <div class="toc"></div>}
-        </div>
-      ) : isLibrary ? (
-        <div class="wrap docs-shell library">
-          <nav class="docs-nav" aria-label="Library">
-            {types.map((one) => (
-              <details class="docs-nav-type" name="library-type" open={one === type}>
-                <summary>{one.title}</summary>
-                {one.names && (
-                  <ul>
-                    {one.names.map((name) => <li><a href={`/library/${name}/`} aria-current={block === name ? 'page' : undefined}>{name}</a></li>)}
-                  </ul>
-                )}
-                {one.links && (
-                  <ul>
-                    <li><a href={`/library/${one.page}/`} aria-current={block === one.page ? 'page' : undefined}>All {one.title.toLowerCase()}</a></li>
-                    {one.links.map(({ text, href }) => <li><a href={href}>{text}</a></li>)}
-                  </ul>
-                )}
-                {(one.groups ?? []).map(({ title, names, inside }) => (
-                  <>
-                    <p class="docs-nav-group">{title}</p>
-                    <ul>
-                      {names.map((name) => (
-                        <li>
-                          <a href={`/library/${name}/`} aria-current={block === name ? 'page' : undefined}>{name}</a>
-                          {inside?.[name] && (
-                            <ul class="docs-nav-inside">
-                              {inside[name].map((part) => (
-                                <li><a href={`/library/${part}/`} aria-current={block === part ? 'page' : undefined}>{part.replace(/-field$/, '').replaceAll('-', ' ')}</a></li>
-                              ))}
-                            </ul>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                ))}
-              </details>
-            ))}
-          </nav>
-          <main id="content" class="prose" data-page={block}>
-            {blockAddress && (
-              <nav class="library-trail" aria-label="Breadcrumb">
-                <a href="/library/">Library</a>
-                {trail.map((step) => <><span aria-hidden="true">/</span>{step.href ? <a href={step.href}>{step.text}</a> : <span aria-current="page">{step.text}</span>}</>)}
-              </nav>
-            )}
-            <slot />
-          </main>
-          <div class="toc">
-            {toc.length > 1 && (
-              <nav aria-label="On this page">
-                <p class="docs-nav-title">On this page</p>
-                <ul>
-                  {toc.map((h) => (
-                    <li><a href={`#${h.slug}`}>{h.text}</a></li>
-                  ))}
-                </ul>
-              </nav>
-            )}
-            <KeepPlace />
-          </div>
         </div>
       ) : isPost || isInstall ? (
         <div class="wrap post-shell">
