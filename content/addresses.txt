@@ -46,6 +46,7 @@
 /get-started/manual/
 /get-started/with-claude/
 /library/
+/library/animation/
 /library/aside/
 /library/badge/
 /library/behaviours/
@@ -75,7 +76,6 @@
 /library/long-text-field/
 /library/markdown/
 /library/media/
-/library/motion/
 /library/number-field/
 /library/output/
 /library/people/

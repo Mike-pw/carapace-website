@@ -75,10 +75,10 @@
       ]
     },
     {
-      "title": "Look and motion",
+      "title": "Site",
       "names": [
         "theme",
-        "motion",
+        "animation",
         "behaviours"
       ]
     }
