@@ -23,6 +23,13 @@
       // Only when none of it shows. One that is cut by the list's edge was just clicked there, and moving it would make the list jump.
       if (item.bottom <= box.top || item.top >= box.bottom) list.scrollTop += item.top - box.top - box.height / 2;
     }
+    // When the page being shown is in the list's first screenful, the list starts at its top, so its first
+    // heading sits in the same place on every such page, level with "On this page". Left a little way down,
+    // the heading was cut off or sat higher on some pages than on others.
+    if (here && list.scrollTop > 0) {
+      const fromTop = here.getBoundingClientRect().bottom - list.getBoundingClientRect().top + list.scrollTop;
+      if (fromTop + 8 <= list.clientHeight) list.scrollTop = 0;
+    }
     addEventListener('pagehide', () => {
       try {
         sessionStorage.setItem(key, String(list.scrollTop));
