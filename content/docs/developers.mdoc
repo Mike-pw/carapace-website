@@ -48,10 +48,18 @@ npm run preview   # dist/ served on localhost
 | Option               | What it does                                                                     |
 | -------------------- | -------------------------------------------------------------------------------- |
 | `--no-build`         | Checks the content only. Quicker, and it proves less                             |
+| `--against <branch>` | Builds that branch too, and says which built pages this change makes differ      |
+| `--no-browser`       | Doesn't open the built pages in a browser                                        |
 | `--json`             | Prints the result as JSON                                                        |
 | `--root <folder>`    | The site's root, when it isn't the current folder                                |
 | `--changed <file>`   | For CI. A file that lists the paths a pull request changes, one on each line     |
 | `--statement <file>` | For CI, with `--changed`. Where to write what the change touches outside content |
+
+After the build, the check does three more things. Each needs nothing installed.
+
+- **It opens every built page that carries a script in a real browser,** at a phone's width, with scripts on and off. It uses a Chrome, a Chromium or an Edge already on the machine, or the one `CARAPACE_CHROME` names. It warns about a script that fails, a request to a site your settings don't list, a page that sends the visitor somewhere by itself, sideways scroll, and a page that is empty with scripts off. No request leaves your machine. With no browser it says so and carries on. This needs Carapace 0.2.0-beta.11 or later.
+- **It reads the code that runs while the site is built** (`src/`, `plugins/`, `behaviours/`) and warns where that code reads the environment, the network or the file system, starts a program, or makes code from text. It finds a mistake and a plain attempt. It can miss code written to hide what it does.
+- **It looks for what doesn't belong in a website's repository:** a key in a known format, a file of secrets, a program or an archive, and a link to another file. These are refused.
 
 `npx carapace harden` turns on the rules for your main branch on GitHub. [The guard's page](/docs/guard/#turn-it-on) has its options.
 
