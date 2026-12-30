@@ -516,22 +516,44 @@ pre[data-language='md'] {
 }
 
 /*
- * A type in the library's side list: Global, Page, Blocks, Behaviours, Animation. Each opens and shuts
- * by itself, with no script, and the one that holds the page being shown starts open.
+ * A type in the library's side list: Blocks, Site, Behaviours, Animation. It looks like the docs' list:
+ * a small heading in capitals and plain links under it, with no box. Each opens and shuts by itself,
+ * with no script, and the one that holds the page being shown starts open.
  */
-.docs-nav-type {
-  border-bottom: 1px solid var(--line);
+.docs-nav details.docs-nav-type {
+  margin: 0 0 0.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
 }
 
 .docs-nav-type > summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.65rem 0.7rem;
-  color: var(--ink);
+  padding: 0.45rem 0.7rem;
+  color: var(--muted);
+  font-size: 0.75rem;
   font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   cursor: pointer;
   list-style: none;
+}
+
+.docs-nav-type > summary:hover {
+  color: var(--ink);
+}
+
+/* Inside Blocks, a group's name is a quiet label in ordinary letters, so it reads as under the type. */
+.docs-nav-type > .docs-nav-group {
+  margin: 0.9rem 0 0.2rem;
+  color: var(--ink);
+  font-size: 0.82rem;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .docs-nav-type > summary::-webkit-details-marker {
@@ -1211,4 +1233,29 @@ html:has(.library) {
   .brand span {
     display: none;
   }
+}
+
+/* Under an example of an animation that runs once: a small button that plays it again. */
+.replay-bar {
+  margin: var(--space-4, 1rem) 0 0;
+}
+
+.replay-again {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.replay-again:hover {
+  border-color: var(--muted);
+}
+
+.replay-again:focus-visible {
+  outline: 3px solid var(--accent-ink);
+  outline-offset: 2px;
 }

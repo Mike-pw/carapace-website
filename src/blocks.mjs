@@ -31,6 +31,16 @@ export const blocks = {
     behaviour: 'icon-find',
     component: './src/blocks/Icons.astro',
   },
+  replay: {
+    description: 'An example with a button under it that plays what moves in it again.',
+    useWhen: 'Only on the library’s pages, around an example of an animation that runs once.',
+    attributes: {},
+    children: 'flow',
+    example: '{% replay %}\n{% stat value="38" label="years on Mill Lane" count=true /%}\n{% /replay %}',
+    markdown: (_, children) => children.filter(Boolean).join('\n\n'),
+    behaviour: 'replay',
+    component: './src/blocks/Replay.astro',
+  },
   shot: {
     description: 'A drawn picture of one step of how Carapace works.',
     useWhen: 'On this site’s own pages, where a screenshot would be a wall of text.',

@@ -10,42 +10,6 @@ A site has a theme. A page has a shape. And a page is Markdown plus blocks, each
 
 30 blocks come with Carapace and cover most of what a site needs. Each has a page that draws it, with its Markdoc and its options. A site can add blocks of its own, and a [plugin](/docs/plugins/) can bring more.
 
-## Global
-
-Set once, for the whole site.
-
-{% grid columns=3 %}
-{% card href="/library/theme/" %}
-### theme
-
-Colours, fonts, corners and space, set once.
-{% /card %}
-
-{% card href="/library/frame/" %}
-### frame
-
-The header, the menu and the footer.
-{% /card %}
-{% /grid %}
-
-## Page
-
-What kind of page it is.
-
-{% grid columns=3 %}
-{% card href="/library/shape/" %}
-### shape
-
-How wide a page is, and what sits beside it.
-{% /card %}
-
-{% card href="/library/collections/" %}
-### collections
-
-Many pages of one kind, such as posts.
-{% /card %}
-{% /grid %}
-
 ## Blocks
 
 What goes on a page.
@@ -268,29 +232,41 @@ What someone said, with their name.
 {% /card %}
 {% /grid %}
 
+## Site
+
+Set once, for the whole site or for a kind of page.
+
+{% grid columns=3 %}
+{% card href="/library/theme/" %}
+### theme
+
+Colours, fonts, corners and space, set once.
+{% /card %}
+
+{% card href="/library/frame/" %}
+### frame
+
+The header, the menu and the footer.
+{% /card %}
+
+{% card href="/library/shape/" %}
+### shape
+
+How wide a page is, and what sits beside it.
+{% /card %}
+
+{% card href="/library/collections/" %}
+### collections
+
+Many pages of one kind, such as posts.
+{% /card %}
+{% /grid %}
+
 ## Behaviours
 
 What a visitor can do with a block. [All on one page](/library/behaviours/).
 
 {% grid columns=3 %}
-{% card href="/library/behaviours/#step-through" %}
-### Step through
-
-Buttons move a row on by one item.
-{% /card %}
-
-{% card href="/library/behaviours/#show-one-at-a-time" %}
-### Show one at a time
-
-A row of labels, and only the chosen part shows.
-{% /card %}
-
-{% card href="/library/behaviours/#open-and-shut" %}
-### Open and shut
-
-A line that opens to show what is under it.
-{% /card %}
-
 {% card href="/library/behaviours/#search-box" %}
 ### Search box
 
@@ -320,12 +296,6 @@ A button that closes a notice.
 
 A picture opens over the page when it is pressed.
 {% /card %}
-
-{% card href="/library/behaviours/#send" %}
-### Send
-
-A form sends what was typed, and says so on the page.
-{% /card %}
 {% /grid %}
 
 ## Animation
@@ -333,30 +303,6 @@ A form sends what was typed, and says so on the page.
 What moves, and how fast. [All on one page](/library/animation/).
 
 {% grid columns=3 %}
-{% card href="/library/animation/#under-the-pointer" %}
-### Under the pointer
-
-Links, buttons and cards fade their colour.
-{% /card %}
-
-{% card href="/library/animation/#fade-open" %}
-### Fade open
-
-What is under the line fades in when it is opened.
-{% /card %}
-
-{% card href="/library/animation/#glide" %}
-### Glide
-
-The row glides from one item to the next.
-{% /card %}
-
-{% card href="/library/animation/#page-to-page" %}
-### Page to page
-
-One page fades into the next, on a link to another page of the site.
-{% /card %}
-
 {% card href="/library/animation/#fade-in-on-scroll" %}
 ### Fade in on scroll
 

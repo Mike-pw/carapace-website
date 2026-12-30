@@ -1,20 +1,6 @@
 {
   "types": [
     {
-      "title": "Global",
-      "names": [
-        "theme",
-        "frame"
-      ]
-    },
-    {
-      "title": "Page",
-      "names": [
-        "shape",
-        "collections"
-      ]
-    },
-    {
       "title": "Blocks",
       "groups": [
         {
@@ -94,21 +80,18 @@
       ]
     },
     {
+      "title": "Site",
+      "names": [
+        "theme",
+        "frame",
+        "shape",
+        "collections"
+      ]
+    },
+    {
       "title": "Behaviours",
       "page": "behaviours",
       "links": [
-        {
-          "text": "Step through",
-          "href": "/library/behaviours/#step-through"
-        },
-        {
-          "text": "Show one at a time",
-          "href": "/library/behaviours/#show-one-at-a-time"
-        },
-        {
-          "text": "Open and shut",
-          "href": "/library/behaviours/#open-and-shut"
-        },
         {
           "text": "Search box",
           "href": "/library/behaviours/#search-box"
@@ -128,10 +111,6 @@
         {
           "text": "Open large",
           "href": "/library/behaviours/#open-large"
-        },
-        {
-          "text": "Send",
-          "href": "/library/behaviours/#send"
         }
       ]
     },
@@ -139,22 +118,6 @@
       "title": "Animation",
       "page": "animation",
       "links": [
-        {
-          "text": "Under the pointer",
-          "href": "/library/animation/#under-the-pointer"
-        },
-        {
-          "text": "Fade open",
-          "href": "/library/animation/#fade-open"
-        },
-        {
-          "text": "Glide",
-          "href": "/library/animation/#glide"
-        },
-        {
-          "text": "Page to page",
-          "href": "/library/animation/#page-to-page"
-        },
         {
           "text": "Fade in on scroll",
           "href": "/library/animation/#fade-in-on-scroll"

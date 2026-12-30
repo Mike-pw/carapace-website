@@ -8,7 +8,9 @@ sectionLinks: true
 
 A site moves a little with nothing written. All of it runs at the theme’s speed, and none of it runs for a visitor who has asked their device for less motion.
 
-## Every animation
+## Add to a block
+
+Each of these is written on a block that does not have it until you ask.
 
 {% table %}
 - Animation
@@ -16,104 +18,34 @@ A site moves a little with nothing written. All of it runs at the theme’s spee
 - Blocks
 - How
 ---
-- [Under the pointer](#under-the-pointer)
-- Links, buttons and cards fade their colour. The main button and a card that is a link lift a little.
-- [button](/library/button/), [card](/library/card/)
-- Comes with the block
----
-- [Fade open](#fade-open)
-- What is under the line fades in when it is opened.
-- [details](/library/details/)
-- Comes with the block
----
-- [Glide](#glide)
-- The row glides from one item to the next.
-- [carousel](/library/carousel/)
-- Comes with the block
----
-- [Page to page](#page-to-page)
-- One page fades into the next, on a link to another page of the site.
-- Every page
-- Comes with the site
----
 - [Fade in on scroll](#fade-in-on-scroll)
 - The block fades in when it is scrolled to.
 - [section](/library/section/), [grid](/library/grid/), [figure](/library/figure/)
-- `reveal`
+- Set `reveal`
 ---
 - [Count up](#count-up)
 - A figure runs up to its value when it is scrolled to.
 - [stat](/library/stat/)
-- `count`
+- Set `count`
 {% /table %}
-
-## Under the pointer
-
-Links, buttons and cards fade their colour. The main button and a card that is a link lift a little. It comes with [button](/library/button/), [card](/library/card/).
-
-{% section %}
-{% stack direction="row" gap="sm" %}
-{% button href="/library/button/" label="The main button lifts" /%}
-
-{% button href="/library/button/" label="A plain one fades" tone="plain" /%}
-{% /stack %}
-
-{% grid columns=2 %}
-{% card href="/library/card/" %}
-**A card that is a link.** It lifts.
-{% /card %}
-
-{% card %}
-**A card that is not.** It stays where it is.
-{% /card %}
-{% /grid %}
-{% /section %}
-
-```markdoc {% process=false %}
-{% stack direction="row" gap="sm" %}
-{% button href="/library/button/" label="The main button lifts" /%}
-
-{% button href="/library/button/" label="A plain one fades" tone="plain" /%}
-{% /stack %}
-
-{% grid columns=2 %}
-{% card href="/library/card/" %}
-**A card that is a link.** It lifts.
-{% /card %}
-
-{% card %}
-**A card that is not.** It stays where it is.
-{% /card %}
-{% /grid %}
-```
-
-## Fade open
-
-What is under the line fades in when it is opened. It comes with [details](/library/details/).
-
-{% section %}
-{% details summary="Can I change my booking?" %}
-Yes, up to a day before.
-{% /details %}
-{% /section %}
-
-```markdoc {% process=false %}
-{% details summary="Can I change my booking?" %}
-Yes, up to a day before.
-{% /details %}
-```
-
-## Glide
-
-The row glides from one item to the next. It comes with [carousel](/library/carousel/). Its page has it live.
-
-## Page to page
-
-One page fades into the next, on a link to another page of the site.
 
 ## Fade in on scroll
 
-The block fades in when it is scrolled to. Set `reveal` on any of [section](/library/section/), [grid](/library/grid/), [figure](/library/figure/). It is decoration, so it is left out unless animation is asked for.
+The block fades in when it is scrolled to. Set `reveal` on any of [section](/library/section/), [grid](/library/grid/), [figure](/library/figure/). It is decoration, so it is left out unless it is asked for.
+
+{% section %}
+{% replay %}
+{% grid columns=2 reveal=true %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+{% /replay %}
+{% /section %}
 
 ```markdoc {% process=false %}
 {% grid columns=2 reveal=true %}
@@ -127,11 +59,14 @@ The block fades in when it is scrolled to. Set `reveal` on any of [section](/lib
 {% /grid %}
 ```
 
+**What can change.** On or off, and nothing else yet. How fast it fades is the theme’s `--speed`, so a whole site moves as one. On a grid the items come in one after the other.
+
 ## Count up
 
-A figure runs up to its value when it is scrolled to. Set `count` on a [stat](/library/stat/).
+A figure runs up to its value when it is scrolled to. Set `count` on a [stat](/library/stat/). It is decoration, so it is left out unless it is asked for.
 
 {% section %}
+{% replay %}
 {% grid columns=3 %}
 {% stat value="1,200" label="bikes repaired a year" count=true /%}
 
@@ -139,6 +74,7 @@ A figure runs up to its value when it is scrolled to. Set `count` on a [stat](/l
 
 {% stat value="4.9" label="out of 5 from our customers" count=true /%}
 {% /grid %}
+{% /replay %}
 {% /section %}
 
 ```markdoc {% process=false %}
@@ -150,6 +86,34 @@ A figure runs up to its value when it is scrolled to. Set `count` on a [stat](/l
 {% stat value="4.9" label="out of 5 from our customers" count=true /%}
 {% /grid %}
 ```
+
+**What can change.** On or off. It takes a little over a second. A figure that is not a plain number, such as 24/7, stays as written.
+
+## Comes with a block
+
+These are part of one block, or of every page. They can’t be moved to another block. The block’s page has each one live.
+
+{% table %}
+- Animation
+- What it does
+- Where
+---
+- Under the pointer
+- Links, buttons and cards fade their colour. The main button and a card that is a link lift a little.
+- [button](/library/button/), [card](/library/card/)
+---
+- Fade open
+- What is under the line fades in when it is opened.
+- [details](/library/details/)
+---
+- Glide
+- The row glides from one item to the next.
+- [carousel](/library/carousel/)
+---
+- Page to page
+- One page fades into the next, on a link to another page of the site.
+- Every page
+{% /table %}
 
 ## Faster, slower or still
 

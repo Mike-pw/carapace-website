@@ -8,7 +8,9 @@ sectionLinks: true
 
 A behaviour is one thing a visitor can do: step through a row, search a list, open a picture large. A block either comes with one or takes it as an option, so a behaviour is content like any other and no script is written. With scripts off, the block under it still reads as a plain page.
 
-## Every behaviour
+## Add to a block
+
+Each of these is written on a block that does not have it until you ask.
 
 {% table %}
 - Behaviour
@@ -16,119 +18,31 @@ A behaviour is one thing a visitor can do: step through a row, search a list, op
 - Blocks
 - How
 ---
-- [Step through](#step-through)
-- Buttons move a row on by one item.
-- [carousel](/library/carousel/)
-- Comes with the block
----
-- [Show one at a time](#show-one-at-a-time)
-- A row of labels, and only the chosen part shows.
-- [tab](/library/tab/)
-- Comes with the block
----
-- [Open and shut](#open-and-shut)
-- A line that opens to show what is under it.
-- [details](/library/details/)
-- Comes with the block
----
 - [Search box](#search-box)
 - A box above a list that leaves only the items holding what is typed.
 - [grid](/library/grid/), [stack](/library/stack/), [collection](/library/collection/)
-- `filter`
+- Set `filter`
 ---
 - [Sums](#sums)
 - A value the visitor sets, a formula, and the answer in a sentence.
 - [input](/library/input/), [calc](/library/calc/), [output](/library/output/)
-- Comes with the block
+- Write the blocks
 ---
 - [Show while true](#show-while-true)
 - The block shows only while a formula is true.
 - [section](/library/section/), [card](/library/card/), [callout](/library/callout/)
-- `visible`
+- Set `visible`
 ---
 - [Close](#close)
 - A button that closes a notice. It stays closed for that visitor until its words change.
 - [callout](/library/callout/)
-- `close`
+- Set `close`
 ---
 - [Open large](#open-large)
 - A picture opens over the page when it is pressed.
 - [gallery](/library/gallery/)
-- `lightbox`
----
-- [Send](#send)
-- A form sends what was typed, and says so on the page.
-- [form](/library/form/)
-- Comes with the block
+- Set `lightbox`
 {% /table %}
-
-## Step through
-
-Buttons move a row on by one item. It comes with [carousel](/library/carousel/).
-
-{% section %}
-{% carousel label="What customers say" %}
-{% quote by="Maya Okafor" %}
-Back on the road the same day.
-{% /quote %}
-
-{% quote by="Sam Reyes" %}
-Honest advice, and a fair price.
-{% /quote %}
-{% /carousel %}
-{% /section %}
-
-```markdoc {% process=false %}
-{% carousel label="What customers say" %}
-{% quote by="Maya Okafor" %}
-Back on the road the same day.
-{% /quote %}
-
-{% quote by="Sam Reyes" %}
-Honest advice, and a fair price.
-{% /quote %}
-{% /carousel %}
-```
-
-## Show one at a time
-
-A row of labels, and only the chosen part shows. It comes with [tab](/library/tab/).
-
-{% section %}
-{% tab label="By phone" %}
-Call the workshop between 9 and 5.
-{% /tab %}
-
-{% tab label="Online" %}
-Pick a day on the booking page.
-{% /tab %}
-{% /section %}
-
-```markdoc {% process=false %}
-{% tab label="By phone" %}
-Call the workshop between 9 and 5.
-{% /tab %}
-
-{% tab label="Online" %}
-Pick a day on the booking page.
-{% /tab %}
-```
-
-## Open and shut
-
-A line that opens to show what is under it. It comes with [details](/library/details/).
-
-{% section %}
-{% details summary="Can I change my booking?" %}
-Yes, up to a day before.
-{% /details %}
-{% /section %}
-
-```markdoc {% process=false %}
-{% details summary="Can I change my booking?" %}
-Yes, up to a day before.
-{% /details %}
-```
 
 ## Search box
 
@@ -166,9 +80,11 @@ A box above a list that leaves only the items holding what is typed. Set `filter
 {% /grid %}
 ```
 
+**What can change.** The words in `filter` are the box’s label.
+
 ## Sums
 
-A value the visitor sets, a formula, and the answer in a sentence. It comes with [input](/library/input/), [calc](/library/calc/), [output](/library/output/).
+A value the visitor sets, a formula, and the answer in a sentence. Write [input](/library/input/), [calc](/library/calc/), [output](/library/output/).
 
 {% section %}
 {% input name="guests" label="Guests" value=10 min=1 /%}
@@ -194,9 +110,29 @@ Order a day ahead.
 {% /callout %}
 ```
 
+**What can change.** A value has a name. Any formula on the page can use it, so one field can drive several answers and several blocks.
+
 ## Show while true
 
-The block shows only while a formula is true. Set `visible` on any of [section](/library/section/), [card](/library/card/), [callout](/library/callout/). It is in the example under [Sums](#sums).
+The block shows only while a formula is true. Set `visible` on any of [section](/library/section/), [card](/library/card/), [callout](/library/callout/).
+
+{% section %}
+{% input name="delivery" label="Deliver it to me" type="checkbox" /%}
+
+{% callout visible="delivery > 0" %}
+Delivery is free within five miles.
+{% /callout %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% input name="delivery" label="Deliver it to me" type="checkbox" /%}
+
+{% callout visible="delivery > 0" %}
+Delivery is free within five miles.
+{% /callout %}
+```
+
+**What can change.** The formula can name any value on the page, and take `and`, `or` and `not`.
 
 ## Close
 
@@ -218,9 +154,31 @@ We are closed on public holidays.
 
 A picture opens over the page when it is pressed. Set `lightbox` on a [gallery](/library/gallery/). Its page has it live.
 
-## Send
+## Comes with a block
 
-A form sends what was typed, and says so on the page. It comes with [form](/library/form/). Its page has it live.
+These are part of one block, or of every page. They can’t be moved to another block. The block’s page has each one live.
+
+{% table %}
+- Behaviour
+- What it does
+- Where
+---
+- Step through
+- Buttons move a row on by one item.
+- [carousel](/library/carousel/)
+---
+- Show one at a time
+- A row of labels, and only the chosen part shows.
+- [tab](/library/tab/)
+---
+- Open and shut
+- A line that opens to show what is under it.
+- [details](/library/details/)
+---
+- Send
+- A form sends what was typed, and says so on the page.
+- [form](/library/form/)
+{% /table %}
 
 ## Something else
 
