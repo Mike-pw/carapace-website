@@ -916,11 +916,11 @@ ${[Object.keys(block.attributes).length > 0 ? '[Options](#options)' : '', behavi
 
 ${notDrawn[name] ? `${notDrawn[name]}\n\n` : ''}${drawn(name, example, 3)}
 
-${together[name] ? `## ${togetherTitle[name] ?? 'Together'}\n\n${drawn(name, together[name], 3)}\n\n` : ''}${name === 'icon' ? `## Every icon\n\nThe name under each one is what goes in \`name\`.\n\n{% icons /%}\n\n` : ''}${name === 'form' ? `## Every field\n\nEach kind of field a form takes, drawn here outside a form, so nothing is sent. Each has its own page.\n\n{% section %}\n${Object.entries(fields).map(([kind, field]) => fieldTag(kind, field)).join('\n\n')}\n\n{% field kind="button" label="Send message" /%}\n{% /section %}\n\n${Object.keys(fields).map((kind) => `- [${kind} field](/library/${kind}-field/)`).join('\n')}\n\n` : ''}## Options
+${together[name] ? `## ${togetherTitle[name] ?? 'Together'}\n\n${drawn(name, together[name], 3)}\n\n` : ''}${name === 'form' ? `## Every field\n\nEach kind of field a form takes, drawn here outside a form, so nothing is sent. Each has its own page.\n\n{% section %}\n${Object.entries(fields).map(([kind, field]) => fieldTag(kind, field)).join('\n\n')}\n\n{% field kind="button" label="Send message" /%}\n{% /section %}\n\n${Object.keys(fields).map((kind) => `- [${kind} field](/library/${kind}-field/)`).join('\n')}\n\n` : ''}## Options
 
 ${table(block)}
 
-${behavioursOf(name)}${options
+${behavioursOf(name)}${name === 'icon' ? `## Every icon\n\nThe name under each one is what goes in \`name\`.\n\n{% icons /%}\n` : ''}${options
   .map(
     ([attribute, { description, values, default: usual }]) => `
 ## ${attribute}
