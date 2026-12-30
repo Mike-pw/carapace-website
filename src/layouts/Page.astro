@@ -118,7 +118,7 @@ const shareImage = new URL('/share-image-1200x630.png', Astro.site).href;
         <div class="wrap docs-shell library">
           <nav class="docs-nav" aria-label="Library">
             {types.map((one) => (
-              <details class="docs-nav-type" open={one === type}>
+              <details class="docs-nav-type" name="library-type" open={one === type}>
                 <summary>{one.title}</summary>
                 {one.names && (
                   <ul>
