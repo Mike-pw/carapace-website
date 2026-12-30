@@ -10,15 +10,11 @@ Carapace is an Astro integration, so you can add it to a site you already have. 
 
 ## Adopt it gradually
 
-- **Content rules apply only in `content/`.** The Markdoc grammar covers pages in Carapace's top-level `content/` folder. Your existing pages, components and routes keep working as they are.
+- **Content rules apply only in `content/`.** The Markdoc grammar covers pages in Carapace's top-level `content/` folder. Your existing pages, components and routes keep working as they are. A few checks read the whole repository, and refuse a stylesheet that loads from another site, such as a Google Fonts `@import`, and a data file that doesn’t parse.
 - **The built pages are strict by default, with a list for the ones that aren't ready.** The Content Security Policy and the check on the built HTML cover every page, your own included. A hand-written page that would fail goes on the legacy list until you fix it.
-- **Site-wide checks start in warn mode.** Checks that look at the whole site (accessibility, links, performance, headers) report problems without failing the build. You turn them up to errors when the site is ready.
+- **Site-wide checks run from the start.** Search and page weight only warn. Accessibility and links have errors too, such as a picture with no description or a link to a page that isn’t there. The level of each is fixed.
 
 A sensible order is to move one page into `content/`, see it build, then move the rest as you go.
-
-{% callout type="note" %}
-Planned for v0.2. The site-wide checks and warn mode arrive with the recommended preset.
-{% /callout %}
 
 ## The legacy list
 
@@ -47,17 +43,25 @@ The aim is a list that shrinks to nothing. Two limits keep it honest.
 
 ## What you need
 
-- Astro 7. Carapace pins one Astro major version per Carapace major version.
+- Astro 7.4 or later. Carapace pins one Astro major version per Carapace major version.
 - Node 22.23.4 or later, which Astro 7 needs.
 - The `@astrojs/markdoc` integration, version 2.
 
 {% callout type="warning" %}
-`@carapace-cms/astro` is on npm, in its first version. Install it beside `astro` and `@astrojs/markdoc` with `npm install @carapace-cms/astro`. The setup below is what the starter and this site use, and it may still change before 1.0.
+`@carapace-cms/astro` is on npm, and 0.2 is in beta. Install it beside `astro` and `@astrojs/markdoc` with `npm install @carapace-cms/astro@next`. The setup below may still change before 1.0.
 {% /callout %}
 
 ## The setup today
 
-Four small files. The first adds both integrations.
+Four small files. The first is the Astro config. On a site with no other integration it is two lines.
+
+```js
+// astro.config.mjs
+import site from '@carapace-cms/astro/config';
+export default site();
+```
+
+A site with other integrations adds both itself, with Carapace first.
 
 ```js
 // astro.config.mjs
@@ -66,7 +70,7 @@ import carapace from '@carapace-cms/astro';
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  integrations: [markdoc(), carapace()],
+  integrations: [carapace(), markdoc()],
 });
 ```
 
@@ -86,7 +90,7 @@ import { pages } from '@carapace-cms/astro/content';
 export const collections = { pages: pages() };
 ```
 
-The fourth is a file named `.carapace-version` at the site's root. It holds the version of `@carapace-cms/astro` you installed, such as `0.1.5`, and nothing else. `check` and the build stop without it, and tell you what to write.
+The fourth is a file named `.carapace-version` at the site's root. It holds the version of `@carapace-cms/astro` you installed, and nothing else. `check` and the build stop without it, and tell you what to write.
 
 Then add a `content/` folder at the site's root, next to `src/`, with a page in it.
 
@@ -105,10 +109,12 @@ We repair bicycles.
 
 ## Options
 
-- **`layout`** wraps every content page in your own layout instead of Carapace's default one, such as `carapace({ layout: './src/layouts/Page.astro' })`. The layout gets the page entry and its headings as props, and the page as its slot.
-- **`forms`** names each form and its endpoint, such as `carapace({ forms: { contact: { endpoint: 'https://...' } } })`. Pages pick a form by name. See [Security model](/docs/security-model/).
-- **`embeds`** sets the hosts an embed may come from, such as `carapace({ embeds: ['player.vimeo.com', 'www.loom.com'] })`. It replaces the default list, and the Content Security Policy follows it.
-- **`legacy`** lists hand-written pages that aren't inside the rules yet, such as `carapace({ legacy: ['src/pages/old/**'] })`. See [The legacy list](#the-legacy-list).
+The first three go in `carapace.settings.json`, at the site’s root.
+
+- **`layout`** wraps every content page in your own layout instead of Carapace’s default one, such as `"layout": "./src/layouts/Page.astro"`. The layout gets the page entry and its headings as props, and the page as its slot.
+- **`forms`** names each form, its endpoint and its fields. Pages pick a form by name. See [Security model](/docs/security-model/#forms).
+- **`embeds`** sets the hosts an embed may come from, such as `"embeds": ["player.vimeo.com", "www.loom.com"]`. It replaces the default list, and the Content Security Policy follows it.
+- **`legacy`** lists hand-written pages that aren't inside the rules yet, such as `site({ legacy: ['src/pages/old/**'] })` in `astro.config.mjs`. See [The legacy list](#the-legacy-list).
 
 ## Things to know
 
@@ -116,5 +122,5 @@ We repair bicycles.
 - **Don't use Astro's scoped styles in your own blocks.** They add generated attributes to the HTML. Carapace blocks use global CSS.
 - **Stylesheets are always files.** Carapace sets Astro's `build.inlineStylesheets` to `'never'`, so no page holds a `<style>` element and the policy needs no style hashes.
 - **Scripts go in a plain `<script>` in a component.** Astro bundles those and adds their hashes to the policy. A script with `is:inline`, or one loaded from another site, fails the build.
-- **Don't set `frame-src`, `object-src` or `base-uri` yourself** in Astro's `security.csp.directives`. Carapace writes those three. Other directives you add are kept.
-- **View transitions stay off** with the strict CSP, because Astro's CSP doesn't support them.
+- **Don’t set `frame-src`, `object-src`, `base-uri`, `form-action` or `connect-src` yourself** in Astro’s `security.csp.directives`. Carapace writes those five, and setting one stops the build. Other directives you add are kept.
+- **Pages fade with the browser’s own view transitions.** Leave out Astro’s `<ClientRouter />`, which Astro’s CSP doesn’t support.

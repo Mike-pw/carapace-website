@@ -14,8 +14,9 @@ npm create carapace
 
 ## Required
 
-- [Node.js](https://nodejs.org) 22 or later
+- [Node.js](https://nodejs.org) 22.23.4 or later
 - A terminal. Terminal on a Mac, PowerShell on Windows.
+- git and GitHub’s `gh`. The command offers to install them if they are missing.
 - A [GitHub](https://github.com/signup) account. Free.
 - A [Cloudflare](https://dash.cloudflare.com/sign-up) account. Free.
 - A coding agent, such as Claude Code, Codex, Copilot, Cursor or Gemini CLI. [No agent?](/docs/any-agent/)
@@ -65,11 +66,14 @@ Help me set up a Carapace website, then build it.
    npm create carapace <name> -- --yes
    If it says something is missing, tell me the command it
    gives and wait. Don't sign in or make accounts for me.
-2. It ends with a few clicks on Cloudflare. Walk me through
+2. If it says protection is not all on, give me the link it
+   shows, wait until I have clicked Install, then run the
+   command it names.
+3. It ends with a few clicks on Cloudflare. Walk me through
    them. I do the clicks myself.
-3. Open the new repository. Read AGENTS.md first and follow
+4. Open the new repository. Read AGENTS.md first and follow
    the build-site instructions in it.
-4. Open a pull request for each change, tell me where the
+5. Open a pull request for each change, tell me where the
    preview and my live site are, and leave the merge to me.
 
 My site is for:
@@ -81,5 +85,5 @@ My site is for:
 - [Manual install](/get-started/manual/). Just the files. Bring your own git host and static host.
 
 {% callout type="note" %}
-We have run the command on a Mac, and the whole path with Claude. Windows, Linux and other agents are not run yet.
+We have run the whole path on a Mac with Claude, and the command on Windows. Linux and other agents are not run yet.
 {% /callout %}

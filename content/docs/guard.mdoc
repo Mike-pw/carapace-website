@@ -9,7 +9,7 @@ sectionLinks: true
 The guard is a free GitHub app. A change to your site's content, or to a file that can't run code such as a style or a picture, passes by itself. A change to your site's own code or settings waits until you sign in and approve it. A change to Carapace's core is refused. It is optional, and `npm create carapace` turns it on unless you say no.
 
 {% callout type="note" %}
-The guard is new. It has been run from start to finish on one test site, in Chrome, on 25 December 2026. The command on this page needs Carapace 0.1.7 or later.
+The guard is new. It was first run from start to finish on 25 December 2026, and it was reviewed and tried again on this site’s own repository on 29 December. The command on this page needs Carapace 0.1.7 or later.
 {% /callout %}
 
 ## Why it exists
@@ -38,7 +38,7 @@ A change takes the strictest answer among its files. So one core file in a chang
 - **Content.** A page (`.mdoc`) or a picture inside `content/`, and `content/redirects.json` and `content/addresses.txt`, which the check reads line by line.
 - **A file that can't run code.** A stylesheet, a font, a picture outside `content/`, a data file, a text file, `content/site.json` and a file in `public/` such as `robots.txt`.
 
-The guard reads no file, so it can't tell a good stylesheet from a bad one. Your site's own check does that reading, and the rule on your main branch requires it to pass. It refuses a stylesheet that loads from another site, a picture that holds a script, a data file that doesn't parse, a link to another file, a program or an archive, and a key or a file of secrets. So a file in this group passes the guard, and still can't be merged if the check finds one of those in it.
+The guard reads no file, so it can't tell a good stylesheet from a bad one. Your site's own check does that reading, and the rule on your main branch requires it to pass. It refuses a stylesheet that loads from another site, a picture that holds a script, a data file outside `content/` that doesn’t parse, a link to another file, a program or an archive, and a key or a file of secrets. So a file in this group passes the guard, and still can't be merged if the check finds one of those in it.
 
 **Needs your OK** is not a refusal. The change is still there, with its preview, waiting for you. The check's comment on the pull request says what to look at first.
 
@@ -46,9 +46,9 @@ The guard reads no file, so it can't tell a good stylesheet from a bad one. Your
 
 ### A change to what the site installs
 
-A new package is other people's code, so it gets one more step. Carapace's own check reads every package the change would install, before installing any. It refuses a package the change asks for that was published in the last 14 days, a package whose contents don't match what npm published, and a change to the site's build commands.
+A new package is other people's code, so it gets one more step. Carapace’s own check reads every package the change adds or updates, before installing any. It refuses a package the change asks for that was published in the last 14 days, except Carapace’s and Astro’s own releases, a package whose contents don't match what npm published, and a change to the site's build commands.
 
-The guard waits for that result. If the check passed, you get the button. If it refused the packages, there is no button, and the check's comment says which package and why.
+The guard waits for that result. If the check passed, you get the button. If the check failed for any reason, there is no button, and the check’s comment says why.
 
 ## Required
 
@@ -69,7 +69,7 @@ It does three things, with your own GitHub sign-in through GitHub's `gh` command
 1. It opens the guard's install page. Choose your site and click **Install**. Do this yourself, and don't ask an agent to click it for you.
 1. It waits for the install, then turns on the guard's rule.
 
-Run it again any time. It says what is already on and changes nothing.
+Run it again any time. It leaves a rule that is right as it is, and puts back one that was changed. It also turns on GitHub’s free Dependabot alerts.
 
 ### Other ways
 
@@ -106,7 +106,7 @@ Opening the link approves nothing. The approval is the button, on the page that 
 
 Your approval is for that exact version of the change. If the change is edited afterwards, it waits for you again.
 
-Only someone who can change the repository can approve. The check and the page both tell an AI agent to stop and hand it to you.
+Anyone who can change the repository can approve, so give that access only to people you would let approve. The guard answers pull requests into your main branch only, and a change of more than 3,000 files is refused as too big to check. The check and the page both tell an AI agent to stop and hand it to you.
 
 ## What nobody can approve
 
@@ -141,7 +141,7 @@ Still to do: Safari and Firefox, a private repository, and an agent that is told
 
 ## What it sees and keeps
 
-It reads the list of changed file paths, never what is in the files. For a change to what the site installs, it also reads whether Carapace's own check passed. It keeps nothing, and it has no database. After you sign in, your browser holds one sealed cookie for 15 minutes, so approving a second change doesn't ask you to sign in again. [Privacy](/privacy/) has the whole list.
+It uses the list of changed file paths and ignores what is in the files. When you sign in, it asks GitHub whether you can change the repository. For a change to what the site installs, it also reads whether Carapace's own check passed. It keeps nothing, and it has no database. After you sign in, your browser holds one sealed cookie for 15 minutes, so approving a second change doesn't ask you to sign in again. [Privacy](/privacy/) has the whole list.
 
 ## Turning it off
 

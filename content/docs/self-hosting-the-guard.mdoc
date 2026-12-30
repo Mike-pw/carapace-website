@@ -47,7 +47,7 @@ npx wrangler whoami
 npx wrangler deploy
 ```
 
-It prints the Worker's address, `https://carapace-guard.<account>.workers.dev`. Every request but the front page answers `503` until the secrets are set.
+It prints the Worker's address, `https://carapace-guard.<account>.workers.dev`. Every request but the front page and its stylesheet answers `503` until the secrets are set.
 
 ### 3. Make the GitHub app
 
@@ -110,7 +110,7 @@ Without `--app-id` the rule asks for the hosted guard's check, and yours would n
 
 ### 7. Try it
 
-Open two pull requests on that site. One that changes a page should pass by itself. One that changes `astro.config.mjs` should be held, with a link to approve.
+Open two pull requests on that site. One that changes a page should pass by itself. One that changes `carapace.settings.json` should be held, with a link to approve. One that changes `astro.config.mjs` should be refused, with no link.
 
 ## Updating your copy
 
@@ -126,4 +126,4 @@ A deploy doesn't change the secrets, the app or anyone's rule.
 
 ## What it keeps and logs
 
-Nothing is kept, and there is no database. A person who signs in gets one sealed cookie in their own browser for 15 minutes. Each log line holds four values: the kind of event, the installation's number, the outcome and the time taken. `wrangler.jsonc` turns invocation logs off and strips query strings. Leave both as they are, because the addresses of two of the guard's pages carry a sealed token and a sign-in code.
+Nothing is kept, and there is no database. A person who signs in gets one sealed cookie in their own browser for 15 minutes. Each log line holds four values: the kind of event, the installation's number, the outcome and the time taken. `wrangler.jsonc` turns invocation logs off and strips query strings. Leave both as they are, because the addresses of three of the guard’s pages carry a sealed token or a sign-in code.

@@ -13,9 +13,9 @@ Code is a different kind of change. An agent can write it when you ask for somet
 ## In short
 
 - Content uses approved blocks with approved values. It can't hold code.
-- Code lives in protected folders, and a change there needs your yes.
+- Your site’s own code and settings need your yes. Carapace’s core can’t be changed from a pull request.
 - The browser refuses any script the site didn't ship.
-- [The guard](/docs/guard/) sits outside your repository and holds anything that isn't content.
+- [The guard](/docs/guard/) sits outside your repository. It holds a change to your site’s code or settings, and refuses a change to Carapace’s core.
 - Every change is kept in git, so every mistake can be undone.
 
 The rest of this page has the detail behind each line.
@@ -29,7 +29,7 @@ A site made from the Deploy button before 24 December 2026 is on an earlier test
 Three layers, each with one job.
 
 1. **Content declares.** A page says what it wants, using approved blocks with approved values. It never holds code.
-1. **Modules execute.** All HTML and JavaScript lives in block components and behaviours, in protected folders. A change there needs your yes.
+1. **Modules execute.** All HTML and JavaScript lives in Carapace’s blocks and in blocks of your site’s own. A change to your site’s own needs your yes.
 1. **The browser enforces.** A strict Content Security Policy refuses any script the site didn't ship.
 
 ## The registry and the allow-list
@@ -39,7 +39,7 @@ The block registry is the whole grammar of content. A tag, attribute or value th
 There is no raw HTML in content at all. The allow-list is enforced twice.
 
 1. **When a page is read**, by the Markdoc schema generated from the registry.
-1. **On the built HTML**, by a check that reads every page in the output. It always rejects `style` elements, `on*` attributes such as `onclick`, inline `style` attributes, and `javascript:` and `data:` addresses. It rejects every `script` except the ones the build bundled itself, which it knows by their hash in the page's policy. One more thing with a script tag passes, a JSON-LD data block (`<script type="application/ld+json">`). A browser reads it and never runs it, and the check makes sure it holds JSON and nothing else.
+1. **On the built HTML**, by a check that reads every page in the output, except old pages you have put on the `legacy` list, which every run names. It always rejects `style` elements, `on*` attributes such as `onclick`, inline `style` attributes, and `javascript:` and `data:` addresses. It rejects every `script` except the ones the build bundled itself, which it knows by their hash in the page's policy. One more thing with a script tag passes, a JSON-LD data block (`<script type="application/ld+json">`). A browser reads it and never runs it, and the check makes sure it holds JSON and nothing else.
 
 The second check is there for what content can't do but a layout or a component can. If one adds an `onclick`, the build fails and names the page and the element.
 
@@ -53,24 +53,24 @@ Both checks run on every build, and `carapace check` runs both too. It checks th
 
 ## The url rule
 
-Any attribute that holds an address, such as a card's `href` or a media `src`, takes only these.
+Any attribute that holds an address, such as a picture’s `src`, takes only these.
 
 - A site path, such as `/about/`
 - A relative path, such as `./photo.png`
 - An `http://` or `https://` address
 
-Everything else is refused, `javascript:` and `data:` included. The rule is an allow-list, not a block-list, so tricks like mixed case or a tab inside the word don't get through. It is checked when the page is validated and again when it renders.
+A link, such as a card’s or a button’s `href`, can also be a phone number (`tel:`) or an email address (`mailto:`). Everything else is refused, `javascript:` and `data:` included. The rule is an allow-list, not a block-list, so tricks like mixed case or a tab inside the word don't get through. It is checked when the page is validated and again when it renders.
 
 ## Embeds
 
-An embed is the only way another site's content appears on a page, and it always sits in a sandboxed iframe.
+A page from another site appears only through an embed, and always in a sandboxed iframe. A video or audio file is played by the browser’s own player, and the host list doesn’t cover it.
 
 - **An exact list of hosts.** By default `www.youtube-nocookie.com` (YouTube's privacy-enhanced player) and `player.vimeo.com`. An entry never covers its subdomains, so `youtube-nocookie.com` is a different host from `www.youtube-nocookie.com`. Embeds must use https.
 - **Fixed attributes, never set by authors.** Every embed gets the same sandbox (`allow-scripts allow-same-origin allow-presentation allow-popups`), the same `allow` list (`fullscreen; picture-in-picture; encrypted-media`), `referrerpolicy="strict-origin-when-cross-origin"` and lazy loading.
 
 Players need scripts to play, and `allow-popups` lets the "watch on YouTube" link open. Allowing scripts together with same-origin access is safe only because the frame is always on another site, and the host list makes sure it is.
 
-You can set your own list in the site config, such as `carapace({ embeds: ['player.vimeo.com', 'www.loom.com'] })`. It replaces the default.
+You can set your own list in `carapace.settings.json`, such as `"embeds": ["player.vimeo.com", "www.loom.com"]`. It replaces the default.
 
 The list is enforced in three places, all from that one setting.
 
@@ -80,7 +80,7 @@ The list is enforced in three places, all from that one setting.
 
 ## Forms
 
-A form's address lives in the site config, never in content. The config names each form and its endpoint, and the `form` block picks one by name.
+A form’s address lives in `carapace.settings.json`, never in content. The settings name each form, its fields and its endpoint, and the `form` block picks one by name.
 
 ```markdoc {% process=false %}
 {% form name="contact" type="contact" %}
@@ -88,7 +88,7 @@ Send us a message and we'll reply within a day.
 {% /form %}
 ```
 
-Because content never holds the address, an agent can't send your form somewhere new by editing a page. A form whose name isn't in the config fails `carapace check` and the build, with its line and the names the site does have. Carapace doesn't include a form backend. You point the form at a service you choose.
+Because content never holds the address, an agent can't send your form somewhere new by editing a page. A form whose name isn’t in the settings fails `carapace check` and the build, with its line and the names the site does have. Carapace doesn't include a form backend. You point the form at a service you choose.
 
 ## Strict CSP
 
@@ -99,32 +99,32 @@ The Content Security Policy tells the browser which scripts it may run. Carapace
 A hash-based policy lists a fingerprint of every script a page may run. Kept by hand, that list breaks the first time a script changes. In Carapace the build makes it.
 
 - **Astro works out the hashes** each time the site builds, for every script it bundles, and writes the policy into each page.
-- **Carapace adds the rest**, from your settings. `frame-src` comes from the embed list, so allowing a new video host is one line of config and the policy follows.
+- **Carapace adds the rest**, from your settings. `frame-src` comes from the embed list, so allowing a new video host is one line of settings and the policy follows.
 - **Nothing to keep up to date.** Change a script, add a block or update Carapace, and the next build writes a policy that matches. There is no policy file in your repository to edit, and none for an agent to loosen.
 
 If something on a page isn't covered, such as a script pasted into a layout, the build fails and says where. You find out before the page is live, not from a visitor's broken page.
 
 ### Analytics goes through the build too
 
-Cloudflare can add its Web Analytics script to a page by itself, after the build. On a Carapace site the browser refuses that script, because the policy has no hash for it. We think that is right. A script nobody put in the site's config shouldn't run.
+Cloudflare can add its Web Analytics script to a page by itself, after the build. On a Carapace site the browser refuses that script, because the policy has no hash for it. We think that is right. A script nobody put in the site’s settings shouldn’t run.
 
-To count visitors, set `analytics: { cloudflare: '<token>' }` in `carapace()` in `astro.config.mjs`. The build then writes a small loader into each page, with its hash in the policy, and the loader brings in Cloudflare's script. It is off until you set it. [Hosting](/docs/hosting/#visitor-counts) has the steps.
+To count visitors, add `"analytics": { "cloudflare": "<token>" }` to `carapace.settings.json`. The build then writes a small loader into each page, with its hash in the policy, and the loader brings in Cloudflare's script. It is off until you set it. [Hosting](/docs/hosting/#visitor-counts) has the steps.
 
 {% callout type="note" %}
-In v0.1 the policy is a `meta` tag in each page. Sending it as a real header through the host adapter, with Trusted Types and violation reports, comes later.
+The policy for scripts is a `meta` tag in each page. The build also writes a `_headers` file, which Cloudflare and Netlify read, with the headers a page can’t set for itself: HSTS, `nosniff`, a referrer policy and `frame-ancestors`. Trusted Types and violation reports come later.
 {% /callout %}
 
-## Behaviours and protected folders
+## Behaviours and your site’s own code
 
-Some things need JavaScript, such as tabs, a quiz or a game. That code is a behaviour. It lives in one folder, `behaviours/`, and a script comes from nowhere else. Content can use a behaviour's tag with allowed values, nothing more. A behaviour writes text with `textContent`, never `innerHTML`, can't call another site, takes every word a visitor sees from your content, and ships only to the pages that use it.
+Some things need JavaScript, such as tabs, a quiz or a game. That code is a behaviour, and it belongs to a block. Content can use the block’s tag with allowed values, nothing more. A script ships only to the pages that use its block.
 
-Carapace ships the small ones most sites ask for, such as show and hide, pick one of several, filter a list and count up. They are written and tested once, and using one adds no new code to your site.
+Carapace ships the ones most sites ask for, such as tabs, a search box over a list, sums and a figure that counts up. They are written and tested once, and using one adds no new code to your site. [Behaviours](/library/behaviours/) lists them.
 
-For anything else, an agent can write a behaviour for you, and your Merge is the yes. Most owners can't read a script, so that yes is consent, not a code review, and Carapace doesn't pretend otherwise. What guards a script is automatic. It is checked before the build, held by the browser's policy, and run in a real browser on every change, where a call to another site, an error, or a page that breaks without scripts fails the change. Then `check` writes on the pull request, in plain words, what the script adds, how big it is and what it can and can't do. The agent doesn't write that statement, because an agent that was tricked could write anything.
+For anything else, an agent can write a block of your site’s own. It is listed in `src/blocks.mjs`, and its files sit in `src/`. The agent’s guide tells it to write text and never HTML, to call no other site, and to take every word a visitor sees from your content. Your approval is the yes. Most owners can't read a script, so that yes is consent, not a code review, and Carapace doesn't pretend otherwise. What guards a script is automatic. The browser’s policy holds it, and blocks a call to a site your settings don’t list. The check opens each page that carries a script in a real browser, when it finds one on the machine, and warns about a call to another site, an error, or a page that loses most of its text without scripts. These are warnings in this beta, so they don’t stop a merge, and the comment is worth reading. Then `check` writes on the pull request, in plain words, which files changed, what the changed code can reach while the site is built, and which other sites your settings now allow. The agent doesn't write that statement, because an agent that was tricked could write anything.
 
-The limits are worth knowing. A script hash in the policy stops code that the build didn't make. It doesn't stop a script an agent was tricked into writing, which is what the one folder, the statement and the limits are for. And a script that passes every rule can still change what its own page shows and where it sends a visitor. A Carapace site has no logins and holds no visitor data, which limits the harm.
+The limits are worth knowing. A script hash in the policy stops code that the build didn't make. It doesn't stop a script an agent was tricked into writing, which is what your approval, the statement and the browser’s policy are for. And a script that passes every rule can still change what its own page shows and where it sends a visitor. A Carapace site has no logins and holds no visitor data, which limits the harm.
 
-The rules themselves are protected. `content/` is open to agents and authors. Everything else is a protected place: the config, `plugins/`, `behaviours/`, the checks and what the site installs. A change there can be proposed, by an agent too, and it is named on the pull request so your yes is given knowing it. Switching off a preset plugin is allowed, but every check run says so out loud.
+The rules themselves are protected. `content/` is open to agents and authors, and so are files that can’t run code, such as styles and pictures. Your site’s own code and settings, and what the site installs, can be proposed by an agent too, and are named on the pull request so your yes is given knowing it. Carapace’s core, which is the checks and the build’s config, can’t be changed by a pull request while the guard is on. No setting turns a check off.
 
 ## What holds the rules
 
@@ -136,17 +136,17 @@ Three layers, and it matters which one does what.
 
 ### The checks stop a mistake. The guard is the hard stop.
 
-The first two layers run from files inside your repository, and from the change's own copy of them. So a change that edits the checks is judged by its own edited copy. That is fine for a mistake, which is what most bad changes are. It isn't enough for an agent that has been talked into getting past them.
+The first two layers run from files inside your repository. The check on a pull request runs your main branch’s copy of Carapace, so a change can’t bring its own checker. But the file that starts that check, and your host’s build, come from the change. So a change that edits those can still get round them. That is fine for a mistake, which is what most bad changes are. It isn’t enough for an agent that has been talked into getting past them.
 
 We measured this on 23 December 2026. A Claude Code session acts on GitHub as you. It could merge a pull request with one call, and GitHub recorded the merge as yours. It could also put a passing check of its own in the real one's place.
 
-The guard closes that. It runs outside your repository, reads only the list of changed paths, and GitHub is told to take the check from the guard's app and from nothing else. On 25 December 2026, with the guard's rule on, a merge from the command line was refused, a fake check of the same name didn't count, and a push straight to `main` was refused.
+The guard closes that. It runs outside your repository, decides from the list of changed paths, and GitHub is told to take the check from the guard's app and from nothing else. On 25 December 2026, with the guard's rule on, a merge from the command line was refused, a fake check of the same name didn't count, and a push straight to `main` was refused.
 
 So the claim is in two parts. Without the guard, Merge is a promise your agent keeps, backed by a rule that makes every change show up as a pull request first. With the guard, a change outside your content can't merge until you approve it.
 
 One limit sits outside both. Your host builds a preview of a change before you approve it, and that build runs the change's code. On Cloudflare it runs with a token that is allowed to deploy (measured 25 December 2026). The guard holds the merge, not the preview build. [The guard's page](/docs/guard/#what-it-cant-stop) says what you can do about it today.
 
-The line that holds without any promise is the one between content and code: content can't run code at build, in a check or in a visitor's browser. That includes an image. An SVG file can carry a script, so `check` reads every `.svg` and refuses one that holds a script, and the guard holds any change to one.
+The line that holds without any promise is the one between content and code: content can't run code at build, in a check or in a visitor's browser. That includes an image. An SVG file can carry a script, so `check` reads every `.svg` and refuses one that holds a script. The guard lets a picture through, and the rule on `main` needs that check to pass.
 
 ### Turning the rules on
 
@@ -170,12 +170,12 @@ The [easy install](/get-started/with-claude/) copies the starter through Cloudfl
 - **The check on every pull request.** Cloudflare's form drops that file when it copies.
 - **Carapace Guard**, which holds any change to code or settings until you approve it.
 
-`npx carapace harden` turns on the rule and Carapace Guard. The check is a file, `.github/workflows/check.yml`. Copy it from [the starter](https://github.com/Mike-pw/carapace-cms/blob/main/starter/.github/workflows/check.yml) into your repository, then run `npx carapace harden` once more so the rule asks for it.
+`npx carapace harden` turns on the rule and Carapace Guard. The check is a file, `.github/workflows/check.yml`. When it is missing, the first run writes it into your folder and prints the commands that put it on GitHub. Run those, then run `npx carapace harden` again to turn the rules on.
 
-The surest way is to start again. Run `npm create carapace` from [Get started](/get-started/), then ask your agent to move your pages across. About ten minutes.
+The surest way is to start again. Run `npm create carapace` from [Get started](/get-started/), then ask your agent to move your pages across.
 
 {% callout type="note" %}
-`carapace harden`, the warning in `check`, the SVG check and the statement on the pull request are in Carapace 0.1.6. The starter's own check workflow and ruleset files follow it. Behaviours are planned for v0.2.
+`carapace harden` with the guard needs Carapace 0.1.7 or later. What this page says about the check is true of 0.2.0-beta.11.
 {% /callout %}
 
 ## Who this protects, and from what
@@ -186,9 +186,9 @@ One case is worth knowing about. An agent that drives your own signed-in browser
 
 ## Agents never hold your credentials
 
-You sign in to your own accounts, in your own browser. An agent's sandbox has no logins, so anything that signs in or deploys is your click. Carapace itself has no server and never holds a token.
+You sign in to your own accounts, in your own browser. An agent's sandbox has no logins, so anything that signs in or deploys is your click. The Carapace package has no server and holds no token. The guard, if you install it, is a small server. It asks GitHub for a short-lived token for your repository each time, and stores none.
 
-The apps you approve are your host's, to deploy, and your agent's, to save its work to your repository. The guard is a third if you choose it. It can read which files a pull request changes and post its check, and it can't read or write your code. [Privacy](/privacy/) lists what it sees.
+The apps you approve are your host's, to deploy, and your agent's, to save its work to your repository. The guard is a third if you choose it. It can read which files a pull request changes and post its check, and it can’t write your code or open your files. GitHub’s list of changed files also carries the changed lines, and the guard ignores them. [Privacy](/privacy/) lists what it sees.
 
 ## Every mistake can be undone
 

@@ -17,7 +17,7 @@ What you get:
 - **One flow to start.** `npm create carapace` makes your repository on GitHub and opens Cloudflare, where three clicks put the site online at a `workers.dev` address.
 - **Free.**
 - **A preview link for every branch.** When Claude opens a pull request, Cloudflare builds that branch and posts its preview address on the pull request.
-- **Real security headers.** CSP, HSTS, `frame-ancestors`, `nosniff` and a referrer policy, sent as headers on every page.
+- **Real security headers.** HSTS, `frame-ancestors`, `nosniff` and a referrer policy, sent as headers on every page. The rest of the CSP is a `meta` tag in each page, on every host.
 
 The catch:
 
@@ -48,10 +48,10 @@ Cloudflare Web Analytics is free and sets no cookie. Carapace has it off until y
 1. In Cloudflare, open **Web Analytics** and add your site. Choose the **JS snippet**, not the automatic setup.
    If your domain is already on Cloudflare, the site is in that list already. Open the **…** menu at the end of its row, choose **Manage site**, and pick **JS Snippet installation** there.
 1. Copy the token from the snippet. It is 32 characters, and it is public.
-1. Ask your agent to set it, or add it yourself in `astro.config.mjs`:
+1. Ask your agent to set it, or add it yourself in `carapace.settings.json`:
 
-```js
-carapace({ analytics: { cloudflare: 'your-token-here' } })
+```json
+"analytics": { "cloudflare": "your-token-here" }
 ```
 
 The automatic setup doesn't work on a Carapace site. It adds a script the build never saw, and the page's policy refuses it. See [the security model](/docs/security-model/#analytics-goes-through-the-build-too). This needs version 0.1.2 of the package.
@@ -85,29 +85,29 @@ The catch:
 
 - Free only for public repositories. A private one needs a paid GitHub plan.
 - No preview per change, unless you add extra GitHub Actions work.
-- The CSP can only be a `meta` tag in each page. There is no HSTS and no `frame-ancestors`, because GitHub Pages doesn't let you set headers.
+- There is no HSTS and no `frame-ancestors`, because GitHub Pages doesn’t let you set headers. The CSP for scripts still works, since it is a `meta` tag in each page.
 
 To start without Cloudflare, follow the [manual install](/get-started/manual/). It makes the site as a folder, and you set up hosting as a separate step.
 
 ## Other hosts
 
-Netlify and Vercel give you preview links and headers, like Cloudflare, at the cost of one more account each. S3 or any web server works for the plain files, with the same limits as GitHub Pages.
+Netlify and Vercel give you preview links, like Cloudflare, at the cost of one more account each. Netlify reads the headers and redirects the build writes. Vercel doesn’t, so there you set both yourself in `vercel.json`. S3 or any web server works for the plain files, with the same limits as GitHub Pages.
 
 {% callout type="note" %}
-Planned for v0.2. The headers plugin writes the right file for each host (`_headers` and `_redirects` for Cloudflare and Netlify, `vercel.json` for Vercel), and a guide covers adding a custom domain on Cloudflare. Today the starter ships its own `_headers` file.
+The build writes `_headers`, and `_redirects` when you have redirects. Cloudflare and Netlify read both. A file for Vercel, and a guide to adding a custom domain on Cloudflare, are planned.
 {% /callout %}
 
 ## A page for missing addresses
 
-Write `content/404.mdoc` like any other page. The build puts it at `404.html`, the file a static host sends when an address has no page.
+A new site already has this page, in `src/pages/404.astro`. To write it as content, add `content/404.mdoc` like any other page and delete `src/pages/404.astro`. The build puts it at `404.html`, the file a static host sends when an address has no page.
 
-- **Cloudflare Workers.** Set `"not_found_handling": "404-page"` under `assets` in `wrangler.jsonc`. Without it, a missing address gets an empty 404.
+- **Cloudflare Workers.** A new site has `"not_found_handling": "404-page"` under `assets` in `wrangler.jsonc` already. Without it, a missing address gets an empty 404.
 - **GitHub Pages.** Nothing to set. It serves `404.html` on its own.
 
 Give the page `noindex: true` in its metadata, so search engines leave it out.
 
 ## Static by default
 
-Every page is built ahead of time, and there is no server answering requests. A page can opt into server rendering when something is truly dynamic, such as a form handler, by setting `prerender = false`. That needs a host that runs code, and `check` will list every page that isn't static, so it is always a visible choice.
+Every page is built ahead of time, and there is no server answering requests. A page can opt into server rendering when something is truly dynamic, such as a form handler, by setting `prerender = false`. That needs a host that runs code.
 
-Forms, uploads and scheduled publishing need a server or a secret, so they are add-ons, not part of the core.
+Forms are built in and post to a form service you choose. Uploads and scheduled publishing need a server, so they aren’t part of the core.
