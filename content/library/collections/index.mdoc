@@ -1,0 +1,67 @@
+---
+title: collections
+description: A Carapace collection is many pages of one kind, such as posts, recipes or events. Each is one file, with the same fields, held by the check.
+sectionLinks: true
+---
+
+# collections
+
+When a site has many of one kind of thing, such as posts, recipes, events or people, it is a collection. Each entry is one file in a folder, every entry has the same fields, and the check holds each one to them.
+
+## The three parts
+
+1. **The fields**, named once in `carapace.settings.json`.
+1. **One file for each entry**, in the collection’s folder in `content/`.
+1. **A page that shows them**, with the [collection](/library/collection/) block.
+
+## The fields
+
+```json
+{
+  "collections": {
+    "recipes": {
+      "pages": true,
+      "fields": {
+        "serves": { "type": "number", "required": true },
+        "minutes": { "type": "number", "label": "Takes (minutes)" },
+        "kind": { "type": "string", "values": ["hot", "cold"] }
+      }
+    }
+  }
+}
+```
+
+`"pages": true` gives each entry a page of its own. Without it, entries only show in a list.
+
+## An entry
+
+`content/recipes/hot-toddy.mdoc`, which becomes the page `/recipes/hot-toddy/`.
+
+```markdoc
+---
+title: Hot toddy
+description: Whisky, honey and lemon in hot water, for a cold night.
+serves: 1
+minutes: 5
+kind: hot
+---
+
+# Hot toddy
+
+Warm the glass first.
+```
+
+An entry is a page, so it takes a [shape](/library/shape/) and any block.
+
+## Showing them
+
+The [collection](/library/collection/) block lists the entries on any page, sorted, filtered or cut to the newest few. Its page has every option.
+
+## What the check holds
+
+- A required field that is missing, with the file and the line.
+- A value that is not one the field takes, such as `kind: warm`.
+
+## When not to
+
+Three cards that won’t grow are a [grid](/library/grid/) of [card](/library/card/) blocks, written in the page.

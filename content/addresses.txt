@@ -59,6 +59,7 @@
 /library/checkbox-field/
 /library/choice-field/
 /library/collection/
+/library/collections/
 /library/date-field/
 /library/details/
 /library/email-field/
@@ -66,6 +67,7 @@
 /library/entries/
 /library/figure/
 /library/form/
+/library/frame/
 /library/gallery/
 /library/grid/
 /library/hero/
@@ -85,6 +87,7 @@
 /library/plans/
 /library/quote/
 /library/section/
+/library/shape/
 /library/stack/
 /library/stat/
 /library/stats/

@@ -356,6 +356,205 @@ A font is a file in the site’s own folder, never a link to another site. Two f
 - **Text that can’t be read.** Text and what it sits on must reach 4.5 to 1, in light and in dark. The check names the pair.
 - **A name that is a typo**, such as \`--acent\`. That line would change nothing.
 `,
+  frame: `---
+title: frame
+description: The frame around every page of a Carapace site. The header, the menu, the footer and a notice, most of it set in one small file.
+sectionLinks: true
+---
+
+# frame
+
+The frame is what every page sits in: the header with the site’s name and menu, and the footer. A site has one, and Carapace draws it.
+
+## What is set with no code
+
+Most of the frame is a few lines in \`content/site.json\`.
+
+\`\`\`json
+{
+  "name": "Mill Lane Cycles",
+  "nav": [
+    { "label": "Repairs", "href": "/repairs/" },
+    { "label": "Prices", "href": "/prices/" }
+  ],
+  "action": { "label": "Book a day", "href": "/book/" },
+  "notice": "Closed 24 December to 2 January."
+}
+\`\`\`
+
+{% table %}
+- Line
+- What it sets
+---
+- \`name\`
+- The site’s name, in the header and in search results.
+---
+- \`nav\`
+- The menu. Past three links it folds behind a button on a phone.
+---
+- \`action\`
+- One button at the end of the header.
+---
+- \`notice\`
+- One line across the top of every page. Take it out when it is over.
+---
+- \`colourSwitch\`
+- A switch between light and dark, for the visitor to pick.
+{% /table %}
+
+## What Carapace does by itself
+
+- A page inside a folder shows the way back up.
+- The menu marks the page a visitor is on.
+- A link at the very top skips to the page’s content, for a keyboard.
+
+## A logo, or a footer of the site’s own
+
+These go in the site’s layout, \`src/layouts/Site.astro\`, which fills named places in Carapace’s frame: the head, the brand, the end of the header, and the footer. It is the site’s code, so a change to it waits for the owner’s approval.
+
+A logo saved as \`src/assets/logo.svg\` is also drawn on the picture a shared link shows.
+
+## Colours and fonts
+
+Not here. The frame reads the [theme](/library/theme/) like every block does.
+`,
+  shape: `---
+title: shape
+description: The three shapes a Carapace page can take. A plain page, a landing page as wide as the header, an article with its sections listed, and docs with a menu.
+sectionLinks: true
+---
+
+# shape
+
+A page’s shape is how wide it is and what sits beside it. It is one line in the page’s metadata, and a page with no line is a plain column of text.
+
+## The shapes
+
+{% table %}
+- Shape
+- What the page gets
+- For
+---
+- None
+- One column, at the width that reads well.
+- A contact page, a privacy page, most pages.
+---
+- \`landing\`
+- The page is as wide as the header, so blocks can run in columns and bands.
+- A home page, a pricing page.
+---
+- \`article\`
+- A list of the page’s sections beside it, and a link on each heading.
+- A long post or a guide.
+---
+- \`docs\`
+- That list, and a menu of the pages in the same folder.
+- A set of pages read in order. This page has it.
+{% /table %}
+
+## How it is written
+
+\`\`\`markdoc
+---
+title: Prices
+description: What a repair costs, from a puncture to a full service.
+shape: landing
+---
+\`\`\`
+
+## The rest of a page’s metadata
+
+{% table %}
+- Line
+- What it does
+---
+- \`title\` \\*
+- The page’s name, in the browser’s tab and in search results.
+---
+- \`description\` \\*
+- The line under it in a search result, and on a shared link.
+---
+- \`order\`
+- Where the page comes in a \`docs\` menu.
+---
+- \`sectionLinks\`
+- A link on each heading, on a page of any shape.
+{% /table %}
+
+\\* Required.
+
+## Many pages of one kind
+
+A blog post, a recipe or an event is a page like any other, with fields of its own. That is a [collection](/library/collections/).
+`,
+  collections: `---
+title: collections
+description: A Carapace collection is many pages of one kind, such as posts, recipes or events. Each is one file, with the same fields, held by the check.
+sectionLinks: true
+---
+
+# collections
+
+When a site has many of one kind of thing, such as posts, recipes, events or people, it is a collection. Each entry is one file in a folder, every entry has the same fields, and the check holds each one to them.
+
+## The three parts
+
+1. **The fields**, named once in \`carapace.settings.json\`.
+2. **One file for each entry**, in the collection’s folder in \`content/\`.
+3. **A page that shows them**, with the [collection](/library/collection/) block.
+
+## The fields
+
+\`\`\`json
+{
+  "collections": {
+    "recipes": {
+      "pages": true,
+      "fields": {
+        "serves": { "type": "number", "required": true },
+        "minutes": { "type": "number", "label": "Takes (minutes)" },
+        "kind": { "type": "string", "values": ["hot", "cold"] }
+      }
+    }
+  }
+}
+\`\`\`
+
+\`"pages": true\` gives each entry a page of its own. Without it, entries only show in a list.
+
+## An entry
+
+\`content/recipes/hot-toddy.mdoc\`, which becomes the page \`/recipes/hot-toddy/\`.
+
+\`\`\`markdoc
+---
+title: Hot toddy
+description: Whisky, honey and lemon in hot water, for a cold night.
+serves: 1
+minutes: 5
+kind: hot
+---
+
+# Hot toddy
+
+Warm the glass first.
+\`\`\`
+
+An entry is a page, so it takes a [shape](/library/shape/) and any block.
+
+## Showing them
+
+The [collection](/library/collection/) block lists the entries on any page, sorted, filtered or cut to the newest few. Its page has every option.
+
+## What the check holds
+
+- A required field that is missing, with the file and the line.
+- A value that is not one the field takes, such as \`kind: warm\`.
+
+## When not to
+
+Three cards that won’t grow are a [grid](/library/grid/) of [card](/library/card/) blocks, written in the page.
+`,
   animation: `---
 title: animation
 description: What moves on a Carapace site with nothing written, how to make it faster, slower or still, and the four rules for animation of a site's own.
@@ -472,15 +671,16 @@ A site can have a script of its own for what is not here. It is the site’s cod
 // The groups, and the blocks in each, from the most used to the least. The words are the ones other
 // libraries use, so nobody has to learn ours. A block the registry gains shows under "More" until it is placed.
 const placed = {
+  // From the widest to the narrowest: what the whole site has, then what a page has, then the blocks a page is made of.
+  Site: ['theme', 'frame', 'animation', 'behaviours'],
+  Page: ['shape', 'collections'],
   Layout: ['hero', 'section', 'grid', 'stack', 'aside'],
   Input: ['button', 'form', 'input', 'calc', 'output'],
   Text: ['markdown', 'card', 'callout', 'details', 'tab', 'steps', 'badge', 'icon'],
   Media: ['image', 'figure', 'gallery', 'carousel', 'embed', 'logos'],
   Data: ['table', 'stat', 'plan', 'timeline', 'collection', 'business'],
   Social: ['person', 'quote'],
-  // Not blocks: what the whole site has. Each is a page written above.
-  Site: ['theme', 'animation', 'behaviours'],
-};
+  };
 const known = (names) => names.filter((name) => Object.hasOwn(registry, name) || Object.hasOwn(byHand, name) || name.endsWith('-field'));
 const unplaced = Object.keys(registry).filter((name) => !Object.values(placed).flat().includes(name)).sort();
 // What is only ever part of another block sits inside it: the kinds of field in the form.
@@ -685,6 +885,9 @@ const short = (text) => `${text.match(/^[^.:]+/)[0].trim()}.`;
 const shorter = {
   theme: 'Colours, fonts, corners and space, set once.',
   animation: 'What moves, and how fast.',
+  frame: 'The header, the menu and the footer.',
+  shape: 'How wide a page is, and what sits beside it.',
+  collections: 'Many pages of one kind, such as posts.',
   behaviours: 'What a visitor can do, with no script.',
   gallery: 'Pictures in a grid, cropped to one shape.',
   business: 'The business’s address, phone and hours.',
@@ -697,13 +900,15 @@ const blurb = (name) => shorter[name] ?? short(registry[name]?.description ?? (n
 /** The front page: every block under its group, most used first. */
 const index = page(`---
 title: Library
-description: Every block a Carapace site is built from, each drawn with its Markdoc and its options.
+description: What a Carapace site is made of, from its theme down to each block, drawn with its Markdoc and its options.
 sectionLinks: true
 ---
 
 # Library
 
-A Carapace page is Markdown plus blocks. These ${Object.keys(registry).length} come with it and cover most of what a site needs. Each has a page that draws it, with its Markdoc and its options. A site can add blocks of its own, and a [plugin](/docs/plugins/) can bring more.
+A site has a theme. A page has a shape. And a page is Markdown plus blocks, each with its options and its behaviours. This library goes in that order, from the whole site down to one block.
+
+${Object.keys(registry).length} blocks come with Carapace and cover most of what a site needs. Each has a page that draws it, with its Markdoc and its options. A site can add blocks of its own, and a [plugin](/docs/plugins/) can bring more.
 
 ${groups
   .map(
