@@ -8,9 +8,48 @@ sectionLinks: true
 
 A site moves a little with nothing written. All of it runs at the theme’s speed, and none of it runs for a visitor who has asked their device for less motion.
 
-## What moves
+## Every animation
 
-Put the pointer over each, or open it.
+{% table %}
+- Animation
+- What it does
+- Blocks
+- How
+---
+- [Under the pointer](#under-the-pointer)
+- Links, buttons and cards fade their colour. The main button and a card that is a link lift a little.
+- [button](/library/button/), [card](/library/card/)
+- Comes with the block
+---
+- [Fade open](#fade-open)
+- What is under the line fades in when it is opened.
+- [details](/library/details/)
+- Comes with the block
+---
+- [Glide](#glide)
+- The row glides from one item to the next.
+- [carousel](/library/carousel/)
+- Comes with the block
+---
+- [Page to page](#page-to-page)
+- One page fades into the next, on a link to another page of the site.
+- Every page
+- Comes with the site
+---
+- [Fade in on scroll](#fade-in-on-scroll)
+- The block fades in when it is scrolled to.
+- [section](/library/section/), [grid](/library/grid/), [figure](/library/figure/)
+- `reveal`
+---
+- [Count up](#count-up)
+- A figure runs up to its value when it is scrolled to.
+- [stat](/library/stat/)
+- `count`
+{% /table %}
+
+## Under the pointer
+
+Links, buttons and cards fade their colour. The main button and a card that is a link lift a little. It comes with [button](/library/button/), [card](/library/card/).
 
 {% section %}
 {% stack direction="row" gap="sm" %}
@@ -21,28 +60,96 @@ Put the pointer over each, or open it.
 
 {% grid columns=2 %}
 {% card href="/library/card/" %}
-### A card that is a link
-
-It lifts under the pointer.
+**A card that is a link.** It lifts.
 {% /card %}
 
 {% card %}
-### A card that is not
-
-It stays where it is.
+**A card that is not.** It stays where it is.
 {% /card %}
 {% /grid %}
+{% /section %}
 
-{% details summary="A details fades open" %}
-Like this.
+```markdoc {% process=false %}
+{% stack direction="row" gap="sm" %}
+{% button href="/library/button/" label="The main button lifts" /%}
+
+{% button href="/library/button/" label="A plain one fades" tone="plain" /%}
+{% /stack %}
+
+{% grid columns=2 %}
+{% card href="/library/card/" %}
+**A card that is a link.** It lifts.
+{% /card %}
+
+{% card %}
+**A card that is not.** It stays where it is.
+{% /card %}
+{% /grid %}
+```
+
+## Fade open
+
+What is under the line fades in when it is opened. It comes with [details](/library/details/).
+
+{% section %}
+{% details summary="Can I change my booking?" %}
+Yes, up to a day before.
 {% /details %}
 {% /section %}
 
-One page also fades into the next, and a [carousel](/library/carousel/) glides between its items.
+```markdoc {% process=false %}
+{% details summary="Can I change my booking?" %}
+Yes, up to a day before.
+{% /details %}
+```
 
-## On scroll
+## Glide
 
-Two more are options on a block, for when animation is asked for. Both are on the [behaviours](/library/behaviours/) page: `reveal` fades a block in as it is scrolled to, and `count` runs a figure up to its value.
+The row glides from one item to the next. It comes with [carousel](/library/carousel/). Its page has it live.
+
+## Page to page
+
+One page fades into the next, on a link to another page of the site.
+
+## Fade in on scroll
+
+The block fades in when it is scrolled to. Set `reveal` on any of [section](/library/section/), [grid](/library/grid/), [figure](/library/figure/). It is decoration, so it is left out unless animation is asked for.
+
+```markdoc {% process=false %}
+{% grid columns=2 reveal=true %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+```
+
+## Count up
+
+A figure runs up to its value when it is scrolled to. Set `count` on a [stat](/library/stat/).
+
+{% section %}
+{% grid columns=3 %}
+{% stat value="1,200" label="bikes repaired a year" count=true /%}
+
+{% stat value="38" label="years on Mill Lane" count=true /%}
+
+{% stat value="4.9" label="out of 5 from our customers" count=true /%}
+{% /grid %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% grid columns=3 %}
+{% stat value="1,200" label="bikes repaired a year" count=true /%}
+
+{% stat value="38" label="years on Mill Lane" count=true /%}
+
+{% stat value="4.9" label="out of 5 from our customers" count=true /%}
+{% /grid %}
+```
 
 ## Faster, slower or still
 

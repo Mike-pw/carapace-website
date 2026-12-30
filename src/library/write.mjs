@@ -204,18 +204,36 @@ const behaviours = [
   { title: 'Show while true', what: 'The block shows only while a formula is true.', option: 'visible', shownWith: 'Sums' },
   { title: 'Close', what: 'A button that closes a notice. It stays closed for that visitor until its words change.', option: 'close', example: `{% callout type="note" close=true %}\nWe are closed on public holidays.\n{% /callout %}` },
   { title: 'Open large', what: 'A picture opens over the page when it is pressed.', option: 'lightbox', seeBlock: 'gallery' },
+  { title: 'Send', what: 'A form sends what was typed, and says so on the page.', blocks: ['form'], seeBlock: 'form' },
+].map((behaviour) => ({ ...behaviour, blocks: behaviour.blocks ?? takes(behaviour.option) }));
+/**
+ * The animations: what moves. A behaviour is something a visitor does, and an animation is how
+ * something looks while it happens. Each comes with a block or is an option on one, like a behaviour.
+ */
+const animations = [
   {
-    title: 'Count up',
-    what: 'A figure runs up to its value when it is scrolled to.',
-    option: 'count',
-    example: `{% grid columns=3 %}
-{% stat value="1,200" label="bikes repaired a year" count=true /%}
+    title: 'Under the pointer',
+    what: 'Links, buttons and cards fade their colour. The main button and a card that is a link lift a little.',
+    blocks: ['button', 'card'],
+    example: `{% stack direction="row" gap="sm" %}
+{% button href="/library/button/" label="The main button lifts" /%}
 
-{% stat value="38" label="years on Mill Lane" count=true /%}
+{% button href="/library/button/" label="A plain one fades" tone="plain" /%}
+{% /stack %}
 
-{% stat value="4.9" label="out of 5 from our customers" count=true /%}
+{% grid columns=2 %}
+{% card href="/library/card/" %}
+**A card that is a link.** It lifts.
+{% /card %}
+
+{% card %}
+**A card that is not.** It stays where it is.
+{% /card %}
 {% /grid %}`,
   },
+  { title: 'Fade open', what: 'What is under the line fades in when it is opened.', blocks: ['details'], example: registry.details.example },
+  { title: 'Glide', what: 'The row glides from one item to the next.', blocks: ['carousel'], seeBlock: 'carousel' },
+  { title: 'Page to page', what: 'One page fades into the next, on a link to another page of the site.', blocks: [] },
   {
     title: 'Fade in on scroll',
     what: 'The block fades in when it is scrolled to.',
@@ -230,28 +248,58 @@ const behaviours = [
 {% /card %}
 {% /grid %}`,
   },
-  { title: 'Send', what: 'A form sends what was typed, and says so on the page.', blocks: ['form'], seeBlock: 'form' },
-].map((behaviour) => ({ ...behaviour, blocks: behaviour.blocks ?? takes(behaviour.option) }));
+  {
+    title: 'Count up',
+    what: 'A figure runs up to its value when it is scrolled to.',
+    option: 'count',
+    example: `{% grid columns=3 %}
+{% stat value="1,200" label="bikes repaired a year" count=true /%}
+
+{% stat value="38" label="years on Mill Lane" count=true /%}
+
+{% stat value="4.9" label="out of 5 from our customers" count=true /%}
+{% /grid %}`,
+  },
+].map((animation) => ({ ...animation, blocks: animation.blocks ?? takes(animation.option) }));
 const linked = (names) => names.map((name) => `[${name}](/library/${name}/)`).join(', ');
 const anchor = (title) => title.toLowerCase().replaceAll(' ', '-');
-/** The behaviours of one block, as a section of its page. Nothing for a block that has none. */
-const behavioursOf = (name) => {
-  const own = behaviours.filter(({ blocks }) => blocks.includes(name));
+/** The behaviours or the animations of one block, as a section of its page. Nothing for a block that has none. */
+const sectionOf = (name, every, { heading, column, page: where, lead }) => {
+  const own = every.filter(({ blocks }) => blocks.includes(name));
   if (own.length === 0) return '';
-  return `## Behaviours
+  return `## ${heading}
 
-What a visitor can do with this block. The [behaviours](/library/behaviours/) page has every one, and the blocks that take it.
+${lead} The [${where}](/library/${where}/) page has every one, and the blocks that take it.
 
 {% table %}
-- Behaviour
+- ${column}
 - What it does
 - How
 ---
-${own.map(({ title, what, option }) => [`- [${title}](/library/behaviours/#${anchor(title)})`, `- ${what}`, `- ${option ? `Set ${code(option)}` : 'Comes with the block'}`].join('\n')).join('\n---\n')}
+${own.map(({ title, what, option }) => [`- [${title}](/library/${where}/#${anchor(title)})`, `- ${what}`, `- ${option ? `Set ${code(option)}` : 'Comes with the block'}`].join('\n')).join('\n---\n')}
 {% /table %}
 
 `;
 };
+const behavioursOf = (name) => sectionOf(name, behaviours, { heading: 'Behaviours', column: 'Behaviour', page: 'behaviours', lead: 'What a visitor can do with this block.' });
+const animationsOf = (name) => sectionOf(name, animations, { heading: 'Animation', column: 'Animation', page: 'animation', lead: 'What moves on this block.' });
+/** Every behaviour or animation: one table, then each under its own heading, drawn where it can be. */
+const everyOne = (every, column) => `{% table %}
+- ${column}
+- What it does
+- Blocks
+- How
+---
+${every.map(({ title, what, blocks, option }) => [`- [${title}](#${anchor(title)})`, `- ${what}`, `- ${blocks.length > 0 ? linked(blocks) : 'Every page'}`, `- ${option ? code(option) : blocks.length > 0 ? 'Comes with the block' : 'Comes with the site'}`].join('\n')).join('\n---\n')}
+{% /table %}
+
+${every
+  .map(
+    ({ title, what, blocks, option, example, written, shownWith, seeBlock }) => `## ${title}
+
+${what}${option ? ` Set ${code(option)} on ${blocks.length === 1 ? 'a' : 'any of'} ${linked(blocks)}.` : blocks.length > 0 ? ` It comes with ${linked(blocks)}.` : ''}${shownWith ? ` It is in the example under [${shownWith}](#${anchor(shownWith)}).` : ''}${seeBlock ? ` Its page has it live.` : ''}${written ? ' It is decoration, so it is left out unless animation is asked for.' : ''}${example ? `\n\n${both(example)}` : ''}${written ? `\n\n${fence(written)}` : ''}`,
+  )
+  .join('\n\n')}`;
 
 // What a site has that is no block: its look, what moves, and what a visitor can do. The package's guides for agents hold the same facts.
 Object.assign(byHand, {
@@ -621,41 +669,9 @@ sectionLinks: true
 
 A site moves a little with nothing written. All of it runs at the theme’s speed, and none of it runs for a visitor who has asked their device for less motion.
 
-## What moves
+## Every animation
 
-Put the pointer over each, or open it.
-
-{% section %}
-{% stack direction="row" gap="sm" %}
-{% button href="/library/button/" label="The main button lifts" /%}
-
-{% button href="/library/button/" label="A plain one fades" tone="plain" /%}
-{% /stack %}
-
-{% grid columns=2 %}
-{% card href="/library/card/" %}
-### A card that is a link
-
-It lifts under the pointer.
-{% /card %}
-
-{% card %}
-### A card that is not
-
-It stays where it is.
-{% /card %}
-{% /grid %}
-
-{% details summary="A details fades open" %}
-Like this.
-{% /details %}
-{% /section %}
-
-One page also fades into the next, and a [carousel](/library/carousel/) glides between its items.
-
-## On scroll
-
-Two more are options on a block, for when animation is asked for. Both are on the [behaviours](/library/behaviours/) page: \`reveal\` fades a block in as it is scrolled to, and \`count\` runs a figure up to its value.
+${everyOne(animations, 'Animation')}
 
 ## Faster, slower or still
 
@@ -701,22 +717,7 @@ A behaviour is one thing a visitor can do: step through a row, search a list, op
 
 ## Every behaviour
 
-{% table %}
-- Behaviour
-- What it does
-- Blocks
-- How
----
-${behaviours.map(({ title, what, blocks, option }) => [`- [${title}](#${anchor(title)})`, `- ${what}`, `- ${linked(blocks)}`, `- ${option ? code(option) : 'Comes with the block'}`].join('\n')).join('\n---\n')}
-{% /table %}
-
-${behaviours
-  .map(
-    ({ title, what, blocks, option, example, written, shownWith, seeBlock }) => `## ${title}
-
-${what} ${option ? `Set ${code(option)} on ${blocks.length === 1 ? 'a' : 'any of'} ${linked(blocks)}.` : `It comes with ${linked(blocks)}.`}${shownWith ? ` It is in the example under [${shownWith}](#${anchor(shownWith)}).` : ''}${seeBlock ? ` Its page has it live.` : ''}${written ? ' It is decoration, so it is left out unless animation is asked for.' : ''}${example ? `\n\n${both(example)}` : ''}${written ? `\n\n${fence(written)}` : ''}`,
-  )
-  .join('\n\n')}
+${everyOne(behaviours, 'Behaviour')}
 
 ## Something else
 
@@ -726,17 +727,15 @@ A site can have a script of its own for what is not here. It is the site’s cod
 
 // The groups, and the blocks in each, from the most used to the least. The words are the ones other
 // libraries use, so nobody has to learn ours. A block the registry gains shows under "More" until it is placed.
+// The blocks' groups, and the blocks in each, from the most used to the least.
 const placed = {
-  // From the widest to the narrowest: what the whole site has, then what a page has, then the blocks a page is made of.
-  Site: ['theme', 'frame', 'animation', 'behaviours'],
-  Page: ['shape', 'collections'],
   Layout: ['hero', 'section', 'grid', 'stack', 'aside'],
   Input: ['button', 'form', 'input', 'calc', 'output'],
   Text: ['markdown', 'card', 'callout', 'details', 'tab', 'steps', 'badge', 'icon'],
   Media: ['image', 'figure', 'gallery', 'carousel', 'embed', 'logos'],
   Data: ['table', 'stat', 'plan', 'timeline', 'collection', 'business'],
   Social: ['person', 'quote'],
-  };
+};
 const known = (names) => names.filter((name) => Object.hasOwn(registry, name) || Object.hasOwn(byHand, name) || name.endsWith('-field'));
 const unplaced = Object.keys(registry).filter((name) => !Object.values(placed).flat().includes(name)).sort();
 // What is only ever part of another block sits inside it: the kinds of field in the form.
@@ -747,7 +746,20 @@ const groups = [
   ...Object.entries(placed).map(([title, names]) => ({ title, names: known(names).filter((name) => !parts.includes(name)), ...(names.some((name) => inside[name]) ? { inside: Object.fromEntries(names.filter((name) => inside[name]).map((name) => [name, inside[name]])) } : {}) })),
   ...(unplaced.length > 0 ? [{ title: 'More', names: unplaced }] : []),
 ];
-const list = `${JSON.stringify({ groups }, null, 2)}\n`;
+/**
+ * The types, each a part of the side list that opens and shuts (Mike, 2026-12-29: one for each
+ * type, "rather than having one huge list with things all over the place"). From the widest to the
+ * narrowest: the whole site, a page, the blocks a page is made of, then what a block can do and how it moves.
+ * `names` are pages. `links` are the sections of one page, `page`.
+ */
+const types = [
+  { title: 'Global', about: 'Set once, for the whole site.', names: ['theme', 'frame'] },
+  { title: 'Page', about: 'What kind of page it is.', names: ['shape', 'collections'] },
+  { title: 'Blocks', about: 'What goes on a page.', groups },
+  { title: 'Behaviours', about: 'What a visitor can do with a block.', page: 'behaviours', links: behaviours.map(({ title, what }) => ({ text: title, what, href: `/library/behaviours/#${anchor(title)}` })) },
+  { title: 'Animation', about: 'What moves, and how fast.', page: 'animation', links: animations.map(({ title, what }) => ({ text: title, what, href: `/library/animation/#${anchor(title)}` })) },
+];
+const list = `${JSON.stringify({ types: types.map(({ about, links, ...type }) => ({ ...type, ...(links ? { links: links.map(({ text, href }) => ({ text, href })) } : {}) })) }, null, 2)}\n`;
 /** A picture an example names is a copy of the one with that name beside this script, or of the workshop. */
 const picture = (file) => {
   const own = fileURLToPath(new URL(`./${file}`, import.meta.url));
@@ -910,7 +922,7 @@ sectionLinks: true
 
 ${block.description} ${block.useWhen}
 
-${[Object.keys(block.attributes).length > 0 ? '[Options](#options)' : '', behavioursOf(name) ? '[Behaviours](#behaviours)' : ''].filter(Boolean).join(' · ')}
+${[Object.keys(block.attributes).length > 0 ? '[Options](#options)' : '', behavioursOf(name) ? '[Behaviours](#behaviours)' : '', animationsOf(name) ? '[Animation](#animation)' : ''].filter(Boolean).join(' · ')}
 
 ## Example
 
@@ -920,7 +932,7 @@ ${together[name] ? `## ${togetherTitle[name] ?? 'Together'}\n\n${drawn(name, tog
 
 ${table(block)}
 
-${behavioursOf(name)}${name === 'icon' ? `## Every icon\n\nThe name under each one is what goes in \`name\`.\n\n{% icons /%}\n` : ''}${options
+${behavioursOf(name)}${animationsOf(name)}${name === 'icon' ? `## Every icon\n\nThe name under each one is what goes in \`name\`.\n\n{% icons /%}\n` : ''}${options
   .map(
     ([attribute, { description, values, default: usual }]) => `
 ## ${attribute}
@@ -962,21 +974,26 @@ sectionLinks: true
 
 # Library
 
-A site has a theme. A page has a shape. And a page is Markdown plus blocks, each with its options and its behaviours. This library goes in that order, from the whole site down to one block.
+A site has a theme. A page has a shape. And a page is Markdown plus blocks, each with its options, its behaviours and its animation. This library goes in that order.
 
 ${Object.keys(registry).length} blocks come with Carapace and cover most of what a site needs. Each has a page that draws it, with its Markdoc and its options. A site can add blocks of its own, and a [plugin](/docs/plugins/) can bring more.
 
-${groups
-  .map(
-    ({ title, names }) => `## ${title}
-
-{% grid columns=3 %}
-${names.map((name) => `{% card href="${address(name)}" %}\n### ${name}\n\n${blurb(name)}\n{% /card %}`).join('\n\n')}
-{% /grid %}${names
-      .filter((name) => inside[name])
-      .map((name) => `\n\n${name === 'form' ? 'The kinds of field a form takes' : `Inside ${name}`}: ${inside[name].map((part) => `[${part.replace(/-field$/, '').replaceAll('-', ' ')}](${address(part)})`).join(', ')}.`)
-      .join('')}`,
-  )
+${types
+  .map(({ title, about, names, groups: inType, links, page: where }) => {
+    const cards = (items) => `{% grid columns=3 %}\n${items.join('\n\n')}\n{% /grid %}`;
+    const pageCard = (name, level) => `{% card href="${address(name)}" %}\n${'#'.repeat(level)} ${name}\n\n${blurb(name)}\n{% /card %}`;
+    if (names) return `## ${title}\n\n${about}\n\n${cards(names.map((name) => pageCard(name, 3)))}`;
+    if (links) return `## ${title}\n\n${about} [All on one page](${address(where)}).\n\n${cards(links.map(({ text, what, href }) => `{% card href="${href}" %}\n### ${text}\n\n${short(what)}\n{% /card %}`))}`;
+    return `## ${title}\n\n${about}\n\n${inType
+      .map(
+        (group) =>
+          `### ${group.title}\n\n${cards(group.names.map((name) => pageCard(name, 4)))}${group.names
+            .filter((name) => inside[name])
+            .map((name) => `\n\n${name === 'form' ? 'The kinds of field a form takes' : `Inside ${name}`}: ${inside[name].map((part) => `[${part.replace(/-field$/, '').replaceAll('-', ' ')}](${address(part)})`).join(', ')}.`)
+            .join('')}`,
+      )
+      .join('\n\n')}`;
+  })
   .join('\n\n')}
 `);
 

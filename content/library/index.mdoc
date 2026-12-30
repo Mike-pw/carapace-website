@@ -6,11 +6,13 @@ sectionLinks: true
 
 # Library
 
-A site has a theme. A page has a shape. And a page is Markdown plus blocks, each with its options and its behaviours. This library goes in that order, from the whole site down to one block.
+A site has a theme. A page has a shape. And a page is Markdown plus blocks, each with its options, its behaviours and its animation. This library goes in that order.
 
 30 blocks come with Carapace and cover most of what a site needs. Each has a page that draws it, with its Markdoc and its options. A site can add blocks of its own, and a [plugin](/docs/plugins/) can bring more.
 
-## Site
+## Global
+
+Set once, for the whole site.
 
 {% grid columns=3 %}
 {% card href="/library/theme/" %}
@@ -24,21 +26,11 @@ Colours, fonts, corners and space, set once.
 
 The header, the menu and the footer.
 {% /card %}
-
-{% card href="/library/animation/" %}
-### animation
-
-What moves, and how fast.
-{% /card %}
-
-{% card href="/library/behaviours/" %}
-### behaviours
-
-What a visitor can do, with no script.
-{% /card %}
 {% /grid %}
 
 ## Page
+
+What kind of page it is.
 
 {% grid columns=3 %}
 {% card href="/library/shape/" %}
@@ -54,69 +46,73 @@ Many pages of one kind, such as posts.
 {% /card %}
 {% /grid %}
 
-## Layout
+## Blocks
+
+What goes on a page.
+
+### Layout
 
 {% grid columns=3 %}
 {% card href="/library/hero/" %}
-### hero
+#### hero
 
 The opening of a page.
 {% /card %}
 
 {% card href="/library/section/" %}
-### section
+#### section
 
 A full-width band of the page.
 {% /card %}
 
 {% card href="/library/grid/" %}
-### grid
+#### grid
 
 Columns of equal or spanned items.
 {% /card %}
 
 {% card href="/library/stack/" %}
-### stack
+#### stack
 
 Items in a row or column, with even spacing.
 {% /card %}
 
 {% card href="/library/aside/" %}
-### aside
+#### aside
 
 A quiet side remark, set apart from the main text with no colour.
 {% /card %}
 {% /grid %}
 
-## Input
+### Input
 
 {% grid columns=3 %}
 {% card href="/library/button/" %}
-### button
+#### button
 
 A link drawn as a button.
 {% /card %}
 
 {% card href="/library/form/" %}
-### form
+#### form
 
 A form a visitor fills in and sends.
 {% /card %}
 
 {% card href="/library/input/" %}
-### input
+#### input
 
 A number, a slider, a tick box or a choice the visitor sets, for the page’s sums.
 {% /card %}
 
 {% card href="/library/calc/" %}
-### calc
+#### calc
 
 A value worked out by a formula.
 {% /card %}
 
 {% card href="/library/output/" %}
-### output
+#### output
 
 A value shown in a sentence.
 {% /card %}
@@ -124,150 +120,252 @@ A value shown in a sentence.
 
 The kinds of field a form takes: [text](/library/text-field/), [email](/library/email-field/), [phone](/library/phone-field/), [number](/library/number-field/), [date](/library/date-field/), [long text](/library/long-text-field/), [choice](/library/choice-field/), [checkbox](/library/checkbox-field/).
 
-## Text
+### Text
 
 {% grid columns=3 %}
 {% card href="/library/markdown/" %}
-### markdown
+#### markdown
 
 What a page holds with no block at all.
 {% /card %}
 
 {% card href="/library/card/" %}
-### card
+#### card
 
 A bordered box for one idea.
 {% /card %}
 
 {% card href="/library/callout/" %}
-### callout
+#### callout
 
 A note, tip, warning or error in a coloured box.
 {% /card %}
 
 {% card href="/library/details/" %}
-### details
+#### details
 
 Text that opens when the reader clicks its summary.
 {% /card %}
 
 {% card href="/library/tab/" %}
-### tab
+#### tab
 
 One of a few sections of which a visitor wants one, as tabs.
 {% /card %}
 
 {% card href="/library/steps/" %}
-### steps
+#### steps
 
 A numbered list drawn as steps.
 {% /card %}
 
 {% card href="/library/badge/" %}
-### badge
+#### badge
 
 A word or two in a small pill.
 {% /card %}
 
 {% card href="/library/icon/" %}
-### icon
+#### icon
 
 An icon from the Lucide set.
 {% /card %}
 {% /grid %}
 
-## Media
+### Media
 
 {% grid columns=3 %}
 {% card href="/library/image/" %}
-### image
+#### image
 
 A picture, with its description.
 {% /card %}
 
 {% card href="/library/figure/" %}
-### figure
+#### figure
 
 A picture, quote or table with a caption.
 {% /card %}
 
 {% card href="/library/gallery/" %}
-### gallery
+#### gallery
 
 Pictures in a grid, cropped to one shape.
 {% /card %}
 
 {% card href="/library/carousel/" %}
-### carousel
+#### carousel
 
 A row that scrolls sideways and stops at each item.
 {% /card %}
 
 {% card href="/library/embed/" %}
-### embed
+#### embed
 
 A video, an audio clip, or a page of another site such as a map.
 {% /card %}
 
 {% card href="/library/logos/" %}
-### logos
+#### logos
 
 A row of small logos, all the same height.
 {% /card %}
 {% /grid %}
 
-## Data
+### Data
 
 {% grid columns=3 %}
 {% card href="/library/table/" %}
-### table
+#### table
 
 Rows and columns of data, with a header row.
 {% /card %}
 
 {% card href="/library/stat/" %}
-### stat
+#### stat
 
 One figure.
 {% /card %}
 
 {% card href="/library/plan/" %}
-### plan
+#### plan
 
 One thing to buy or book.
 {% /card %}
 
 {% card href="/library/timeline/" %}
-### timeline
+#### timeline
 
 Dated moments in order, down a line.
 {% /card %}
 
 {% card href="/library/collection/" %}
-### collection
+#### collection
 
 The entries of one of the site’s collections, each as a card.
 {% /card %}
 
 {% card href="/library/business/" %}
-### business
+#### business
 
 The business’s address, phone and hours.
 {% /card %}
 {% /grid %}
 
-## Social
+### Social
 
 {% grid columns=3 %}
 {% card href="/library/person/" %}
-### person
+#### person
 
 One person.
 {% /card %}
 
 {% card href="/library/quote/" %}
-### quote
+#### quote
 
 What someone said, with their name.
+{% /card %}
+{% /grid %}
+
+## Behaviours
+
+What a visitor can do with a block. [All on one page](/library/behaviours/).
+
+{% grid columns=3 %}
+{% card href="/library/behaviours/#step-through" %}
+### Step through
+
+Buttons move a row on by one item.
+{% /card %}
+
+{% card href="/library/behaviours/#show-one-at-a-time" %}
+### Show one at a time
+
+A row of labels, and only the chosen part shows.
+{% /card %}
+
+{% card href="/library/behaviours/#open-and-shut" %}
+### Open and shut
+
+A line that opens to show what is under it.
+{% /card %}
+
+{% card href="/library/behaviours/#search-box" %}
+### Search box
+
+A box above a list that leaves only the items holding what is typed.
+{% /card %}
+
+{% card href="/library/behaviours/#sums" %}
+### Sums
+
+A value the visitor sets, a formula, and the answer in a sentence.
+{% /card %}
+
+{% card href="/library/behaviours/#show-while-true" %}
+### Show while true
+
+The block shows only while a formula is true.
+{% /card %}
+
+{% card href="/library/behaviours/#close" %}
+### Close
+
+A button that closes a notice.
+{% /card %}
+
+{% card href="/library/behaviours/#open-large" %}
+### Open large
+
+A picture opens over the page when it is pressed.
+{% /card %}
+
+{% card href="/library/behaviours/#send" %}
+### Send
+
+A form sends what was typed, and says so on the page.
+{% /card %}
+{% /grid %}
+
+## Animation
+
+What moves, and how fast. [All on one page](/library/animation/).
+
+{% grid columns=3 %}
+{% card href="/library/animation/#under-the-pointer" %}
+### Under the pointer
+
+Links, buttons and cards fade their colour.
+{% /card %}
+
+{% card href="/library/animation/#fade-open" %}
+### Fade open
+
+What is under the line fades in when it is opened.
+{% /card %}
+
+{% card href="/library/animation/#glide" %}
+### Glide
+
+The row glides from one item to the next.
+{% /card %}
+
+{% card href="/library/animation/#page-to-page" %}
+### Page to page
+
+One page fades into the next, on a link to another page of the site.
+{% /card %}
+
+{% card href="/library/animation/#fade-in-on-scroll" %}
+### Fade in on scroll
+
+The block fades in when it is scrolled to.
+{% /card %}
+
+{% card href="/library/animation/#count-up" %}
+### Count up
+
+A figure runs up to its value when it is scrolled to.
 {% /card %}
 {% /grid %}

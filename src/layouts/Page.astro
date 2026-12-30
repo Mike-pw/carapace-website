@@ -32,13 +32,18 @@ const isInstall = section === 'get-started';
 const isLibrary = section === 'library';
 const [, block] = page.id.split('/');
 const blockAddress = block && block !== 'index' ? `/library/${block}/` : undefined;
-const groups = isLibrary ? library.groups : [];
+// The library's types, each a part of the side list that opens and shuts. The one that holds this page starts open.
+const types = isLibrary ? library.types : [];
+const pagesOf = (type) => [...(type.names ?? []), ...(type.page ? [type.page] : []), ...(type.groups ?? []).flatMap(({ names, inside }) => [...names, ...Object.values(inside ?? {}).flat()])];
+const type = types.find((one) => pagesOf(one).includes(block));
 // Where a block's page is: its group, and for a kind of field the block it is part of.
-const home = groups.find(({ names, inside }) => names.includes(block) || Object.values(inside ?? {}).some((parts) => parts.includes(block)));
+const home = (type?.groups ?? []).find(({ names, inside }) => names.includes(block) || Object.values(inside ?? {}).some((parts) => parts.includes(block)));
 const holder = Object.entries(home?.inside ?? {}).find(([, parts]) => parts.includes(block))?.[0];
-// The group leads to its part of the library's front page, and the page itself is the last step, with no link.
+const slug = (text) => text.toLowerCase().replaceAll(' ', '-');
+// Each step leads to its part of the library's front page, and the page itself is the last step, with no link.
 const trail = [
-  ...(home ? [{ text: home.title, href: `/library/#${home.title.toLowerCase().replaceAll(' ', '-')}` }] : []),
+  ...(type && type.page !== block ? [{ text: type.title, href: `/library/#${slug(type.title)}` }] : []),
+  ...(home ? [{ text: home.title, href: `/library/#${slug(home.title)}` }] : []),
   ...(holder ? [{ text: holder, href: `/library/${holder}/` }] : []),
   ...(block ? [{ text: block.replace(/-field$/, '').replaceAll('-', ' ') }] : []),
 ];
@@ -112,24 +117,40 @@ const shareImage = new URL('/share-image-1200x630.png', Astro.site).href;
       ) : isLibrary ? (
         <div class="wrap docs-shell library">
           <nav class="docs-nav" aria-label="Library">
-            {groups.map(({ title, names, inside }) => (
-              <>
-                <p class="docs-nav-group">{title}</p>
-                <ul>
-                  {names.map((name) => (
-                    <li>
-                      <a href={`/library/${name}/`} aria-current={block === name ? 'page' : undefined}>{name}</a>
-                      {inside?.[name] && (
-                        <ul class="docs-nav-inside">
-                          {inside[name].map((part) => (
-                            <li><a href={`/library/${part}/`} aria-current={block === part ? 'page' : undefined}>{part.replace(/-field$/, '').replaceAll('-', ' ')}</a></li>
-                          ))}
-                        </ul>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </>
+            {types.map((one) => (
+              <details class="docs-nav-type" open={one === type}>
+                <summary>{one.title}</summary>
+                {one.names && (
+                  <ul>
+                    {one.names.map((name) => <li><a href={`/library/${name}/`} aria-current={block === name ? 'page' : undefined}>{name}</a></li>)}
+                  </ul>
+                )}
+                {one.links && (
+                  <ul>
+                    <li><a href={`/library/${one.page}/`} aria-current={block === one.page ? 'page' : undefined}>All {one.title.toLowerCase()}</a></li>
+                    {one.links.map(({ text, href }) => <li><a href={href}>{text}</a></li>)}
+                  </ul>
+                )}
+                {(one.groups ?? []).map(({ title, names, inside }) => (
+                  <>
+                    <p class="docs-nav-group">{title}</p>
+                    <ul>
+                      {names.map((name) => (
+                        <li>
+                          <a href={`/library/${name}/`} aria-current={block === name ? 'page' : undefined}>{name}</a>
+                          {inside?.[name] && (
+                            <ul class="docs-nav-inside">
+                              {inside[name].map((part) => (
+                                <li><a href={`/library/${part}/`} aria-current={block === part ? 'page' : undefined}>{part.replace(/-field$/, '').replaceAll('-', ' ')}</a></li>
+                              ))}
+                            </ul>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ))}
+              </details>
             ))}
           </nav>
           <main id="content" class="prose" data-page={block}>
