@@ -1001,37 +1001,46 @@ const shorter = {
 };
 const blurb = (name) => shorter[name] ?? short(registry[name]?.description ?? (name.endsWith('-field') ? fields[name.slice(0, -6)].what : name === 'markdown' ? 'What a page holds with no block at all.' : 'A picture, with its description.'));
 
-/** The front page: every block under its group, most used first. */
+const cards = (items) => `{% grid columns=3 %}\n${items.join('\n\n')}\n{% /grid %}`;
+const pageCard = (name, level) => `{% card href="${address(name)}" %}\n${'#'.repeat(level)} ${name}\n\n${blurb(name)}\n{% /card %}`;
+const blockGroups = types.find(({ title }) => title === 'Blocks').groups;
+
+/** The blocks' front page: every block under its group, most used first. */
 const index = page(`---
-title: Library
-description: What a Carapace site is made of, from its theme down to each block, drawn with its Markdoc and its options.
+title: Blocks
+description: Every block a Carapace site comes with, in six groups. Each has a page that draws it, with its Markdoc and its options.
 sectionLinks: true
 ---
 
-# Library
+# Blocks
 
-A site has a theme. A page has a shape. And a page is Markdown plus blocks, each with its options, its behaviours and its animation. This library goes in that order.
+A page is Markdown plus blocks. ${Object.keys(registry).length} come with Carapace and cover most of what a site needs. Each has a page that draws it, with its Markdoc and its options.
 
-${Object.keys(registry).length} blocks come with Carapace and cover most of what a site needs. Each has a page that draws it, with its Markdoc and its options. A site can add blocks of its own, and a [plugin](/docs/plugins/) can bring more.
+A site can add blocks of its own, and a [plugin](/docs/plugins/) can bring more. What is set once for the whole site is under [Site](/library/site/). What a visitor can do is under [Behaviours](/library/behaviours/), and what moves is under [Animation](/library/animation/).
 
-${types
-  .map(({ title, about, names, groups: inType, links, page: where }) => {
-    const cards = (items) => `{% grid columns=3 %}\n${items.join('\n\n')}\n{% /grid %}`;
-    const pageCard = (name, level) => `{% card href="${address(name)}" %}\n${'#'.repeat(level)} ${name}\n\n${blurb(name)}\n{% /card %}`;
-    if (names) return `## ${title}\n\n${about}\n\n${cards(names.map((name) => pageCard(name, 3)))}`;
-    if (links) return `## ${title}\n\n${about} [All on one page](${address(where)}).\n\n${cards(links.map(({ text, what, href }) => `{% card href="${href}" %}\n### ${text}\n\n${short(what)}\n{% /card %}`))}`;
-    return `## ${title}\n\n${about}\n\n${inType
-      .map(
-        (group) =>
-          `### ${group.title}\n\n${cards(group.names.map((name) => pageCard(name, 4)))}${group.names
-            .filter((name) => inside[name])
-            .map((name) => `\n\n${name === 'form' ? 'The kinds of field a form takes' : `Inside ${name}`}: ${inside[name].map((part) => `[${part.replace(/-field$/, '').replaceAll('-', ' ')}](${address(part)})`).join(', ')}.`)
-            .join('')}`,
-      )
-      .join('\n\n')}`;
-  })
+${blockGroups
+  .map(
+    (group) =>
+      `## ${group.title}\n\n${cards(group.names.map((name) => pageCard(name, 3)))}${group.names
+        .filter((name) => inside[name])
+        .map((name) => `\n\n${name === 'form' ? 'The kinds of field a form takes' : `Inside ${name}`}: ${inside[name].map((part) => `[${part.replace(/-field$/, '').replaceAll('-', ' ')}](${address(part)})`).join(', ')}.`)
+        .join('')}`,
+  )
   .join('\n\n')}
 `);
+
+/** What is set once: the four parts of Site, each with its own page. */
+byHand.site = `---
+title: Site
+description: The four things a Carapace site sets once, for every page to follow. Its theme, its frame, the shape of a page and its collections.
+---
+
+# Site
+
+Four things are set once and every page follows. A block never has to repeat them.
+
+${cards(types.find(({ title }) => title === 'Site').names.map((name) => pageCard(name, 2)))}
+`;
 
 /** Every file, by its path under content/library/. A picture is `null`: a copy of one beside this script. */
 const files = { 'index.mdoc': index };

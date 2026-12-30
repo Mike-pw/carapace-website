@@ -5,7 +5,6 @@
     { "label": "About", "href": "/about/" },
     { "label": "Compare", "href": "/compare/" },
     { "label": "Docs", "href": "/docs/" },
-    { "label": "Library", "href": "/library/" },
     { "label": "Blog", "href": "/blog/" },
     { "label": "Pricing", "href": "/pricing/" }
   ]

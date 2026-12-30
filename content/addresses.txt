@@ -88,6 +88,7 @@
 /library/quote/
 /library/section/
 /library/shape/
+/library/site/
 /library/stack/
 /library/stat/
 /library/stats/

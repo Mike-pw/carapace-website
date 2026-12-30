@@ -1,21 +1,111 @@
 {
   "docs": [
-    { "label": "Overview", "href": "/docs/" },
-    { "label": "How it works", "href": "/docs/how-it-works/" },
-    { "label": "Writing content", "href": "/docs/writing-content/" },
-    { "label": "Blocks", "href": "/library/" },
-    { "label": "Plugins", "href": "/docs/plugins/" },
-    { "label": "Security model", "href": "/docs/security-model/" },
-    { "label": "Carapace Guard", "href": "/docs/guard/" },
-    { "label": "Any agent, or none", "href": "/docs/any-agent/" },
-    { "label": "Recommended connectors", "href": "/docs/connectors/" },
-    { "label": "Hosting", "href": "/docs/hosting/" },
-    { "label": "Existing Astro sites", "href": "/docs/existing-astro-sites/" },
-    { "label": "Moving from another CMS", "href": "/docs/moving-from-another-cms/" },
-    { "label": "Troubleshooting", "href": "/docs/troubleshooting/" },
-    { "label": "For developers", "href": "/docs/developers/" },
-    { "label": "Another git host", "href": "/docs/other-git-hosts/" },
-    { "label": "Hosting the guard yourself", "href": "/docs/self-hosting-the-guard/" }
+    {
+      "title": "Start",
+      "items": [
+        {
+          "label": "Overview",
+          "href": "/docs/"
+        },
+        {
+          "label": "How it works",
+          "href": "/docs/how-it-works/"
+        },
+        {
+          "label": "Writing content",
+          "href": "/docs/writing-content/"
+        }
+      ]
+    },
+    {
+      "title": "Build",
+      "items": [
+        {
+          "label": "Blocks",
+          "href": "/library/"
+        },
+        {
+          "label": "Site",
+          "href": "/library/site/"
+        },
+        {
+          "label": "Behaviours",
+          "href": "/library/behaviours/"
+        },
+        {
+          "label": "Animation",
+          "href": "/library/animation/"
+        },
+        {
+          "label": "Plugins",
+          "href": "/docs/plugins/"
+        }
+      ]
+    },
+    {
+      "title": "Safety",
+      "items": [
+        {
+          "label": "Security model",
+          "href": "/docs/security-model/"
+        },
+        {
+          "label": "Carapace Guard",
+          "href": "/docs/guard/"
+        }
+      ]
+    },
+    {
+      "title": "Agents",
+      "items": [
+        {
+          "label": "Any agent, or none",
+          "href": "/docs/any-agent/"
+        },
+        {
+          "label": "Recommended connectors",
+          "href": "/docs/connectors/"
+        }
+      ]
+    },
+    {
+      "title": "Hosting",
+      "items": [
+        {
+          "label": "Hosting",
+          "href": "/docs/hosting/"
+        },
+        {
+          "label": "Existing Astro sites",
+          "href": "/docs/existing-astro-sites/"
+        },
+        {
+          "label": "Moving from another CMS",
+          "href": "/docs/moving-from-another-cms/"
+        },
+        {
+          "label": "Another git host",
+          "href": "/docs/other-git-hosts/"
+        },
+        {
+          "label": "Hosting the guard yourself",
+          "href": "/docs/self-hosting-the-guard/"
+        }
+      ]
+    },
+    {
+      "title": "Help",
+      "items": [
+        {
+          "label": "Troubleshooting",
+          "href": "/docs/troubleshooting/"
+        },
+        {
+          "label": "For developers",
+          "href": "/docs/developers/"
+        }
+      ]
+    }
   ],
   "github": "https://github.com/Mike-pw/carapace-cms"
 }
