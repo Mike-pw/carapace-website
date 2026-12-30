@@ -267,10 +267,66 @@ A site’s look is a short list of named values: its colours, fonts, corners, sp
 
 ## Example
 
-Pick a look under **Try a look**, beside this page. The frame below is redrawn, and no block in it has changed.
+The same content, four times. No block in it changes, only the theme’s values.
+
+### This site
 
 {% section %}
-### Tune-up {% badge label="Popular" tone="accent" /%}
+#### Tune-up {% badge label="Popular" tone="accent" /%}
+
+Brakes, gears and wheels checked, in a day.
+
+{% stack direction="row" gap="sm" %}
+{% button href="/library/button/" label="Book a day" /%}
+
+{% button href="/library/button/" label="See the prices" tone="plain" /%}
+{% /stack %}
+
+{% callout type="tip" %}
+Bring the bike before ten and ride it home the same day.
+{% /callout %}
+{% /section %}
+
+### What a new site starts with
+
+{% section %}
+#### Tune-up {% badge label="Popular" tone="accent" /%}
+
+Brakes, gears and wheels checked, in a day.
+
+{% stack direction="row" gap="sm" %}
+{% button href="/library/button/" label="Book a day" /%}
+
+{% button href="/library/button/" label="See the prices" tone="plain" /%}
+{% /stack %}
+
+{% callout type="tip" %}
+Bring the bike before ten and ride it home the same day.
+{% /callout %}
+{% /section %}
+
+### Dark and round
+
+{% section %}
+#### Tune-up {% badge label="Popular" tone="accent" /%}
+
+Brakes, gears and wheels checked, in a day.
+
+{% stack direction="row" gap="sm" %}
+{% button href="/library/button/" label="Book a day" /%}
+
+{% button href="/library/button/" label="See the prices" tone="plain" /%}
+{% /stack %}
+
+{% callout type="tip" %}
+Bring the bike before ten and ride it home the same day.
+{% /callout %}
+{% /section %}
+
+### Square and still
+
+{% section %}
+#### Tune-up {% badge label="Popular" tone="accent" /%}
 
 Brakes, gears and wheels checked, in a day.
 
@@ -612,7 +668,7 @@ Two names in \`src/styles/custom.css\`. \`--speed: 0s\` turns all of it off.
 }
 \`\`\`
 
-The looks under **Try a look** differ in this too: one is slower and one is still.
+The four looks on the [theme](/library/theme/) page differ in this too: one is slower and one is still.
 
 ## Animation of a site’s own
 

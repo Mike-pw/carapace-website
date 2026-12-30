@@ -10,7 +10,6 @@ import headingFont from '../assets/fonts/manrope-latin-wght-normal.woff2?url';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import CopyCode from '../behaviours/CopyCode.astro';
-import ThemeSwitch from '../behaviours/ThemeSwitch.astro';
 import KeepPlace from '../behaviours/KeepPlace.astro';
 import library from '../data/library.json';
 import nav from '../data/nav.json';
@@ -134,7 +133,7 @@ const shareImage = new URL('/share-image-1200x630.png', Astro.site).href;
               </>
             ))}
           </nav>
-          <main id="content" class="prose">
+          <main id="content" class="prose" data-page={block}>
             {blockAddress && (
               <nav class="library-trail" aria-label="Breadcrumb">
                 <a href="/library/">Library</a>
@@ -154,7 +153,6 @@ const shareImage = new URL('/share-image-1200x630.png', Astro.site).href;
                 </ul>
               </nav>
             )}
-            {blockAddress && <ThemeSwitch />}
             <KeepPlace />
           </div>
         </div>
