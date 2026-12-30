@@ -55,6 +55,7 @@ const setting = (kind, { label, options }) => {
 const fieldPage = (kind, field) => `---
 title: ${kind} field
 description: ${JSON.stringify(`The ${kind} field of a Carapace form. ${field.what} ${field.when}`)}
+sectionLinks: true
 ---
 
 # ${kind} field
@@ -87,6 +88,7 @@ const byHand = {
   markdown: `---
 title: markdown
 description: What plain Markdown gives a Carapace page with no block at all. Headings, links, lists, quotes and code.
+sectionLinks: true
 ---
 
 # markdown
@@ -138,6 +140,7 @@ A block is a Markdoc tag, and everything else on a page is Markdown. [Markdoc’
   image: `---
 title: image
 description: A picture on a Carapace page is plain Markdown. The build resizes it, writes modern formats and refuses one with no description.
+sectionLinks: true
 ---
 
 # image
@@ -342,6 +345,7 @@ const usage = (name, block) => {
   return page(`---
 title: ${name}
 description: ${JSON.stringify(about(name, block))}
+sectionLinks: true
 ---
 
 # ${name}
@@ -386,6 +390,7 @@ const blurb = (name) => shorter[name] ?? short(registry[name]?.description ?? (n
 const index = page(`---
 title: Library
 description: Every block a Carapace site is built from, each drawn with its Markdoc and its options.
+sectionLinks: true
 ---
 
 # Library
