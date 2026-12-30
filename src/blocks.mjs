@@ -70,3 +70,5 @@ export const blocks = {
     component: './src/blocks/Story.astro',
   },
 };
+
+// Test only, never merged.
