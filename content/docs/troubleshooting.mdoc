@@ -18,7 +18,7 @@ Run `carapace check` to see every problem at once, each with the file, the exact
 
 **Why.** The block's tags are on one line, such as `{% callout %}Text{% /callout %}`. Markdoc reads that as text inside a paragraph.
 
-**What to do.** Put the opening tag, the content and the closing tag each on its own line. The `icon` block is the one exception, since it belongs inside a line of text.
+**What to do.** Put the opening tag, the content and the closing tag each on its own line. `icon`, `badge` and `output` are the exceptions, since they belong inside a line of text.
 
 {% callout type="note" %}
 The build and `carapace check` both refuse a block written on one line, and `check` says how to write it.
@@ -28,7 +28,7 @@ The build and `carapace check` both refuse a block written on one line, and `che
 
 **What you see.** The build fails with an error that names the page and a field it doesn't recognise, such as `author` or `tags`.
 
-**What to do.** Remove the field, or move what it says into the page. Only `title`, `description`, `seoTitle`, `image`, `date`, `updated`, `draft` and `noindex` are allowed, and `title` and `description` are required. To keep another field, add it with a [plugin](/docs/plugins/). See [Writing content](/docs/writing-content/).
+**What to do.** Remove the field, or move what it says into the page. The fields are `title`, `description`, `seoTitle`, `image`, `date`, `updated`, `draft`, `noindex`, `shape`, `order` and `sectionLinks`, and `title` and `description` are required. To keep another field, add it with a [plugin](/docs/plugins/), or make the pages a collection with fields of its own. See [Writing content](/docs/writing-content/).
 
 ## A page is not in canonical form
 
@@ -45,14 +45,14 @@ content/about.mdoc:12  error  The page is not in canonical form, from this line 
 
 **What you see.** `check` and the build both fail with `The site has no .carapace-version file.`
 
-**What to do.** Add a file named `.carapace-version` at the site's root, holding the version of `@carapace-cms/astro` the site has installed, such as `0.1.5`, and commit it.
+**What to do.** Add a file named `.carapace-version` at the site's root, holding the version of `@carapace-cms/astro` the site has installed, which the fix line names, and commit it.
 
 ## An image can't be found
 
-**What you see.** A message like this, from `carapace check` or the build. It is the same for `media`, a Markdown image and the `image` in the metadata.
+**What you see.** A message like this, from `carapace check` or the build. It is the same for `embed`, a picture in a block and the `image` in the metadata.
 
 ```text
-content/about.mdoc:9  error  'media' names './team.png', and there is no file at content/team.png.
+content/about.mdoc:9  error  The image names './team.png', and there is no file at content/team.png.
   fix: Put the file there, next to the page, or fix the name.
 ```
 
@@ -64,10 +64,10 @@ content/about.mdoc:9  error  'media' names './team.png', and there is no file at
 
 ```text
 content/contact.mdoc:8  error  The site has no form named 'contcat'. Its forms are: contact, newsletter.
-  fix: Did you mean 'contact'? Use one of those names. To add a form, the site owner sets it in astro.config.mjs: carapace({ forms: { 'contcat': { endpoint: 'https://...' } } }).
+  fix: Did you mean 'contact'? Use one of those names. To add a form, the site owner sets it in carapace.settings.json: "forms": { "contcat": { "endpoint": "https://..." } }.
 ```
 
-**What to do.** Fix the name in the page so it matches one in the config. For a new form, add its endpoint to the site config, in `astro.config.mjs`, as `carapace({ forms: { contact: { endpoint: 'https://...' } } })`. Content never holds the address.
+**What to do.** Fix the name in the page so it matches one in the settings. For a new form, add it to `carapace.settings.json`, with its `endpoint` and its `fields`. Content never holds the address.
 
 ## An embed is refused
 
@@ -75,12 +75,12 @@ content/contact.mdoc:8  error  The site has no form named 'contcat'. Its forms a
 
 ```text
 content/video.mdoc:8  error  An embed comes only from www.youtube-nocookie.com and player.vimeo.com, over https. Got 'https://www.loom.com/embed/0281766fa2d04bb788eaf19e65135184'.
-  fix: Use an address on one of those hosts. To allow another host, the site owner adds it to the embed list in astro.config.mjs: carapace({ embeds: ['...'] }).
+  fix: Use an address on one of those hosts. To allow another host, the site owner adds it to the embed list in carapace.settings.json: "embeds": ["..."].
 ```
 
 **What to do.** Use the host's embed address, not the page address. For YouTube, use the privacy-enhanced embed code (`https://www.youtube-nocookie.com/embed/...`). For Vimeo, use `https://player.vimeo.com/video/...`. Hosts must match exactly, so `youtube.com` or `youtube-nocookie.com` without `www.` are refused.
 
-For another host, the site owner adds it to the embed list in `astro.config.mjs`, as `carapace({ embeds: ['player.vimeo.com', 'www.loom.com'] })`. The list replaces the default, so keep any default host the site still uses. Each entry is one exact host.
+For another host, the site owner adds it to the embed list in `carapace.settings.json`, as `"embeds": ["player.vimeo.com", "www.loom.com"]`. The list replaces the default, so keep any default host the site still uses. Each entry is one exact host.
 
 ## An icon name isn't found
 
@@ -94,7 +94,7 @@ Attribute 'name' of icon must be a Lucide icon. Got 'arow-right' instead. Did yo
 
 ## Claude can't push to your repository
 
-**What you see.** Claude builds your change, then says its push was refused.
+**What you see.** Before it builds anything, Claude says GitHub needs to let it save changes to your site.
 
 **What to do.** Approve Claude's GitHub App for the site's repository on GitHub. Claude can read a public repository without it but can't save work to it. If the app covers only selected repositories, add the new one.
 

@@ -42,8 +42,11 @@ Metadata is checked against a list. A field that isn't on it stops the build.
 - `date` and `updated`. When the page was written and last changed, such as `2026-12-23`.
 - `draft`. Set to `true` to keep the page out of the built site.
 - `noindex`. Set to `true` to ask search engines to leave the page out.
+- `shape`. How wide the page is and what sits beside it: `landing`, `article` or `docs`.
+- `order`. A number, for where the page comes in a list of its kind.
+- `sectionLinks`. Set to `true` to give each heading a link to itself.
 
-A [plugin](/docs/plugins/) can add fields of its own. Without one, the list above is the whole list.
+A [plugin](/docs/plugins/) can add fields of its own, and so can a [collection](/library/collections/) for its entries. Without either, the list above is the whole list.
 
 ## Prose is Markdown
 
@@ -69,7 +72,7 @@ A block is a Markdoc tag. It starts with `{%` and ends with `%}`, and it wraps t
 {% /grid %}
 ```
 
-**Put block tags on their own lines.** The opening tag, the content and the closing tag each get a line. Written on one line, Markdoc reads a block as text inside a paragraph, and the page comes out wrong.
+**Put block tags on their own lines.** The opening tag, the content and the closing tag each get a line. Written on one line, Markdoc reads a block as text inside a paragraph, and the check refuses it.
 
 ```markdoc {% process=false %}
 {% callout type="tip" %}
@@ -79,15 +82,15 @@ Right. Each tag is on its own line.
 {% callout type="tip" %}Wrong. This ends up inside a paragraph.{% /callout %}
 ```
 
-The one exception is `icon`, which belongs inside a line of text.
+The exceptions are `icon`, `badge` and `output`, which belong inside a line of text.
 
 ```markdoc {% process=false %}
 Delivery {% icon name="check" label="Included" /%} and returns at a glance.
 ```
 
-There are 28 blocks today, in six groups: layout, input, text, media, data and social. The [Library](/library/) draws each one, with its options and an example.
+There are 30 blocks today, in six groups: layout, input, text, media, data and social. The [Blocks](/library/) page draws each one, with its options and an example.
 
-Markdoc has no Markdown tables, so a table is a `table` block, with each row written as a list.
+A Markdown table works. The `table` block writes each row as a list, which is easier to edit when a cell is long.
 
 ## Images next to the page
 
@@ -105,22 +108,22 @@ A picture is plain Markdown. For a caption or a credit, put it in a `figure`.
 {% /figure %}
 ```
 
-Every image needs alt text, which says what it shows for people who can't see it. A hero's picture that adds nothing to the meaning takes `decorative=true` instead.
+Every image needs alt text, which says what it shows for people who can't see it. A picture that adds nothing to the meaning takes `decorative=true` instead.
 
-Video and audio don't go in the repository. Use `embed` with a link to the video host. Embeds come only from YouTube's privacy-enhanced player and Vimeo's player (see [Security model](/docs/security-model/)).
+For video and audio, use `embed`. It takes a short file next to the page, or a player from a host on the site’s list, which starts as YouTube’s privacy-enhanced player and Vimeo’s (see [Security model](/docs/security-model/#embeds)). A long video belongs on a video host, not in the repository.
 
 ## What content can't contain
 
-Content declares what it wants, and approved components do the rest. So these are not allowed, and each one fails the build.
+Content declares what it wants, and approved components do the rest. So these are not allowed. Raw HTML is shown as text with a warning, and each of the others fails the build.
 
-- **Raw HTML.** No tags such as `<div>` or `<script>`. The few elements Markdown lacks are blocks.
+- **Raw HTML.** A tag such as `<div>` or `<script>` is never run. It shows as text, and the check warns. The few elements Markdown lacks are blocks.
 - **Logic.** No `if` or `else`, no variables and no functions.
 - **`partial`.** No pulling one file into another.
 - **Class and id annotations.** No `{% .big %}` or `{% #top %}`. Styling comes from blocks, and heading anchors are generated for you.
-- **Unsafe links.** A link or source must be a site path, a relative path or an http(s) address. `javascript:` and `data:` are refused.
+- **Unsafe links.** A link or source must be a site path, a relative path or an http(s) address, and a link can also be `tel:` or `mailto:`. `javascript:` and `data:` never become a link.
 
 {% callout type="note" %}
-`carapace check` rejects all of these, each with its own fix line. A build runs the same check first, so it refuses them too.
+`carapace check` names every one of these, each with its own fix line. A build runs the same check first, so it refuses them too.
 {% /callout %}
 
 ## Drafts

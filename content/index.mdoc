@@ -24,18 +24,37 @@ Your AI agent builds and updates the site, with guardrails on every change. You 
 
 You say what you want in plain words. A machine checks everything after that.
 
-{% steps %}
-1. **Ask.** "Add a pricing page with three plans." Your agent reads the site's rules first.
-1. **Edit.** The agent writes the page on a branch, from a set of blocks and never raw HTML.
-1. **Check.** The build refuses anything outside the rules, and names the file and the fix.
-1. **Preview and ship.** You get a link, look, then merge. Undo it later and the site is back as it was.
-{% /steps %}
+{% grid columns=2 %}
+{% card %}
+### 1. Ask
+
+"Add a pricing page with three plans." Your agent reads the site's rules first.
+{% /card %}
+
+{% card %}
+### 2. Edit
+
+The agent writes the page on a branch, from a set of blocks and never raw HTML.
+{% /card %}
+
+{% card %}
+### 3. Check
+
+The build refuses anything outside the rules, and names the file and the fix.
+{% /card %}
+
+{% card %}
+### 4. Preview and ship
+
+You get a link, look, then merge. Undo it later and the site is back as it was.
+{% /card %}
+{% /grid %}
 {% /section %}
 
 {% section tone="accent" %}
 ## Every change is checked
 
-An agent can be wrong. A mistake is caught before you see it, and a change to more than pages and pictures waits for your OK.
+An agent can be wrong. A mistake is caught before you see it, and a change to the site’s code or settings waits for your OK.
 
 {% grid columns=2 %}
 {% shot
@@ -53,11 +72,19 @@ An agent can be wrong. A mistake is caught before you see it, and a change to mo
 
 The parts that make a CMS slow, costly or easy to break are not there.
 
-{% stats %}
-- **~~Server~~** Visitors get plain HTML from a CDN. Nothing to patch or scale.
-- **~~Database~~** Pages are plain files in git. Nothing to host or back up.
-- **~~Admin~~** No login page and no plugin store to break into.
-{% /stats %}
+{% grid columns=3 %}
+{% stat
+   value="No server"
+   label="Visitors get plain HTML from a CDN. Nothing to patch or scale." /%}
+
+{% stat
+   value="No database"
+   label="Pages are plain files in git. Nothing to host or back up." /%}
+
+{% stat
+   value="No admin"
+   label="No login page and no plugin store to break into." /%}
+{% /grid %}
 {% /section %}
 
 {% section tone="accent" %}
@@ -65,40 +92,27 @@ The parts that make a CMS slow, costly or easy to break are not there.
 
 The jobs a developer checks before a site goes live are done by the build, on every change. Nothing to remember.
 
-{% table %}
-- Taken care of
-- What the build does
----
-- **Sitemap and `robots.txt`**
-- Written on every build, so search engines find every page.
----
-- **Titles and descriptions**
-- Checked for length on every page.
----
-- **Structured data**
-- Added for your business, prices and questions.
----
-- **Share image**
-- Drawn for each page, for links in messages and social posts.
----
-- **`llms.txt`**
-- A map of the site for AI assistants.
----
-- **Markdown copies**
-- Every page as plain text an AI can read.
----
-- **Redirects**
-- When a page moves, the old address still leads somewhere.
----
-- **Broken links**
-- They stop the change before it goes live.
----
-- **Accessibility**
-- Checked on every page.
----
-- **Security headers**
-- Written by the build, with nothing to set up.
-{% /table %}
+{% grid columns=2 %}
+{% icon name="check" /%} **Sitemap and robots file.** Written on every build, for search engines.
+
+{% icon name="check" /%} **Titles and descriptions.** Checked for length on every page.
+
+{% icon name="check" /%} **Structured data.** Added for your business, prices and questions.
+
+{% icon name="check" /%} **Share image.** Drawn for each page, for links people share.
+
+{% icon name="check" /%} **`llms.txt`** A map of the site for AI assistants.
+
+{% icon name="check" /%} **Markdown copies.** Every page as plain text an AI can read.
+
+{% icon name="check" /%} **Redirects.** When a page moves, the old address still leads somewhere.
+
+{% icon name="check" /%} **Broken links.** They stop the change before it goes live.
+
+{% icon name="check" /%} **Accessibility.** Checked on every page.
+
+{% icon name="check" /%} **Security headers.** Written by the build, with nothing to set up.
+{% /grid %}
 {% /section %}
 
 {% section tone="plain" %}

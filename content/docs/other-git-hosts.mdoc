@@ -24,14 +24,14 @@ We have run Carapace from start to finish on GitHub only. The steps on this page
 | --------------------------------- | --------------------------------- | ----------------------------------------------------- |
 | Carapace Guard                    | A GitHub app                      | Not available. The guard reads GitHub's pull requests |
 | `npx carapace harden`             | Turns on the branch rules for you | Set the rules by hand, as below                       |
-| The check on every pull request   | `.github/workflows/check.yml`     | A job of your own that runs the same command          |
+| The check on every pull request   | `.github/workflows/check.yml`     | A job of your own that runs `carapace check`          |
 | The statement on the pull request | Written as a comment              | Written to a file, which your job can post or keep    |
 
 So on another host you have the checks and a rule you set yourself. That stops a mistake. Nothing outside the repository holds a change the way the guard does.
 
 ## Required
 
-- [Node.js](https://nodejs.org) 22 or later
+- [Node.js](https://nodejs.org) 22.23.4 or later
 - A git host with merge requests, protected branches and a CI runner
 - A static host that can build from that git host
 

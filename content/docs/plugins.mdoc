@@ -16,22 +16,17 @@ Carapace's own blocks and checks are plugins too. They run through the same hook
 
 ## Adding a plugin to a site
 
-List it in the site's config. That is the only place.
+List it in `src/blocks.mjs`. That is the only place.
 
-```js
-// astro.config.mjs
-import markdoc from '@astrojs/markdoc';
-import carapace from '@carapace-cms/astro';
-import reviews from './plugins/reviews.mjs';
+```js {% title="src/blocks.mjs" %}
+import reviews from '../plugins/reviews.mjs';
 
-export default defineConfig({
-  integrations: [markdoc(), carapace({ plugins: [reviews()] })],
-});
+export const plugins = [reviews()];
 ```
 
-`markdoc.config.mjs` and `src/content.config.ts` stay the two lines they always were. They read the list from here.
+`astro.config.mjs`, `markdoc.config.mjs` and `src/content.config.ts` stay the two lines they always were. They read the list from here.
 
-Adding a plugin is a change to code. Content can't add a plugin or turn one off, and `astro.config.mjs` is a protected file, so a change to it needs a person's review.
+Adding a plugin is a change to code. Content can’t add a plugin or turn one off. With the guard on, a change to `src/blocks.mjs` or `plugins/` waits for your OK.
 
 Plugins run in the order they are listed. A preset is a list of plugins, so a list can sit inside the list.
 
@@ -147,5 +142,5 @@ These are config errors. Each one names the plugins involved.
 - **A plugin has no name,** or two plugins share one.
 
 {% callout type="note" %}
-Planned for later. A plugin will also be able to change a page before it renders, write extra files such as a sitemap, and add commands. The recommended preset, a ready-made list of plugins, is v0.2.
+Planned for later. A plugin will also be able to change a page before it renders, write extra files such as a sitemap, and add commands. A recommended preset, a ready-made list of plugins, is planned too.
 {% /callout %}

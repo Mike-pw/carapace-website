@@ -14,8 +14,8 @@ npm create carapace my-site -- --local
 
 ## Required
 
-- [Node.js](https://nodejs.org) 22 or later
-- A terminal
+- [Node.js](https://nodejs.org) 22.23.4 or later
+- A terminal, and git
 - A git host. Any will do.
 - A static host. Any will do.
 
@@ -63,7 +63,7 @@ Point it at the repository with these settings. [Hosting](/docs/hosting/) has ea
 
 ### 5. Turn on protection
 
-On GitHub, one command turns on the rule for your main branch and Carapace Guard.
+On GitHub, one command turns on the rule for your main branch and Carapace Guard. It uses GitHub’s `gh`, signed in as you, and needs a public repository or a paid GitHub plan.
 
 ```sh
 npx carapace harden

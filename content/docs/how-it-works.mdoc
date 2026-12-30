@@ -15,11 +15,11 @@ This is the path Carapace is built around: you ask, a machine checks, you decide
 {% grid columns=2 %}
 {% shot
    kind="command"
-   caption="1. One command sets up the repository, the host and the guard." /%}
+   caption="1. One command sets up the repository and the guard, then opens your host." /%}
 
 {% shot
    kind="connect"
-   caption="2. Two clicks let them reach that one repository." /%}
+   caption="2. Two clicks let your agent reach that one repository." /%}
 
 {% shot
    kind="ask"
@@ -35,7 +35,7 @@ This is the path Carapace is built around: you ask, a machine checks, you decide
 
 {% shot
    kind="approve"
-   caption="6. A change to more than pages waits for your OK. Then you click Merge and it is live." /%}
+   caption="6. A change to the site’s code or settings waits for your OK. Then you click Merge and it is live." /%}
 {% /grid %}
 
 Any agent that can work with a GitHub repository can do this. The agent leaves the merge to you, after you have seen the preview. If you change your mind later, undo the merge and the site is back as it was.
@@ -62,12 +62,12 @@ Astro is the engine. Carapace is one Astro integration on top of it, and everyth
 
 - **Engine.** Astro 7 does routing, builds, the dev server, images and host adapters. Carapace pins one Astro major version per Carapace major version.
 - **Core.** The integration, `@carapace-cms/astro`. It holds the block registry, the allow-list, the checks and the agent files. It is fixed on purpose, so every site gets the same rules.
-- **Plugins.** Blocks, checks and metadata fields registered with Carapace. The recommended preset is a list of plugins, and you can [add your own](/docs/plugins/).
+- **Plugins.** Blocks, checks and metadata fields registered with Carapace. You can [add your own](/docs/plugins/).
 - **Tools.** Commands that people and agents run, such as `carapace check`.
-- **Tokens.** Colour, type, spacing and radius, stored as data. A theme ships with a default set, and you swap in your brand.
-- **Agent layer.** AGENTS.md, skills and a block reference, generated from the same source the checks use.
+- **Tokens.** Colour, type, spacing and radius, as named values in one stylesheet. Carapace ships a default set, and you set your brand’s in `custom.css`.
+- **Agent layer.** AGENTS.md, short guides and a block reference. The block reference is generated from the registry the checks use.
 
-The [starter](https://github.com/Mike-pw/carapace-cms/tree/main/starter) is what you deploy. It holds only what is your own (the config, your stylesheet, content and the agent files). The rules live in the npm packages, so `npm update` brings new checks to every site.
+The [starter](https://github.com/Mike-pw/carapace-cms/tree/main/starter) is what you deploy. It holds your content, your styles, your layout and your settings, and a few small files that plug Carapace in. The rules live in the npm packages, so `npm update` brings new checks to every site.
 
 ### Content is Markdoc in git
 
@@ -78,11 +78,11 @@ Every page is a `.mdoc` file in a top-level `content/` folder. Prose is Markdown
 - `content/guides/index.mdoc` becomes `/guides/`
 - `content/guides/cron.mdoc` becomes `/guides/cron/`
 
-Carapace adds the route itself, so a site has no page files to maintain. Because everything is in git, drafts are branches, history is commits, and undoing a change is `git revert`. You can leave at any time and take everything with you.
+Carapace adds the route itself, so your content needs no page files. Because everything is in git, drafts are branches, history is commits, and undoing a change is `git revert`. You can leave at any time and take everything with you.
 
 ### The registry is the whole grammar
 
-One block registry lists every block, its attributes and the values each attribute takes. The Markdoc schema is generated from it, and so are the block reference and the agent docs. The instructions an agent reads come from the same source the build enforces, so they can't drift apart.
+One block registry lists every block, its attributes and the values each attribute takes. The Markdoc schema is generated from it, and so is the block reference an agent reads. What an agent is told a block takes comes from the same source the build enforces, so the two can’t drift apart.
 
 Anything that isn't in the registry fails. That includes Markdoc features that would put logic in content, like `if`, variables and functions. See [Writing content](/docs/writing-content/) for the full list, and [Blocks](/library/) for every block.
 
@@ -91,10 +91,10 @@ Anything that isn't in the registry fails. That includes Markdoc features that w
 1. **When a page is read.** The Markdoc schema refuses an unknown tag, attribute or value, with the file and what to change. Markdoc can't run code.
 1. **On the built HTML.** A check reads every built page and compares it with the allow-list. This catches anything that got past the first check.
 
-Links and sources are checked at both points too. They must be a site path, a relative path or an http(s) address.
+Links and sources are checked at both points too. They must be a site path, a relative path or an http(s) address, and a link can also be a phone number or an email address.
 
-A build prints every problem at once, with a fix line for each. `carapace check` runs both checks too, on a build in a temporary folder.
+A build prints every problem in the content at once, then every problem in the built pages, with a fix line for each. `carapace check` runs both checks too, on a build in a temporary folder.
 
 ### The build
 
-Astro builds the site to a folder of plain HTML, one CSS file and the images it optimised. There is no generated class name and no framework runtime in the output. The site is static by default. A page can opt into server rendering when something is truly dynamic, such as a form handler, and `check` will list every page that does, so it is always a visible choice.
+Astro builds the site to a folder of plain HTML, one CSS file and the images it optimised. Carapace adds a Markdown copy of each page, share images, a sitemap, `robots.txt`, `llms.txt` and the headers file. There is no generated class name and no framework runtime in the output. The site is static by default. A page can opt into server rendering when something is truly dynamic, which needs a host that runs code.
