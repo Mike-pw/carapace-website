@@ -136,8 +136,7 @@ a.card-accent h3::after {
 }
 
 /* The home page's links that are drawn as buttons. */
-.page-home .section-accent .stack-row > p > a,
-.cta .stack-row > p > a {
+.page-home .section-accent .stack-row > p > a {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -147,7 +146,7 @@ a.card-accent h3::after {
   font-size: 1rem;
   line-height: 1.2;
   text-decoration: none;
-  transition: transform 120ms ease, background 120ms ease;
+  transition: transform calc(var(--speed) * 0.375) ease, background calc(var(--speed) * 0.375) ease;
 }
 
 /* ---------- Posts and docs ---------- */
@@ -353,15 +352,13 @@ a.card-accent h3::after {
   margin-top: 2.2rem;
 }
 
-.page-home .section-accent .stack-row > p > a,
-.cta .stack-row > p > a {
+.page-home .section-accent .stack-row > p > a {
   background: rgb(255 255 255 / 8%);
   color: #fff;
   border: 1px solid rgb(255 255 255 / 22%);
 }
 
-.page-home .section-accent .stack-row > p:first-child > a,
-.cta .stack-row > p:first-child > a {
+.page-home .section-accent .stack-row > p:first-child > a {
   background: var(--accent);
   color: var(--ink);
   border-color: var(--accent);
