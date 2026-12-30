@@ -20,6 +20,34 @@ Your AI agent builds and updates the site, with guardrails on every change. You 
 {% /section %}
 
 {% section tone="plain" %}
+## Why it is different
+
+An AI agent can build a site in minutes. Carapace is what makes it safe to let one.
+
+{% grid columns=3 %}
+{% card %}
+### {% icon name="shield-check" /%} Your agent can't break it
+
+Pages can't hold code, and every change is checked before you see it.
+{% /card %}
+
+{% card %}
+### {% icon name="eye" /%} You decide what goes live
+
+Every change has a preview, and anything beyond content waits for your OK.
+{% /card %}
+
+{% card %}
+### {% icon name="folder-open" /%} It stays yours
+
+Plain files in your own repository, on your own host. Leave any time.
+{% /card %}
+{% /grid %}
+
+[The story behind it](/about/)
+{% /section %}
+
+{% section tone="accent" %}
 ## How a change happens
 
 You say what you want in plain words. A machine checks everything after that.
@@ -51,7 +79,7 @@ You get a link, look, then merge. Undo it later and the site is back as it was.
 {% /grid %}
 {% /section %}
 
-{% section tone="accent" %}
+{% section tone="plain" %}
 ## Every change is checked
 
 An agent can be wrong. A mistake is caught before you see it, and a change to the site’s code or settings waits for your OK.
@@ -67,7 +95,7 @@ An agent can be wrong. A mistake is caught before you see it, and a change to th
 [How the guard works](/docs/guard/)
 {% /section %}
 
-{% section tone="plain" %}
+{% section tone="accent" %}
 ## What you don't run
 
 The parts that make a CMS slow, costly or easy to break are not there.
@@ -87,7 +115,7 @@ The parts that make a CMS slow, costly or easy to break are not there.
 {% /grid %}
 {% /section %}
 
-{% section tone="accent" %}
+{% section tone="plain" %}
 ## Taken care of, the way a developer would
 
 The jobs a developer checks before a site goes live are done by the build, on every change. Nothing to remember.
@@ -115,7 +143,7 @@ The jobs a developer checks before a site goes live are done by the build, on ev
 {% /grid %}
 {% /section %}
 
-{% section tone="plain" %}
+{% section tone="accent" %}
 ## What you get without paying for it
 
 Other systems sell these in a bigger plan. Here they come with git, on your own GitHub account.
@@ -159,10 +187,10 @@ Plain text files in a folder you own. Leave any time.
 {% /grid %}
 {% /section %}
 
-{% section tone="accent" %}
-## Built on Astro, held to one set of rules
+{% section tone="plain" %}
+## Go deeper
 
-Carapace is one Astro integration. A single block registry is the whole grammar. The Markdoc schema, the block reference and the instructions your agent reads are all generated from it, so they can't drift apart.
+Carapace is one integration for [Astro](https://astro.build). One list of blocks decides what a page may hold, and the checks and your agent both read it.
 
 {% grid columns=2 %}
 {% card href="/library/" %}
@@ -191,7 +219,7 @@ Export, convert to Markdoc, check, and keep your URLs.
 {% /grid %}
 {% /section %}
 
-{% section tone="plain" %}
+{% section tone="accent" %}
 ## Is it a fit?
 
 {% grid columns=2 %}
@@ -199,7 +227,7 @@ Export, convert to Markdoc, check, and keep your URLs.
 ### Good fit
 
 - Marketing sites, docs, blogs and small business sites
-- Teams who already use a coding agent
+- Owners, marketers and small teams with no developer
 - Sites where a preview and a review before publishing matter
 {% /card %}
 
@@ -217,10 +245,10 @@ Export, convert to Markdoc, check, and keep your URLs.
 {% /callout %}
 {% /section %}
 
-{% section tone="accent" %}
+{% section tone="plain" %}
 ## Try it on your own site
 
-Deploy the starter to Cloudflare in a few minutes, then make your first change by asking your agent.
+One command sets up the site and its guard, and takes you to your host. Then make your first change by asking your agent.
 
 {% stack direction="row" gap="sm" %}
 [Get started](/get-started/)

@@ -10,49 +10,73 @@ Carapace is an AI-native CMS. You build and change your site by asking an AI age
 
 New here? [Get started](/get-started/) sets up a site in about ten minutes.
 
-## Learn how it works
+## Start
 
 {% grid columns=2 %}
 {% card href="/docs/how-it-works/" %}
 **How it works.** The path from a request to a live page.
 {% /card %}
 
-{% card href="/docs/security-model/" %}
-**Security model.** Why content can't run code, and what the browser enforces.
-{% /card %}
-
-{% card href="/docs/guard/" %}
-**The guard.** Holds anything outside your content until you approve it.
-{% /card %}
-
-{% card href="/docs/any-agent/" %}
-**Any agent, or none.** Which agents work, and how to work without one.
-{% /card %}
-{% /grid %}
-
-## Build your site
-
-{% grid columns=2 %}
 {% card href="/docs/writing-content/" %}
 **Writing content.** Metadata, Markdown, blocks, images and drafts.
 {% /card %}
+{% /grid %}
 
+## Build
+
+{% grid columns=2 %}
 {% card href="/library/" %}
 **Blocks.** Every block, its options and an example of each.
 {% /card %}
 
+{% card href="/library/site/" %}
+**Site.** The theme, the frame, page shapes and collections.
+{% /card %}
+
+{% card href="/library/behaviours/" %}
+**Behaviours.** What a visitor can do, with no script to write.
+{% /card %}
+
+{% card href="/library/animation/" %}
+**Animation.** What moves, and how to make it faster or still.
+{% /card %}
+
+{% card href="/docs/plugins/" %}
+**Plugins.** Add a metadata field, a block or a check of your own.
+{% /card %}
+{% /grid %}
+
+## Safety
+
+{% grid columns=2 %}
+{% card href="/docs/security-model/" %}
+**Security model.** Why content can’t run code, and what the browser enforces.
+{% /card %}
+
+{% card href="/docs/guard/" %}
+**The guard.** Holds a change to your site’s code until you approve it.
+{% /card %}
+{% /grid %}
+
+## Agents
+
+{% grid columns=2 %}
+{% card href="/docs/any-agent/" %}
+**Any agent, or none.** Which agents work, and how to work without one.
+{% /card %}
+
+{% card href="/docs/connectors/" %}
+**Recommended connectors.** Extras that let your agent see builds and search data.
+{% /card %}
+{% /grid %}
+
+## Hosting
+
+{% grid columns=2 %}
 {% card href="/docs/hosting/" %}
 **Hosting.** Cloudflare by default, and the other hosts that work.
 {% /card %}
 
-{% card href="/docs/troubleshooting/" %}
-**Troubleshooting.** Errors you might see, and what to do about each.
-{% /card %}
-{% /grid %}
-
-## Move a site over
-
-{% grid columns=2 %}
 {% card href="/docs/existing-astro-sites/" %}
 **Existing Astro sites.** Add Carapace to a site you already have.
 {% /card %}
@@ -60,29 +84,25 @@ New here? [Get started](/get-started/) sets up a site in about ten minutes.
 {% card href="/docs/moving-from-another-cms/" %}
 **Moving from another CMS.** What carries over, and how to keep your addresses.
 {% /card %}
-{% /grid %}
-
-## For developers
-
-{% grid columns=2 %}
-{% card href="/docs/developers/" %}
-**For developers.** The files, the commands, the options and what runs in CI.
-{% /card %}
-
-{% card href="/docs/plugins/" %}
-**Plugins.** Add a metadata field, a block or a check of your own.
-{% /card %}
-
-{% card href="/docs/connectors/" %}
-**Recommended connectors.** Extras that let your agent see builds and search data.
-{% /card %}
 
 {% card href="/docs/other-git-hosts/" %}
-**Another git host.** What changes when the repository isn't on GitHub.
+**Another git host.** What changes when the repository isn’t on GitHub.
 {% /card %}
 
 {% card href="/docs/self-hosting-the-guard/" %}
 **Hosting the guard yourself.** A copy of the guard on your own accounts.
+{% /card %}
+{% /grid %}
+
+## Help
+
+{% grid columns=2 %}
+{% card href="/docs/troubleshooting/" %}
+**Troubleshooting.** Errors you might see, and what to do about each.
+{% /card %}
+
+{% card href="/docs/developers/" %}
+**For developers.** The files, the commands, the settings and what runs in CI.
 {% /card %}
 {% /grid %}
 
