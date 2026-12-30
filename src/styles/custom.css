@@ -6,7 +6,7 @@
 
 /*
  * Manrope, the face of the wordmark and the headings. One variable file, weights 200 to 800,
- * Latin only, kept in the repo (SIL Open Font License, see src/assets/fonts/). Body text stays
+ * Latin only, kept in the repository (SIL Open Font License, see src/assets/fonts/). Body text stays
  * on the system fonts. Loaded here and not with Astro's <Font /> component, which writes a
  * <style> element into the page and so fails Carapace's own check.
  */
