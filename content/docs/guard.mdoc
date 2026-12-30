@@ -6,7 +6,7 @@ sectionLinks: true
 
 # The Carapace guard
 
-The guard is a free GitHub app. A change that only touches your site's content passes by itself. A change to your site's own code or settings waits until you sign in and approve it. A change to Carapace's core is refused. It is optional, and `npm create carapace` turns it on unless you say no.
+The guard is a free GitHub app. A change to your site's content, or to a file that can't run code such as a style or a picture, passes by itself. A change to your site's own code or settings waits until you sign in and approve it. A change to Carapace's core is refused. It is optional, and `npm create carapace` turns it on unless you say no.
 
 {% callout type="note" %}
 The guard is new. It has been run from start to finish on one test site, in Chrome, on 25 December 2026. The command on this page needs Carapace 0.1.7 or later.
@@ -19,7 +19,7 @@ Carapace's own checks run inside your repository, from the same files an agent c
 The guard sits outside your repository, where no change can reach it. That makes it the hard stop.
 
 - **The checks** catch a broken page, a tag that isn't allowed, or code in content. They need no setup.
-- **The guard** makes sure that anything other than content waits for you, and that the checks themselves can't be changed.
+- **The guard** makes sure that a change to your site's code or settings waits for you, and that the checks themselves can't be changed.
 
 ## The three answers
 
@@ -27,18 +27,20 @@ The guard reads the list of files a change touches, and gives one of three answe
 
 | Answer            | For a change that touches                                                                                              | What happens                                |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| **Passed**        | Only pages and pictures in `content/`, and the two lists of old addresses                                              | It can be merged. Nobody is asked.          |
-| **Needs your OK** | Your site's own files: styles, the layout, settings, blocks of your own, the menu, what the site installs              | It waits for you. One button approves it.   |
+| **Passed**        | Your content, and files that can't run code: styles, fonts, pictures, data files, notes, the site's name and menu      | It can be merged. Nobody is asked.          |
+| **Needs your OK** | Your site's own code and settings: the layout, blocks of your own, the settings file, what the site installs           | It waits for you. One button approves it.   |
 | **Not allowed**   | Carapace's core: the checks, the build's config, the security headers, the instructions agents read, a file of secrets | It can't be merged, and there is no button. |
 
 A change takes the strictest answer among its files. So one core file in a change of fifty pages makes the whole change "Not allowed", until that file is taken out.
 
-**Passed** covers a page (`.mdoc`) or a picture (`.png`, `.jpg`, `.webp`, `.avif` or `.gif`) inside `content/`, and `content/redirects.json` and `content/addresses.txt`, which the check reads line by line.
+**Passed** covers two kinds of file.
 
-**Needs your OK** is not a refusal. The change is still there, with its preview, waiting for you. Two files inside `content/` are here too.
+- **Content.** A page (`.mdoc`) or a picture inside `content/`, and `content/redirects.json` and `content/addresses.txt`, which the check reads line by line.
+- **A file that can't run code.** A stylesheet, a font, a picture outside `content/`, a data file, a text file, `content/site.json` and a file in `public/` such as `robots.txt`.
 
-- **`content/site.json`**, because it sets your site's name, address and menu. So the first change to a new site, which names it, waits for your approval.
-- **An `.svg` image**, because that kind of file can carry a script.
+The guard reads no file, so it can't tell a good stylesheet from a bad one. Your site's own check does that reading, and the rule on your main branch requires it to pass. It refuses a stylesheet that loads from another site, a picture that holds a script, a data file that doesn't parse, a link to another file, a program or an archive, and a key or a file of secrets. So a file in this group passes the guard, and still can't be merged if the check finds one of those in it.
+
+**Needs your OK** is not a refusal. The change is still there, with its preview, waiting for you. The check's comment on the pull request says what to look at first.
 
 **Not allowed** has no button on purpose. These files are what makes the other two answers true, and an approval nobody can judge is not protection. The check says where the change belongs instead. If you mean to leave Carapace's protection, you can turn the guard's rule off yourself, on your repository's Rules page.
 

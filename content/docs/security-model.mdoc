@@ -132,7 +132,7 @@ Three layers, and it matters which one does what.
 
 1. **The build gate.** Your host's build runs the same checks, so a change that breaks the rules fails the deploy and the live site stays on the last good version. This needs no setup.
 1. **A rule on `main`.** A GitHub ruleset requires a pull request and a passing check, and refuses a force push. So every change has a pull request and a preview before anyone can merge it.
-1. **The Carapace guard.** An optional GitHub app. A change that only touches content passes by itself. Anything else is held until you sign in and approve it. [The guard's page](/docs/guard/) has the steps.
+1. **The Carapace guard.** An optional GitHub app. A change to content, or to a file that can't run code, passes by itself. A change to your site's code or settings is held until you sign in and approve it, and a change to Carapace's core is refused. [The guard's page](/docs/guard/) has the steps.
 
 ### The checks stop a mistake. The guard is the hard stop.
 
