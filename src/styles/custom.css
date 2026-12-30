@@ -701,49 +701,12 @@ html:has(.library) {
   font-size: clamp(1.6rem, 3vw, 2.1rem);
 }
 
-/* The looks to try. The buttons are shown by the script that makes them work. */
-.looks {
-  margin-top: 2rem;
-}
-
-.looks ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.looks li + li {
-  margin: 0;
-}
-
-.looks button {
-  padding: 0.35rem 0.75rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: var(--paper);
-  color: var(--text);
-  font: inherit;
-  font-size: 0.88rem;
-  cursor: pointer;
-}
-
-.looks button[aria-pressed='true'] {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: #ffffff;
-}
-
-.looks-note {
-  margin: 0.8rem 0 0;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
 /*
- * Each look is a set of the theme's values, set on the frames only. A block reads nothing else,
- * so it is redrawn with no rule of its own changed. "Carapace's own" is what a new site starts with.
+ * The theme page draws one example four times: as this site has it, then in three other looks.
+ * Each look is a set of the theme's values, set on that one frame. A block reads nothing else,
+ * so it is redrawn with no rule of its own changed. The second is what a new site starts with.
  */
-[data-look='plain'] .library main > .section {
+.library main[data-page='theme'] > .section:nth-of-type(2) {
   --accent: #2f5bd3;
   --on-accent: #ffffff;
   --accent-ink: #2f5bd3;
@@ -751,7 +714,7 @@ html:has(.library) {
   --font-heading: var(--font);
 }
 
-[data-look='dark'] .library main > .section {
+.library main[data-page='theme'] > .section:nth-of-type(3) {
   --paper: #0d1b2a;
   --paper-2: #1b2b3c;
   --line: #2f4154;
@@ -788,7 +751,7 @@ html:has(.library) {
   color-scheme: dark;
 }
 
-[data-look='forest'] .library main > .section {
+.library main[data-page='theme'] > .section:nth-of-type(4) {
   --paper: #fbfaf5;
   --paper-2: #f1efe4;
   --line: #dfdccb;
@@ -811,7 +774,7 @@ html:has(.library) {
 }
 
 @media (max-width: 68rem) {
-  /* The looks are beside the page on a wide screen. Below that the page has no side column for them. */
+  /* Below this width the page has no side column for the list of its sections. */
   .library .toc {
     display: none;
   }

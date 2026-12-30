@@ -1,0 +1,61 @@
+---
+title: frame
+description: The frame around every page of a Carapace site. The header, the menu, the footer and a notice, most of it set in one small file.
+sectionLinks: true
+---
+
+# frame
+
+The frame is what every page sits in: the header with the site’s name and menu, and the footer. A site has one, and Carapace draws it.
+
+## What is set with no code
+
+Most of the frame is a few lines in `content/site.json`.
+
+```json
+{
+  "name": "Mill Lane Cycles",
+  "nav": [
+    { "label": "Repairs", "href": "/repairs/" },
+    { "label": "Prices", "href": "/prices/" }
+  ],
+  "action": { "label": "Book a day", "href": "/book/" },
+  "notice": "Closed 24 December to 2 January."
+}
+```
+
+{% table %}
+- Line
+- What it sets
+---
+- `name`
+- The site’s name, in the header and in search results.
+---
+- `nav`
+- The menu. Past three links it folds behind a button on a phone.
+---
+- `action`
+- One button at the end of the header.
+---
+- `notice`
+- One line across the top of every page. Take it out when it is over.
+---
+- `colourSwitch`
+- A switch between light and dark, for the visitor to pick.
+{% /table %}
+
+## What Carapace does by itself
+
+- A page inside a folder shows the way back up.
+- The menu marks the page a visitor is on.
+- A link at the very top skips to the page’s content, for a keyboard.
+
+## A logo, or a footer of the site’s own
+
+These go in the site’s layout, `src/layouts/Site.astro`, which fills named places in Carapace’s frame: the head, the brand, the end of the header, and the footer. It is the site’s code, so a change to it waits for the owner’s approval.
+
+A logo saved as `src/assets/logo.svg` is also drawn on the picture a shared link shows.
+
+## Colours and fonts
+
+Not here. The frame reads the [theme](/library/theme/) like every block does.

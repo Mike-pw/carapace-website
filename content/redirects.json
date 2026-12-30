@@ -6,6 +6,7 @@
   { "from": "/compare/vs-astro-starters/", "to": "/compare/astro-alone/" },
   { "from": "/library/entries/", "to": "/library/collection/" },
   { "from": "/library/media/", "to": "/library/embed/" },
+  { "from": "/library/motion/", "to": "/library/animation/" },
   { "from": "/library/stats/", "to": "/library/stat/" },
   { "from": "/library/plans/", "to": "/library/plan/" },
   { "from": "/library/people/", "to": "/library/person/" },

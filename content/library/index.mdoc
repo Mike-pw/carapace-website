@@ -1,12 +1,58 @@
 ---
 title: Library
-description: Every block a Carapace site is built from, each drawn with its Markdoc and its options.
+description: What a Carapace site is made of, from its theme down to each block, drawn with its Markdoc and its options.
 sectionLinks: true
 ---
 
 # Library
 
-A Carapace page is Markdown plus blocks. These 30 come with it and cover most of what a site needs. Each has a page that draws it, with its Markdoc and its options. A site can add blocks of its own, and a [plugin](/docs/plugins/) can bring more.
+A site has a theme. A page has a shape. And a page is Markdown plus blocks, each with its options and its behaviours. This library goes in that order, from the whole site down to one block.
+
+30 blocks come with Carapace and cover most of what a site needs. Each has a page that draws it, with its Markdoc and its options. A site can add blocks of its own, and a [plugin](/docs/plugins/) can bring more.
+
+## Site
+
+{% grid columns=3 %}
+{% card href="/library/theme/" %}
+### theme
+
+Colours, fonts, corners and space, set once.
+{% /card %}
+
+{% card href="/library/frame/" %}
+### frame
+
+The header, the menu and the footer.
+{% /card %}
+
+{% card href="/library/animation/" %}
+### animation
+
+What moves, and how fast.
+{% /card %}
+
+{% card href="/library/behaviours/" %}
+### behaviours
+
+What a visitor can do, with no script.
+{% /card %}
+{% /grid %}
+
+## Page
+
+{% grid columns=3 %}
+{% card href="/library/shape/" %}
+### shape
+
+How wide a page is, and what sits beside it.
+{% /card %}
+
+{% card href="/library/collections/" %}
+### collections
+
+Many pages of one kind, such as posts.
+{% /card %}
+{% /grid %}
 
 ## Layout
 
@@ -223,27 +269,5 @@ One person.
 ### quote
 
 What someone said, with their name.
-{% /card %}
-{% /grid %}
-
-## Look and motion
-
-{% grid columns=3 %}
-{% card href="/library/theme/" %}
-### theme
-
-Colours, fonts, corners and space, set once.
-{% /card %}
-
-{% card href="/library/motion/" %}
-### motion
-
-What moves, and how fast.
-{% /card %}
-
-{% card href="/library/behaviours/" %}
-### behaviours
-
-What a visitor can do, with no script.
 {% /card %}
 {% /grid %}

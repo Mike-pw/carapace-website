@@ -1,6 +1,22 @@
 {
   "groups": [
     {
+      "title": "Site",
+      "names": [
+        "theme",
+        "frame",
+        "animation",
+        "behaviours"
+      ]
+    },
+    {
+      "title": "Page",
+      "names": [
+        "shape",
+        "collections"
+      ]
+    },
+    {
       "title": "Layout",
       "names": [
         "hero",
@@ -72,14 +88,6 @@
       "names": [
         "person",
         "quote"
-      ]
-    },
-    {
-      "title": "Look and motion",
-      "names": [
-        "theme",
-        "motion",
-        "behaviours"
       ]
     }
   ]
