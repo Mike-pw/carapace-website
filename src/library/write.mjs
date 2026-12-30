@@ -172,6 +172,87 @@ ${fence('![A bike on a repair stand in the workshop](./workshop.jpg)')}
 /** An example drawn in a frame, with its Markdoc under it. */
 const both = (markdoc) => ['{% section %}', markdoc.trimEnd(), '{% /section %}', '', fence(markdoc)].join('\n');
 
+/**
+ * The behaviours: each is one finished job a visitor can set off, and a block either comes with it or
+ * takes it as an option. Which blocks take an option is read from the registry, so this can't drift.
+ * `example` is drawn on the behaviours page, under the behaviour's name.
+ */
+const takes = (option) => Object.keys(registry).filter((name) => Object.hasOwn(registry[name].attributes, option));
+const behaviours = [
+  { title: 'Step through', what: 'Buttons move a row on by one item.', blocks: ['carousel'], example: registry.carousel.example },
+  { title: 'Show one at a time', what: 'A row of labels, and only the chosen part shows.', blocks: ['tab'], example: registry.tab.example },
+  { title: 'Open and shut', what: 'A line that opens to show what is under it.', blocks: ['details'], example: registry.details.example },
+  {
+    title: 'Search box',
+    what: 'A box above a list that leaves only the items holding what is typed.',
+    option: 'filter',
+    example: `{% grid columns=3 filter="Search the services" %}
+{% card %}
+**Tune-up.** Brakes and gears.
+{% /card %}
+
+{% card %}
+**Wheel build.** Laced by hand.
+{% /card %}
+
+{% card %}
+**Full service.** Everything, stripped and cleaned.
+{% /card %}
+{% /grid %}`,
+  },
+  { title: 'Sums', what: 'A value the visitor sets, a formula, and the answer in a sentence.', blocks: ['input', 'calc', 'output'], example: registry.input.example },
+  { title: 'Show while true', what: 'The block shows only while a formula is true.', option: 'visible', shownWith: 'Sums' },
+  { title: 'Close', what: 'A button that closes a notice. It stays closed for that visitor until its words change.', option: 'close', example: `{% callout type="note" close=true %}\nWe are closed on public holidays.\n{% /callout %}` },
+  { title: 'Open large', what: 'A picture opens over the page when it is pressed.', option: 'lightbox', seeBlock: 'gallery' },
+  {
+    title: 'Count up',
+    what: 'A figure runs up to its value when it is scrolled to.',
+    option: 'count',
+    example: `{% grid columns=3 %}
+{% stat value="1,200" label="bikes repaired a year" count=true /%}
+
+{% stat value="38" label="years on Mill Lane" count=true /%}
+
+{% stat value="4.9" label="out of 5 from our customers" count=true /%}
+{% /grid %}`,
+  },
+  {
+    title: 'Fade in on scroll',
+    what: 'The block fades in when it is scrolled to.',
+    option: 'reveal',
+    written: `{% grid columns=2 reveal=true %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}`,
+  },
+  { title: 'Send', what: 'A form sends what was typed, and says so on the page.', blocks: ['form'], seeBlock: 'form' },
+].map((behaviour) => ({ ...behaviour, blocks: behaviour.blocks ?? takes(behaviour.option) }));
+const linked = (names) => names.map((name) => `[${name}](/library/${name}/)`).join(', ');
+const anchor = (title) => title.toLowerCase().replaceAll(' ', '-');
+/** The behaviours of one block, as a section of its page. Nothing for a block that has none. */
+const behavioursOf = (name) => {
+  const own = behaviours.filter(({ blocks }) => blocks.includes(name));
+  if (own.length === 0) return '';
+  return `## Behaviours
+
+What a visitor can do with this block. The [behaviours](/library/behaviours/) page has every one, and the blocks that take it.
+
+{% table %}
+- Behaviour
+- What it does
+- How
+---
+${own.map(({ title, what, option }) => [`- [${title}](/library/behaviours/#${anchor(title)})`, `- ${what}`, `- ${option ? `Set ${code(option)}` : 'Comes with the block'}`].join('\n')).join('\n---\n')}
+{% /table %}
+
+`;
+};
+
 // What a site has that is no block: its look, what moves, and what a visitor can do. The package's guides for agents hold the same facts.
 Object.assign(byHand, {
   theme: `---
@@ -186,10 +267,66 @@ A site’s look is a short list of named values: its colours, fonts, corners, sp
 
 ## Example
 
-Pick a look under **Try a look**, beside this page. The frame below is redrawn, and no block in it has changed.
+The same content, four times. No block in it changes, only the theme’s values.
+
+### This site
 
 {% section %}
-### Tune-up {% badge label="Popular" tone="accent" /%}
+#### Tune-up {% badge label="Popular" tone="accent" /%}
+
+Brakes, gears and wheels checked, in a day.
+
+{% stack direction="row" gap="sm" %}
+{% button href="/library/button/" label="Book a day" /%}
+
+{% button href="/library/button/" label="See the prices" tone="plain" /%}
+{% /stack %}
+
+{% callout type="tip" %}
+Bring the bike before ten and ride it home the same day.
+{% /callout %}
+{% /section %}
+
+### What a new site starts with
+
+{% section %}
+#### Tune-up {% badge label="Popular" tone="accent" /%}
+
+Brakes, gears and wheels checked, in a day.
+
+{% stack direction="row" gap="sm" %}
+{% button href="/library/button/" label="Book a day" /%}
+
+{% button href="/library/button/" label="See the prices" tone="plain" /%}
+{% /stack %}
+
+{% callout type="tip" %}
+Bring the bike before ten and ride it home the same day.
+{% /callout %}
+{% /section %}
+
+### Dark and round
+
+{% section %}
+#### Tune-up {% badge label="Popular" tone="accent" /%}
+
+Brakes, gears and wheels checked, in a day.
+
+{% stack direction="row" gap="sm" %}
+{% button href="/library/button/" label="Book a day" /%}
+
+{% button href="/library/button/" label="See the prices" tone="plain" /%}
+{% /stack %}
+
+{% callout type="tip" %}
+Bring the bike before ten and ride it home the same day.
+{% /callout %}
+{% /section %}
+
+### Square and still
+
+{% section %}
+#### Tune-up {% badge label="Popular" tone="accent" /%}
 
 Brakes, gears and wheels checked, in a day.
 
@@ -249,7 +386,7 @@ The values go in \`src/styles/custom.css\`. Only the ones that change are writte
 ---
 - Motion
 - \`--speed\`, \`--ease\`
-- How fast anything moves. See [motion](/library/motion/).
+- How fast anything moves. See [animation](/library/animation/).
 {% /table %}
 
 ## Light and dark
@@ -275,13 +412,212 @@ A font is a file in the site’s own folder, never a link to another site. Two f
 - **Text that can’t be read.** Text and what it sits on must reach 4.5 to 1, in light and in dark. The check names the pair.
 - **A name that is a typo**, such as \`--acent\`. That line would change nothing.
 `,
-  motion: `---
-title: motion
-description: What moves on a Carapace site with nothing written, how to make it faster, slower or still, and the four rules for motion of a site's own.
+  frame: `---
+title: frame
+description: The frame around every page of a Carapace site. The header, the menu, the footer and a notice, most of it set in one small file.
 sectionLinks: true
 ---
 
-# motion
+# frame
+
+The frame is what every page sits in: the header with the site’s name and menu, and the footer. A site has one, and Carapace draws it.
+
+## What is set with no code
+
+Most of the frame is a few lines in \`content/site.json\`.
+
+\`\`\`json
+{
+  "name": "Mill Lane Cycles",
+  "nav": [
+    { "label": "Repairs", "href": "/repairs/" },
+    { "label": "Prices", "href": "/prices/" }
+  ],
+  "action": { "label": "Book a day", "href": "/book/" },
+  "notice": "Closed 24 December to 2 January."
+}
+\`\`\`
+
+{% table %}
+- Line
+- What it sets
+---
+- \`name\`
+- The site’s name, in the header and in search results.
+---
+- \`nav\`
+- The menu. Past three links it folds behind a button on a phone.
+---
+- \`action\`
+- One button at the end of the header.
+---
+- \`notice\`
+- One line across the top of every page. Take it out when it is over.
+---
+- \`colourSwitch\`
+- A switch between light and dark, for the visitor to pick.
+{% /table %}
+
+## What Carapace does by itself
+
+- A page inside a folder shows the way back up.
+- The menu marks the page a visitor is on.
+- A link at the very top skips to the page’s content, for a keyboard.
+
+## A logo, or a footer of the site’s own
+
+These go in the site’s layout, \`src/layouts/Site.astro\`, which fills named places in Carapace’s frame: the head, the brand, the end of the header, and the footer. It is the site’s code, so a change to it waits for the owner’s approval.
+
+A logo saved as \`src/assets/logo.svg\` is also drawn on the picture a shared link shows.
+
+## Colours and fonts
+
+Not here. The frame reads the [theme](/library/theme/) like every block does.
+`,
+  shape: `---
+title: shape
+description: The three shapes a Carapace page can take. A plain page, a landing page as wide as the header, an article with its sections listed, and docs with a menu.
+sectionLinks: true
+---
+
+# shape
+
+A page’s shape is how wide it is and what sits beside it. It is one line in the page’s metadata, and a page with no line is a plain column of text.
+
+## The shapes
+
+{% table %}
+- Shape
+- What the page gets
+- For
+---
+- None
+- One column, at the width that reads well.
+- A contact page, a privacy page, most pages.
+---
+- \`landing\`
+- The page is as wide as the header, so blocks can run in columns and bands.
+- A home page, a pricing page.
+---
+- \`article\`
+- A list of the page’s sections beside it, and a link on each heading.
+- A long post or a guide.
+---
+- \`docs\`
+- That list, and a menu of the pages in the same folder.
+- A set of pages read in order. This page has it.
+{% /table %}
+
+## How it is written
+
+\`\`\`markdoc
+---
+title: Prices
+description: What a repair costs, from a puncture to a full service.
+shape: landing
+---
+\`\`\`
+
+## The rest of a page’s metadata
+
+{% table %}
+- Line
+- What it does
+---
+- \`title\` \\*
+- The page’s name, in the browser’s tab and in search results.
+---
+- \`description\` \\*
+- The line under it in a search result, and on a shared link.
+---
+- \`order\`
+- Where the page comes in a \`docs\` menu.
+---
+- \`sectionLinks\`
+- A link on each heading, on a page of any shape.
+{% /table %}
+
+\\* Required.
+
+## Many pages of one kind
+
+A blog post, a recipe or an event is a page like any other, with fields of its own. That is a [collection](/library/collections/).
+`,
+  collections: `---
+title: collections
+description: A Carapace collection is many pages of one kind, such as posts, recipes or events. Each is one file, with the same fields, held by the check.
+sectionLinks: true
+---
+
+# collections
+
+When a site has many of one kind of thing, such as posts, recipes, events or people, it is a collection. Each entry is one file in a folder, every entry has the same fields, and the check holds each one to them.
+
+## The three parts
+
+1. **The fields**, named once in \`carapace.settings.json\`.
+2. **One file for each entry**, in the collection’s folder in \`content/\`.
+3. **A page that shows them**, with the [collection](/library/collection/) block.
+
+## The fields
+
+\`\`\`json
+{
+  "collections": {
+    "recipes": {
+      "pages": true,
+      "fields": {
+        "serves": { "type": "number", "required": true },
+        "minutes": { "type": "number", "label": "Takes (minutes)" },
+        "kind": { "type": "string", "values": ["hot", "cold"] }
+      }
+    }
+  }
+}
+\`\`\`
+
+\`"pages": true\` gives each entry a page of its own. Without it, entries only show in a list.
+
+## An entry
+
+\`content/recipes/hot-toddy.mdoc\`, which becomes the page \`/recipes/hot-toddy/\`.
+
+\`\`\`markdoc
+---
+title: Hot toddy
+description: Whisky, honey and lemon in hot water, for a cold night.
+serves: 1
+minutes: 5
+kind: hot
+---
+
+# Hot toddy
+
+Warm the glass first.
+\`\`\`
+
+An entry is a page, so it takes a [shape](/library/shape/) and any block.
+
+## Showing them
+
+The [collection](/library/collection/) block lists the entries on any page, sorted, filtered or cut to the newest few. Its page has every option.
+
+## What the check holds
+
+- A required field that is missing, with the file and the line.
+- A value that is not one the field takes, such as \`kind: warm\`.
+
+## When not to
+
+Three cards that won’t grow are a [grid](/library/grid/) of [card](/library/card/) blocks, written in the page.
+`,
+  animation: `---
+title: animation
+description: What moves on a Carapace site with nothing written, how to make it faster, slower or still, and the four rules for animation of a site's own.
+sectionLinks: true
+---
+
+# animation
 
 A site moves a little with nothing written. All of it runs at the theme’s speed, and none of it runs for a visitor who has asked their device for less motion.
 
@@ -319,7 +655,7 @@ One page also fades into the next, and a [carousel](/library/carousel/) glides b
 
 ## On scroll
 
-Two more are options on a block, for when motion is asked for. Both are on the [behaviours](/library/behaviours/) page: \`reveal\` fades a block in as it is scrolled to, and \`count\` runs a figure up to its value.
+Two more are options on a block, for when animation is asked for. Both are on the [behaviours](/library/behaviours/) page: \`reveal\` fades a block in as it is scrolled to, and \`count\` runs a figure up to its value.
 
 ## Faster, slower or still
 
@@ -332,9 +668,9 @@ Two names in \`src/styles/custom.css\`. \`--speed: 0s\` turns all of it off.
 }
 \`\`\`
 
-The looks under **Try a look** differ in this too: one is slower and one is still.
+The four looks on the [theme](/library/theme/) page differ in this too: one is slower and one is still.
 
-## Motion of a site’s own
+## Animation of a site’s own
 
 It goes in \`src/styles/custom.css\`. Four rules, and the check says nothing:
 
@@ -355,96 +691,32 @@ It goes in \`src/styles/custom.css\`. Four rules, and the check says nothing:
 `,
   behaviours: `---
 title: behaviours
-description: What a visitor can do on a Carapace page with no script written. Tabs, a search box, sums, show and hide, fade in on scroll, and more.
+description: What a visitor can do on a Carapace page with no script written, and which blocks take each one. Tabs, a search box, sums, and more.
 sectionLinks: true
 ---
 
 # behaviours
 
-What a visitor can do on a page, with no script written. Each is a block or an option on one, so it is content like any other. With scripts off, every one still reads as a plain page.
+A behaviour is one thing a visitor can do: step through a row, search a list, open a picture large. A block either comes with one or takes it as an option, so a behaviour is content like any other and no script is written. With scripts off, the block under it still reads as a plain page.
 
-## Tabs
+## Every behaviour
 
-[tab](/library/tab/) blocks, one after another.
+{% table %}
+- Behaviour
+- What it does
+- Blocks
+- How
+---
+${behaviours.map(({ title, what, blocks, option }) => [`- [${title}](#${anchor(title)})`, `- ${what}`, `- ${linked(blocks)}`, `- ${option ? code(option) : 'Comes with the block'}`].join('\n')).join('\n---\n')}
+{% /table %}
 
-${both(registry.tab.example)}
+${behaviours
+  .map(
+    ({ title, what, blocks, option, example, written, shownWith, seeBlock }) => `## ${title}
 
-## A search box over a list
-
-\`filter\` on a [grid](/library/grid/), a [stack](/library/stack/) or a [collection](/library/collection/). Its value is the box’s label.
-
-${both(`{% grid columns=3 filter="Search the services" %}
-{% card %}
-**Tune-up.** Brakes and gears.
-{% /card %}
-
-{% card %}
-**Wheel build.** Laced by hand.
-{% /card %}
-
-{% card %}
-**Full service.** Everything, stripped and cleaned.
-{% /card %}
-{% /grid %}`)}
-
-## Sums
-
-[input](/library/input/), [calc](/library/calc/) and [output](/library/output/): a value the visitor sets, a formula, and the answer in a sentence. \`visible\` shows a block only while a formula is true.
-
-${both(registry.input.example)}
-
-## Show and hide
-
-The [details](/library/details/) block.
-
-${both(registry.details.example)}
-
-## A notice that can be closed
-
-\`close\` on a [callout](/library/callout/). It stays closed for that visitor until its words change.
-
-${both(`{% callout type="note" close=true %}
-We are closed on public holidays.
-{% /callout %}`)}
-
-## Fade in on scroll
-
-\`reveal\` on a [section](/library/section/), a [grid](/library/grid/) or a [figure](/library/figure/). It is decoration, so it is left out unless motion is asked for.
-
-${fence(`{% grid columns=2 reveal=true %}
-{% card %}
-**Starter.** For one site.
-{% /card %}
-
-{% card %}
-**Team.** For a few people.
-{% /card %}
-{% /grid %}`)}
-
-## Figures that count up
-
-\`count\` on a [stat](/library/stat/).
-
-${both(`{% grid columns=3 %}
-{% stat value="1,200" label="bikes repaired a year" count=true /%}
-
-{% stat value="38" label="years on Mill Lane" count=true /%}
-
-{% stat value="4.9" label="out of 5 from our customers" count=true /%}
-{% /grid %}`)}
-
-## A row that scrolls
-
-The [carousel](/library/carousel/) block, with buttons to step through it.
-
-${both(registry.carousel.example)}
-
-## Also built in
-
-- **Pictures that open large**: the [gallery](/library/gallery/) block.
-- **A form that sends**: the [form](/library/form/) block.
-- **A Copy button on code**: every code block has one.
-- **Light and dark, picked by the visitor**: on the [theme](/library/theme/) page.
+${what} ${option ? `Set ${code(option)} on ${blocks.length === 1 ? 'a' : 'any of'} ${linked(blocks)}.` : `It comes with ${linked(blocks)}.`}${shownWith ? ` It is in the example under [${shownWith}](#${anchor(shownWith)}).` : ''}${seeBlock ? ` Its page has it live.` : ''}${written ? ' It is decoration, so it is left out unless animation is asked for.' : ''}${example ? `\n\n${both(example)}` : ''}${written ? `\n\n${fence(written)}` : ''}`,
+  )
+  .join('\n\n')}
 
 ## Something else
 
@@ -455,15 +727,16 @@ A site can have a script of its own for what is not here. It is the site’s cod
 // The groups, and the blocks in each, from the most used to the least. The words are the ones other
 // libraries use, so nobody has to learn ours. A block the registry gains shows under "More" until it is placed.
 const placed = {
+  // From the widest to the narrowest: what the whole site has, then what a page has, then the blocks a page is made of.
+  Site: ['theme', 'frame', 'animation', 'behaviours'],
+  Page: ['shape', 'collections'],
   Layout: ['hero', 'section', 'grid', 'stack', 'aside'],
   Input: ['button', 'form', 'input', 'calc', 'output'],
   Text: ['markdown', 'card', 'callout', 'details', 'tab', 'steps', 'badge', 'icon'],
   Media: ['image', 'figure', 'gallery', 'carousel', 'embed', 'logos'],
   Data: ['table', 'stat', 'plan', 'timeline', 'collection', 'business'],
   Social: ['person', 'quote'],
-  // Not blocks: what the whole site has. Each is a page written above.
-  'Look and motion': ['theme', 'motion', 'behaviours'],
-};
+  };
 const known = (names) => names.filter((name) => Object.hasOwn(registry, name) || Object.hasOwn(byHand, name) || name.endsWith('-field'));
 const unplaced = Object.keys(registry).filter((name) => !Object.values(placed).flat().includes(name)).sort();
 // What is only ever part of another block sits inside it: the kinds of field in the form.
@@ -637,14 +910,17 @@ sectionLinks: true
 
 ${block.description} ${block.useWhen}
 
-${Object.keys(block.attributes).length > 0 ? '[Options](#options)\n\n' : ''}## Example
+${[Object.keys(block.attributes).length > 0 ? '[Options](#options)' : '', behavioursOf(name) ? '[Behaviours](#behaviours)' : ''].filter(Boolean).join(' · ')}
+
+## Example
 
 ${notDrawn[name] ? `${notDrawn[name]}\n\n` : ''}${drawn(name, example, 3)}
 
 ${together[name] ? `## ${togetherTitle[name] ?? 'Together'}\n\n${drawn(name, together[name], 3)}\n\n` : ''}${name === 'icon' ? `## Every icon\n\nThe name under each one is what goes in \`name\`.\n\n{% icons /%}\n\n` : ''}${name === 'form' ? `## Every field\n\nEach kind of field a form takes, drawn here outside a form, so nothing is sent. Each has its own page.\n\n{% section %}\n${Object.entries(fields).map(([kind, field]) => fieldTag(kind, field)).join('\n\n')}\n\n{% field kind="button" label="Send message" /%}\n{% /section %}\n\n${Object.keys(fields).map((kind) => `- [${kind} field](/library/${kind}-field/)`).join('\n')}\n\n` : ''}## Options
 
 ${table(block)}
-${options
+
+${behavioursOf(name)}${options
   .map(
     ([attribute, { description, values, default: usual }]) => `
 ## ${attribute}
@@ -664,7 +940,10 @@ const short = (text) => `${text.match(/^[^.:]+/)[0].trim()}.`;
 // Where the first sentence is still too long for a card, a shorter one written by hand.
 const shorter = {
   theme: 'Colours, fonts, corners and space, set once.',
-  motion: 'What moves, and how fast.',
+  animation: 'What moves, and how fast.',
+  frame: 'The header, the menu and the footer.',
+  shape: 'How wide a page is, and what sits beside it.',
+  collections: 'Many pages of one kind, such as posts.',
   behaviours: 'What a visitor can do, with no script.',
   gallery: 'Pictures in a grid, cropped to one shape.',
   business: 'The business’s address, phone and hours.',
@@ -677,13 +956,15 @@ const blurb = (name) => shorter[name] ?? short(registry[name]?.description ?? (n
 /** The front page: every block under its group, most used first. */
 const index = page(`---
 title: Library
-description: Every block a Carapace site is built from, each drawn with its Markdoc and its options.
+description: What a Carapace site is made of, from its theme down to each block, drawn with its Markdoc and its options.
 sectionLinks: true
 ---
 
 # Library
 
-A Carapace page is Markdown plus blocks. These ${Object.keys(registry).length} come with it and cover most of what a site needs. Each has a page that draws it, with its Markdoc and its options. A site can add blocks of its own, and a [plugin](/docs/plugins/) can bring more.
+A site has a theme. A page has a shape. And a page is Markdown plus blocks, each with its options and its behaviours. This library goes in that order, from the whole site down to one block.
+
+${Object.keys(registry).length} blocks come with Carapace and cover most of what a site needs. Each has a page that draws it, with its Markdoc and its options. A site can add blocks of its own, and a [plugin](/docs/plugins/) can bring more.
 
 ${groups
   .map(

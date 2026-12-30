@@ -1,0 +1,68 @@
+---
+title: shape
+description: The three shapes a Carapace page can take. A plain page, a landing page as wide as the header, an article with its sections listed, and docs with a menu.
+sectionLinks: true
+---
+
+# shape
+
+A page’s shape is how wide it is and what sits beside it. It is one line in the page’s metadata, and a page with no line is a plain column of text.
+
+## The shapes
+
+{% table %}
+- Shape
+- What the page gets
+- For
+---
+- None
+- One column, at the width that reads well.
+- A contact page, a privacy page, most pages.
+---
+- `landing`
+- The page is as wide as the header, so blocks can run in columns and bands.
+- A home page, a pricing page.
+---
+- `article`
+- A list of the page’s sections beside it, and a link on each heading.
+- A long post or a guide.
+---
+- `docs`
+- That list, and a menu of the pages in the same folder.
+- A set of pages read in order. This page has it.
+{% /table %}
+
+## How it is written
+
+```markdoc
+---
+title: Prices
+description: What a repair costs, from a puncture to a full service.
+shape: landing
+---
+```
+
+## The rest of a page’s metadata
+
+{% table %}
+- Line
+- What it does
+---
+- `title` *
+- The page’s name, in the browser’s tab and in search results.
+---
+- `description` *
+- The line under it in a search result, and on a shared link.
+---
+- `order`
+- Where the page comes in a `docs` menu.
+---
+- `sectionLinks`
+- A link on each heading, on a page of any shape.
+{% /table %}
+
+\* Required.
+
+## Many pages of one kind
+
+A blog post, a recipe or an event is a page like any other, with fields of its own. That is a [collection](/library/collections/).

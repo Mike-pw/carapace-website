@@ -46,6 +46,7 @@
 /get-started/manual/
 /get-started/with-claude/
 /library/
+/library/animation/
 /library/aside/
 /library/badge/
 /library/behaviours/
@@ -58,6 +59,7 @@
 /library/checkbox-field/
 /library/choice-field/
 /library/collection/
+/library/collections/
 /library/date-field/
 /library/details/
 /library/email-field/
@@ -65,6 +67,7 @@
 /library/entries/
 /library/figure/
 /library/form/
+/library/frame/
 /library/gallery/
 /library/grid/
 /library/hero/
@@ -75,7 +78,6 @@
 /library/long-text-field/
 /library/markdown/
 /library/media/
-/library/motion/
 /library/number-field/
 /library/output/
 /library/people/
@@ -85,6 +87,7 @@
 /library/plans/
 /library/quote/
 /library/section/
+/library/shape/
 /library/stack/
 /library/stat/
 /library/stats/
