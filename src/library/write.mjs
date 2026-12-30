@@ -870,6 +870,30 @@ That is {% output value="share" format="percent" /%} off.
 `,
 };
 /** What the hand-made example of a block is called, where "Together" is not what it shows. */
+/** What can't be drawn twice on one page is shown as pictures of a real page, each with the Markdoc that made it. */
+const heroLayouts = {
+  split: 'The hero with the picture beside the words',
+  stacked: 'The hero with the words centred and the picture under them',
+  cover: 'The hero with the picture behind the words, darkened, from edge to edge',
+};
+const heroWith = (layout) => `{% hero image="./workshop.jpg" alt="Two people repairing a bicycle"${layout === 'split' ? '' : ` layout="${layout}"`} %}
+# Bikes fixed while you wait
+
+Repairs, parts and honest advice since 1987.
+
+{% button href="/contact/" label="Book a repair" /%}
+{% /hero %}`;
+const pictured = {
+  hero: `
+## layout
+
+Where the picture goes. A page takes one hero, so each layout is shown here as a picture of a real page.
+
+${Object.entries(heroLayouts)
+  .map(([layout, alt]) => `### ${layout}${layout === 'split' ? ' (default)' : ''}\n\n![${alt}](./hero-${layout}.jpg)\n\n${fence(heroWith(layout))}`)
+  .join('\n\n')}
+`,
+};
 const togetherTitle = { input: 'Every kind', output: 'As a percent' };
 // The registry's gallery and carousel hold two things each, which is the least that shows them. Three shows what they are for.
 const more = {
@@ -968,7 +992,7 @@ ${together[name] ? `## ${togetherTitle[name] ?? 'Together'}\n\n${drawn(name, tog
 
 ${table(block)}
 
-${behavioursOf(name)}${animationsOf(name)}${name === 'icon' ? `## Every icon\n\nThe name under each one is what goes in \`name\`.\n\n{% icons /%}\n` : ''}${options
+${behavioursOf(name)}${animationsOf(name)}${name === 'icon' ? `## Every icon\n\nThe name under each one is what goes in \`name\`.\n\n{% icons /%}\n` : ''}${pictured[name] ?? ''}${options
   .map(
     ([attribute, { description, values, default: usual }]) => `
 ## ${attribute}
@@ -1049,6 +1073,7 @@ files['image/workshop.jpg'] = null;
 for (const [kind, field] of Object.entries(fields)) files[`${kind}-field/index.mdoc`] = page(fieldPage(kind, field));
 for (const [name, block] of Object.entries(registry)) {
   files[`${name}/index.mdoc`] = usage(name, block);
+  for (const [, file] of (pictured[name] ?? '').matchAll(/\]\(\.\/([\w-]+\.jpg)\)/g)) files[`${name}/${file}`] = null;
   for (const [, file] of shown(name, block).matchAll(/\.\/([\w-]+\.jpg)/g)) if (!notDrawn[name]) files[`${name}/${file}`] = null;
 }
 
