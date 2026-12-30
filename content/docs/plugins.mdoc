@@ -18,8 +18,7 @@ Carapace's own blocks and checks are plugins too. They run through the same hook
 
 List it in `src/blocks.mjs`. That is the only place.
 
-```js
-// src/blocks.mjs
+```js {% title="src/blocks.mjs" %}
 import reviews from '../plugins/reviews.mjs';
 
 export const plugins = [reviews()];

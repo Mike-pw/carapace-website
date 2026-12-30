@@ -55,16 +55,14 @@ The aim is a list that shrinks to nothing. Two limits keep it honest.
 
 Four small files. The first is the Astro config. On a site with no other integration it is two lines.
 
-```js
-// astro.config.mjs
+```js {% title="astro.config.mjs" %}
 import site from '@carapace-cms/astro/config';
 export default site();
 ```
 
 A site with other integrations adds both itself, with Carapace first.
 
-```js
-// astro.config.mjs
+```js {% title="astro.config.mjs" %}
 import markdoc from '@astrojs/markdoc';
 import carapace from '@carapace-cms/astro';
 import { defineConfig } from 'astro/config';
@@ -76,16 +74,14 @@ export default defineConfig({
 
 The second gives Markdoc Carapace's blocks. `@astrojs/markdoc` reads its config only from this file, so the integration can't supply it for you.
 
-```js
-// markdoc.config.mjs
+```js {% title="markdoc.config.mjs" %}
 import carapaceMarkdoc from '@carapace-cms/astro/markdoc';
 export default { extends: [carapaceMarkdoc()] };
 ```
 
 The third defines the `pages` collection, with the metadata rules. Astro reads collections only from this file.
 
-```ts
-// src/content.config.ts
+```ts {% title="src/content.config.ts" %}
 import { pages } from '@carapace-cms/astro/content';
 export const collections = { pages: pages() };
 ```

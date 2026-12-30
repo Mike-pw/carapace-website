@@ -69,7 +69,7 @@ The check does three more things. Each needs nothing installed.
 
 The site’s settings go in `carapace.settings.json`, at its root. All of them are optional.
 
-```json
+```json {% title="carapace.settings.json" %}
 {
   "layout": "./src/layouts/Site.astro",
   "forms": {
@@ -85,7 +85,7 @@ The site’s settings go in `carapace.settings.json`, at its root. All of them a
 
 `astro.config.mjs` is two lines and has no reason to change. With the guard on, a change to it is refused.
 
-```js
+```js {% title="astro.config.mjs" %}
 import site from '@carapace-cms/astro/config';
 export default site();
 ```
