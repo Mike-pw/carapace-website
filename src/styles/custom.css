@@ -449,6 +449,14 @@ a.card-accent h3::after {
   margin-top: 2rem;
 }
 
+/* The home page's figures are words ("No database"), so on a phone each takes a row and none wraps. */
+@media (max-width: 39.99rem) {
+  .home .grid:has(> .stat) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.5rem;
+  }
+}
+
 /* A row of links in a reading page is a row of buttons. */
 .prose .stack-row > p > a {
   display: inline-flex;

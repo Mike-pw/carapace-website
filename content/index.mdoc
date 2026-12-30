@@ -54,27 +54,27 @@ You say what you want in plain words. A machine checks everything after that.
 
 {% grid columns=2 %}
 {% card %}
-### 1. Ask
+### {% icon name="message-circle" /%} 1. Ask
 
-"Add a pricing page with three plans." Your agent reads the site's rules first.
+"Add a pricing page." Your agent reads the site's rules first.
 {% /card %}
 
 {% card %}
-### 2. Edit
+### {% icon name="pencil" /%} 2. Edit
 
-The agent writes the page on a branch, from a set of blocks and never raw HTML.
+It writes the page from a set of blocks, never raw HTML.
 {% /card %}
 
 {% card %}
-### 3. Check
+### {% icon name="shield-check" /%} 3. Check
 
-The build refuses anything outside the rules, and names the file and the fix.
+The build refuses a mistake and names the fix.
 {% /card %}
 
 {% card %}
-### 4. Preview and ship
+### {% icon name="rocket" /%} 4. Preview and ship
 
-You get a link, look, then merge. Undo it later and the site is back as it was.
+You get a link, look, then merge. Undo it any time.
 {% /card %}
 {% /grid %}
 {% /section %}
@@ -101,17 +101,11 @@ An agent can be wrong. A mistake is caught before you see it, and a change to th
 The parts that make a CMS slow, costly or easy to break are not there.
 
 {% grid columns=3 %}
-{% stat
-   value="No server"
-   label="Visitors get plain HTML from a CDN. Nothing to patch or scale." /%}
+{% stat value="No server" label="Plain HTML from a CDN." /%}
 
-{% stat
-   value="No database"
-   label="Pages are plain files in git. Nothing to host or back up." /%}
+{% stat value="No database" label="Plain files in git." /%}
 
-{% stat
-   value="No admin"
-   label="No login page and no plugin store to break into." /%}
+{% stat value="No admin" label="No login to break into." /%}
 {% /grid %}
 {% /section %}
 
