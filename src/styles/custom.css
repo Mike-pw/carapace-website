@@ -1212,3 +1212,28 @@ html:has(.library) {
     display: none;
   }
 }
+
+/* Under an example of an animation that runs once: a small button that plays it again. */
+.replay-bar {
+  margin: var(--space-4, 1rem) 0 0;
+}
+
+.replay-again {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.replay-again:hover {
+  border-color: var(--muted);
+}
+
+.replay-again:focus-visible {
+  outline: 3px solid var(--accent-ink);
+  outline-offset: 2px;
+}

@@ -171,6 +171,8 @@ ${fence('![A bike on a repair stand in the workshop](./workshop.jpg)')}
 
 /** An example drawn in a frame, with its Markdoc under it. */
 const both = (markdoc) => ['{% section %}', markdoc.trimEnd(), '{% /section %}', '', fence(markdoc)].join('\n');
+/** The same, with a button under it that plays what moves again. The button is this site's, so it is not in the Markdoc shown. */
+const replayed = (markdoc) => ['{% section %}', '{% replay %}', markdoc.trimEnd(), '{% /replay %}', '{% /section %}', '', fence(markdoc)].join('\n');
 
 /**
  * The behaviours: each is one finished job a visitor can set off, and a block either comes with it or
@@ -186,6 +188,7 @@ const behaviours = [
     title: 'Search box',
     what: 'A box above a list that leaves only the items holding what is typed.',
     option: 'filter',
+    change: 'The words in `filter` are the box’s label.',
     example: `{% grid columns=3 filter="Search the services" %}
 {% card %}
 **Tune-up.** Brakes and gears.
@@ -200,8 +203,15 @@ const behaviours = [
 {% /card %}
 {% /grid %}`,
   },
-  { title: 'Sums', what: 'A value the visitor sets, a formula, and the answer in a sentence.', blocks: ['input', 'calc', 'output'], example: registry.input.example },
-  { title: 'Show while true', what: 'The block shows only while a formula is true.', option: 'visible', shownWith: 'Sums' },
+  { title: 'Sums', what: 'A value the visitor sets, a formula, and the answer in a sentence.', blocks: ['input', 'calc', 'output'], add: true, change: 'A value has a name. Any formula on the page can use it, so one field can drive several answers and several blocks.', example: registry.input.example },
+  { title: 'Show while true', what: 'The block shows only while a formula is true.', option: 'visible',
+    change: 'The formula can name any value on the page, and take `and`, `or` and `not`.',
+    example: `{% input name="delivery" label="Deliver it to me" type="checkbox" /%}
+
+{% callout visible="delivery > 0" %}
+Delivery is free within five miles.
+{% /callout %}`,
+  },
   { title: 'Close', what: 'A button that closes a notice. It stays closed for that visitor until its words change.', option: 'close', example: `{% callout type="note" close=true %}\nWe are closed on public holidays.\n{% /callout %}` },
   { title: 'Open large', what: 'A picture opens over the page when it is pressed.', option: 'lightbox', seeBlock: 'gallery' },
   { title: 'Send', what: 'A form sends what was typed, and says so on the page.', blocks: ['form'], seeBlock: 'form' },
@@ -238,7 +248,10 @@ const animations = [
     title: 'Fade in on scroll',
     what: 'The block fades in when it is scrolled to.',
     option: 'reveal',
-    written: `{% grid columns=2 reveal=true %}
+    replay: true,
+    decoration: true,
+    change: 'On or off, and nothing else yet. How fast it fades is the theme’s `--speed`, so a whole site moves as one. On a grid the items come in one after the other.',
+    example: `{% grid columns=2 reveal=true %}
 {% card %}
 **Starter.** For one site.
 {% /card %}
@@ -252,6 +265,9 @@ const animations = [
     title: 'Count up',
     what: 'A figure runs up to its value when it is scrolled to.',
     option: 'count',
+    replay: true,
+    decoration: true,
+    change: 'On or off. It takes a little over a second. A figure that is not a plain number, such as 24/7, stays as written.',
     example: `{% grid columns=3 %}
 {% stat value="1,200" label="bikes repaired a year" count=true /%}
 
@@ -276,30 +292,55 @@ ${lead} The [${where}](/library/${where}/) page has every one, and the blocks th
 - What it does
 - How
 ---
-${own.map(({ title, what, option }) => [`- [${title}](/library/${where}/#${anchor(title)})`, `- ${what}`, `- ${option ? `Set ${code(option)}` : 'Comes with the block'}`].join('\n')).join('\n---\n')}
+${own.map(({ title, what, option, add }) => [`- [${title}](/library/${where}/#${option || add ? anchor(title) : 'comes-with-a-block'})`, `- ${what}`, `- ${option ? `Set ${code(option)}` : add ? 'Write the blocks' : 'Comes with the block'}`].join('\n')).join('\n---\n')}
 {% /table %}
 
 `;
 };
 const behavioursOf = (name) => sectionOf(name, behaviours, { heading: 'Behaviours', column: 'Behaviour', page: 'behaviours', lead: 'What a visitor can do with this block.' });
 const animationsOf = (name) => sectionOf(name, animations, { heading: 'Animation', column: 'Animation', page: 'animation', lead: 'What moves on this block.' });
-/** Every behaviour or animation: one table, then each under its own heading, drawn where it can be. */
-const everyOne = (every, column) => `{% table %}
+/** True for one that is added to a block: an option, or blocks wired together by a name. The rest are part of one block. */
+const added = ({ option, add }) => Boolean(option || add);
+/**
+ * Every behaviour or animation. First the ones that are added to a block, each drawn on a block that does
+ * not have it until it is written, with what can be changed. Then the ones that are part of one block.
+ */
+const everyOne = (every, column) => {
+  const add = every.filter(added);
+  const own = every.filter((one) => !added(one));
+  return `## Add to a block
+
+Each of these is written on a block that does not have it until you ask.
+
+{% table %}
 - ${column}
 - What it does
 - Blocks
 - How
 ---
-${every.map(({ title, what, blocks, option }) => [`- [${title}](#${anchor(title)})`, `- ${what}`, `- ${blocks.length > 0 ? linked(blocks) : 'Every page'}`, `- ${option ? code(option) : blocks.length > 0 ? 'Comes with the block' : 'Comes with the site'}`].join('\n')).join('\n---\n')}
+${add.map(({ title, what, blocks, option }) => [`- [${title}](#${anchor(title)})`, `- ${what}`, `- ${linked(blocks)}`, `- ${option ? `Set ${code(option)}` : 'Write the blocks'}`].join('\n')).join('\n---\n')}
 {% /table %}
 
-${every
+${add
   .map(
-    ({ title, what, blocks, option, example, written, shownWith, seeBlock }) => `## ${title}
+    ({ title, what, blocks, option, example, replay, decoration, change, seeBlock }) => `## ${title}
 
-${what}${option ? ` Set ${code(option)} on ${blocks.length === 1 ? 'a' : 'any of'} ${linked(blocks)}.` : blocks.length > 0 ? ` It comes with ${linked(blocks)}.` : ''}${shownWith ? ` It is in the example under [${shownWith}](#${anchor(shownWith)}).` : ''}${seeBlock ? ` Its page has it live.` : ''}${written ? ' It is decoration, so it is left out unless animation is asked for.' : ''}${example ? `\n\n${both(example)}` : ''}${written ? `\n\n${fence(written)}` : ''}`,
+${what}${option ? ` Set ${code(option)} on ${blocks.length === 1 ? 'a' : 'any of'} ${linked(blocks)}.` : ` Write ${linked(blocks)}.`}${seeBlock ? ` Its page has it live.` : ''}${decoration ? ' It is decoration, so it is left out unless it is asked for.' : ''}${example ? `\n\n${replay ? replayed(example) : both(example)}` : ''}${change ? `\n\n**What can change.** ${change}` : ''}`,
   )
-  .join('\n\n')}`;
+  .join('\n\n')}
+
+## Comes with a block
+
+These are part of one block, or of every page. They can’t be moved to another block. The block’s page has each one live.
+
+{% table %}
+- ${column}
+- What it does
+- Where
+---
+${own.map(({ title, what, blocks }) => [`- ${title}`, `- ${what}`, `- ${blocks.length > 0 ? linked(blocks) : 'Every page'}`].join('\n')).join('\n---\n')}
+{% /table %}`;
+};
 
 // What a site has that is no block: its look, what moves, and what a visitor can do. The package's guides for agents hold the same facts.
 Object.assign(byHand, {
@@ -669,8 +710,6 @@ sectionLinks: true
 
 A site moves a little with nothing written. All of it runs at the theme’s speed, and none of it runs for a visitor who has asked their device for less motion.
 
-## Every animation
-
 ${everyOne(animations, 'Animation')}
 
 ## Faster, slower or still
@@ -715,8 +754,6 @@ sectionLinks: true
 
 A behaviour is one thing a visitor can do: step through a row, search a list, open a picture large. A block either comes with one or takes it as an option, so a behaviour is content like any other and no script is written. With scripts off, the block under it still reads as a plain page.
 
-## Every behaviour
-
 ${everyOne(behaviours, 'Behaviour')}
 
 ## Something else
@@ -753,11 +790,10 @@ const groups = [
  * `names` are pages. `links` are the sections of one page, `page`.
  */
 const types = [
-  { title: 'Global', about: 'Set once, for the whole site.', names: ['theme', 'frame'] },
-  { title: 'Page', about: 'What kind of page it is.', names: ['shape', 'collections'] },
   { title: 'Blocks', about: 'What goes on a page.', groups },
-  { title: 'Behaviours', about: 'What a visitor can do with a block.', page: 'behaviours', links: behaviours.map(({ title, what }) => ({ text: title, what, href: `/library/behaviours/#${anchor(title)}` })) },
-  { title: 'Animation', about: 'What moves, and how fast.', page: 'animation', links: animations.map(({ title, what }) => ({ text: title, what, href: `/library/animation/#${anchor(title)}` })) },
+  { title: 'Site', about: 'Set once, for the whole site or for a kind of page.', names: ['theme', 'frame', 'shape', 'collections'] },
+  { title: 'Behaviours', about: 'What a visitor can do with a block.', page: 'behaviours', links: behaviours.filter(added).map(({ title, what }) => ({ text: title, what, href: `/library/behaviours/#${anchor(title)}` })) },
+  { title: 'Animation', about: 'What moves, and how fast.', page: 'animation', links: animations.filter(added).map(({ title, what }) => ({ text: title, what, href: `/library/animation/#${anchor(title)}` })) },
 ];
 const list = `${JSON.stringify({ types: types.map(({ about, links, ...type }) => ({ ...type, ...(links ? { links: links.map(({ text, href }) => ({ text, href })) } : {}) })) }, null, 2)}\n`;
 /** A picture an example names is a copy of the one with that name beside this script, or of the workshop. */
