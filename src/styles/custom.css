@@ -486,113 +486,11 @@ details > pre:last-child {
   margin-top: 0.9rem;
 }
 
-/* Code blocks: colours for the parts of the code, and one copy button.
-   Every colour is at least 4.5 to 1 against the band behind it, light and dark. */
-.token.comment {
-  color: #9fb0c3;
-}
-
-.token.keyword,
-.token.tag,
-.token.builtin {
-  color: #ff9d7a;
-}
-
-.token.string,
-.token.attr-value,
-.token.template-string {
-  color: #a5e3a0;
-}
-
-.token.function,
-.token.property,
-.token.literal-property,
-.token.attr-name,
-.token.function-variable {
-  color: #8fc7ff;
-}
-
-.token.number,
-.token.boolean,
-.token.parameter {
-  color: #f3c677;
-}
-
-.token.punctuation,
-.token.operator {
-  color: #c5d1de;
-}
-
-.copy-code-holder {
-  position: relative;
-}
-
-.copy-code-holder > pre {
-  padding-right: 3.5rem;
-}
-
-details > .copy-code-holder:last-child > pre {
-  margin-bottom: 0.7rem;
-}
-
-.copy-code {
-  position: absolute;
-  top: 0.6rem;
-  right: 0.6rem;
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-sm);
-  /* The band's own colour, so a long line that scrolls sideways passes under the button and not through it. */
-  background: var(--band);
-  box-shadow: -0.5rem 0 0.5rem var(--band);
-  color: var(--code-text);
-  cursor: pointer;
-}
-
-.copy-code:hover {
-  background: color-mix(in srgb, var(--band), #fff 14%);
-}
-
-.copy-code:focus-visible {
-  outline: 3px solid var(--code-text);
-  outline-offset: 2px;
-}
-
-.copy-code-done,
-.copy-code-copied .copy-code-icon {
-  display: none;
-}
-
-.copy-code-copied .copy-code-done {
-  display: block;
-  color: #a5e3a0;
-}
-
-/* Read out by a screen reader, and not shown. */
-.copy-code-status {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 /* A prompt to paste and a tool's printed output: long lines wrap. Code keeps its lines and scrolls. */
-pre.language-text,
-pre.language-md {
+pre[data-language='text'],
+pre[data-language='md'] {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-}
-
-.language-md .token.list {
-  color: #ff9d7a;
-  font-weight: 700;
 }
 
 /* ---------- The library ---------- */

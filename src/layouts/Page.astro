@@ -9,7 +9,6 @@ import Default from '@carapace-cms/astro/layouts/Default.astro';
 import headingFont from '../assets/fonts/manrope-latin-wght-normal.woff2?url';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import CopyCode from '../behaviours/CopyCode.astro';
 import KeepPlace from '../behaviours/KeepPlace.astro';
 import library from '../data/library.json';
 import nav from '../data/nav.json';
@@ -184,7 +183,6 @@ const shareImage = new URL('/share-image-1200x630.png', Astro.site).href;
         </main>
       )
     }
-    <CopyCode />
   </Fragment>
 
   <footer slot="footer" class="site-footer">
