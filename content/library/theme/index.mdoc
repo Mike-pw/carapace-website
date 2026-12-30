@@ -1,0 +1,100 @@
+---
+title: theme
+description: A Carapace site's look is a short list of named values. Change one and every page and block follows, in light and in dark.
+sectionLinks: true
+---
+
+# theme
+
+A site’s look is a short list of named values: its colours, fonts, corners, space and speed. Every block reads them, so one change redraws every page. Two sites on the same blocks need not look alike.
+
+## Example
+
+Pick a look under **Try a look**, beside this page. The frame below is redrawn, and no block in it has changed.
+
+{% section %}
+### Tune-up {% badge label="Popular" tone="accent" /%}
+
+Brakes, gears and wheels checked, in a day.
+
+{% stack direction="row" gap="sm" %}
+{% button href="/library/button/" label="Book a day" /%}
+
+{% button href="/library/button/" label="See the prices" tone="plain" /%}
+{% /stack %}
+
+{% callout type="tip" %}
+Bring the bike before ten and ride it home the same day.
+{% /callout %}
+{% /section %}
+
+## How it is written
+
+The values go in `src/styles/custom.css`. Only the ones that change are written.
+
+```css
+:root {
+  --accent: #2f6b3a;
+  --font-heading: Georgia, serif;
+  --radius: 0;
+}
+```
+
+## The names
+
+{% table %}
+- Group
+- Names
+- What they change
+---
+- Brand
+- `--accent`, `--on-accent`, `--accent-ink`, `--accent-soft`
+- Buttons and the words on them, links, a pale wash.
+---
+- Surfaces
+- `--paper`, `--paper-2`, `--line`, `--text`, `--muted`, `--ink`, `--band`
+- The page, quiet boxes, borders, text, headings, the dark bands.
+---
+- Status
+- `--note`, `--tip`, `--warn`, `--error`
+- The four [callouts](/library/callout/), and a [badge](/library/badge/).
+---
+- Type
+- `--font`, `--font-heading`, `--mono`
+- Text, headings, code.
+---
+- Shape
+- `--radius`, `--radius-sm`
+- Corners.
+---
+- Space
+- `--gap-sm`, `--gap-md`, `--gap-lg`, `--measure`, `--wide`
+- Gaps, the width of a column of text, and the width of the page.
+---
+- Motion
+- `--speed`, `--ease`
+- How fast anything moves. See [motion](/library/motion/).
+{% /table %}
+
+## Light and dark
+
+Every site has both, and a visitor’s device picks. A colour is set once for light and once for dark.
+
+```css
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #8fd19b;
+  }
+}
+```
+
+A switch in the header, for a visitor to pick for themselves, is one line in `content/site.json`: `"colourSwitch": true`.
+
+## Fonts
+
+A font is a file in the site’s own folder, never a link to another site. Two files is the budget: one for headings, one for text.
+
+## What the check holds
+
+- **Text that can’t be read.** Text and what it sits on must reach 4.5 to 1, in light and in dark. The check names the pair.
+- **A name that is a typo**, such as `--acent`. That line would change nothing.

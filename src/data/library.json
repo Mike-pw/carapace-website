@@ -73,6 +73,14 @@
         "person",
         "quote"
       ]
+    },
+    {
+      "title": "Look and motion",
+      "names": [
+        "theme",
+        "motion",
+        "behaviours"
+      ]
     }
   ]
 }

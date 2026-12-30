@@ -48,6 +48,7 @@
 /library/
 /library/aside/
 /library/badge/
+/library/behaviours/
 /library/business/
 /library/button/
 /library/calc/
@@ -74,6 +75,7 @@
 /library/long-text-field/
 /library/markdown/
 /library/media/
+/library/motion/
 /library/number-field/
 /library/output/
 /library/people/
@@ -91,6 +93,7 @@
 /library/table/
 /library/tabs/
 /library/text-field/
+/library/theme/
 /library/timeline/
 /pricing/
 /privacy/
