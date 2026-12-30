@@ -56,16 +56,6 @@ A behaviour is one thing a visitor can do: step through a row, search a list, op
 - [gallery](/library/gallery/)
 - `lightbox`
 ---
-- [Count up](#count-up)
-- A figure runs up to its value when it is scrolled to.
-- [stat](/library/stat/)
-- `count`
----
-- [Fade in on scroll](#fade-in-on-scroll)
-- The block fades in when it is scrolled to.
-- [section](/library/section/), [grid](/library/grid/), [figure](/library/figure/)
-- `reveal`
----
 - [Send](#send)
 - A form sends what was typed, and says so on the page.
 - [form](/library/form/)
@@ -227,46 +217,6 @@ We are closed on public holidays.
 ## Open large
 
 A picture opens over the page when it is pressed. Set `lightbox` on a [gallery](/library/gallery/). Its page has it live.
-
-## Count up
-
-A figure runs up to its value when it is scrolled to. Set `count` on a [stat](/library/stat/).
-
-{% section %}
-{% grid columns=3 %}
-{% stat value="1,200" label="bikes repaired a year" count=true /%}
-
-{% stat value="38" label="years on Mill Lane" count=true /%}
-
-{% stat value="4.9" label="out of 5 from our customers" count=true /%}
-{% /grid %}
-{% /section %}
-
-```markdoc {% process=false %}
-{% grid columns=3 %}
-{% stat value="1,200" label="bikes repaired a year" count=true /%}
-
-{% stat value="38" label="years on Mill Lane" count=true /%}
-
-{% stat value="4.9" label="out of 5 from our customers" count=true /%}
-{% /grid %}
-```
-
-## Fade in on scroll
-
-The block fades in when it is scrolled to. Set `reveal` on any of [section](/library/section/), [grid](/library/grid/), [figure](/library/figure/). It is decoration, so it is left out unless animation is asked for.
-
-```markdoc {% process=false %}
-{% grid columns=2 reveal=true %}
-{% card %}
-**Starter.** For one site.
-{% /card %}
-
-{% card %}
-**Team.** For a few people.
-{% /card %}
-{% /grid %}
-```
 
 ## Send
 

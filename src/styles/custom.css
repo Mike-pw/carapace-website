@@ -515,6 +515,53 @@ pre[data-language='md'] {
   margin-top: 0;
 }
 
+/*
+ * A type in the library's side list: Global, Page, Blocks, Behaviours, Animation. Each opens and shuts
+ * by itself, with no script, and the one that holds the page being shown starts open.
+ */
+.docs-nav-type {
+  border-bottom: 1px solid var(--line);
+}
+
+.docs-nav-type > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.7rem;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.docs-nav-type > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The mark at the end of the line: a plus that turns to a minus when the type is open. */
+.docs-nav-type > summary::after {
+  content: '+';
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.docs-nav-type[open] > summary::after {
+  content: '\2212';
+}
+
+.docs-nav-type > summary:focus-visible {
+  outline: 3px solid var(--accent-ink);
+  outline-offset: -3px;
+}
+
+.docs-nav-type > ul:last-child {
+  margin-bottom: 0.8rem;
+}
+
+.docs-nav-type > .docs-nav-group:first-of-type {
+  margin-top: 0.4rem;
+}
+
 /* What is part of another block, inside it: the kinds of field in the form, a person in people. */
 .docs-nav ul.docs-nav-inside {
   margin: 0.1rem 0 0.3rem 0.95rem;

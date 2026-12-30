@@ -1,12 +1,10 @@
 {
-  "groups": [
+  "types": [
     {
-      "title": "Site",
+      "title": "Global",
       "names": [
         "theme",
-        "frame",
-        "animation",
-        "behaviours"
+        "frame"
       ]
     },
     {
@@ -17,77 +15,154 @@
       ]
     },
     {
-      "title": "Layout",
-      "names": [
-        "hero",
-        "section",
-        "grid",
-        "stack",
-        "aside"
+      "title": "Blocks",
+      "groups": [
+        {
+          "title": "Layout",
+          "names": [
+            "hero",
+            "section",
+            "grid",
+            "stack",
+            "aside"
+          ]
+        },
+        {
+          "title": "Input",
+          "names": [
+            "button",
+            "form",
+            "input",
+            "calc",
+            "output"
+          ],
+          "inside": {
+            "form": [
+              "text-field",
+              "email-field",
+              "phone-field",
+              "number-field",
+              "date-field",
+              "long-text-field",
+              "choice-field",
+              "checkbox-field"
+            ]
+          }
+        },
+        {
+          "title": "Text",
+          "names": [
+            "markdown",
+            "card",
+            "callout",
+            "details",
+            "tab",
+            "steps",
+            "badge",
+            "icon"
+          ]
+        },
+        {
+          "title": "Media",
+          "names": [
+            "image",
+            "figure",
+            "gallery",
+            "carousel",
+            "embed",
+            "logos"
+          ]
+        },
+        {
+          "title": "Data",
+          "names": [
+            "table",
+            "stat",
+            "plan",
+            "timeline",
+            "collection",
+            "business"
+          ]
+        },
+        {
+          "title": "Social",
+          "names": [
+            "person",
+            "quote"
+          ]
+        }
       ]
     },
     {
-      "title": "Input",
-      "names": [
-        "button",
-        "form",
-        "input",
-        "calc",
-        "output"
-      ],
-      "inside": {
-        "form": [
-          "text-field",
-          "email-field",
-          "phone-field",
-          "number-field",
-          "date-field",
-          "long-text-field",
-          "choice-field",
-          "checkbox-field"
-        ]
-      }
-    },
-    {
-      "title": "Text",
-      "names": [
-        "markdown",
-        "card",
-        "callout",
-        "details",
-        "tab",
-        "steps",
-        "badge",
-        "icon"
+      "title": "Behaviours",
+      "page": "behaviours",
+      "links": [
+        {
+          "text": "Step through",
+          "href": "/library/behaviours/#step-through"
+        },
+        {
+          "text": "Show one at a time",
+          "href": "/library/behaviours/#show-one-at-a-time"
+        },
+        {
+          "text": "Open and shut",
+          "href": "/library/behaviours/#open-and-shut"
+        },
+        {
+          "text": "Search box",
+          "href": "/library/behaviours/#search-box"
+        },
+        {
+          "text": "Sums",
+          "href": "/library/behaviours/#sums"
+        },
+        {
+          "text": "Show while true",
+          "href": "/library/behaviours/#show-while-true"
+        },
+        {
+          "text": "Close",
+          "href": "/library/behaviours/#close"
+        },
+        {
+          "text": "Open large",
+          "href": "/library/behaviours/#open-large"
+        },
+        {
+          "text": "Send",
+          "href": "/library/behaviours/#send"
+        }
       ]
     },
     {
-      "title": "Media",
-      "names": [
-        "image",
-        "figure",
-        "gallery",
-        "carousel",
-        "embed",
-        "logos"
-      ]
-    },
-    {
-      "title": "Data",
-      "names": [
-        "table",
-        "stat",
-        "plan",
-        "timeline",
-        "collection",
-        "business"
-      ]
-    },
-    {
-      "title": "Social",
-      "names": [
-        "person",
-        "quote"
+      "title": "Animation",
+      "page": "animation",
+      "links": [
+        {
+          "text": "Under the pointer",
+          "href": "/library/animation/#under-the-pointer"
+        },
+        {
+          "text": "Fade open",
+          "href": "/library/animation/#fade-open"
+        },
+        {
+          "text": "Glide",
+          "href": "/library/animation/#glide"
+        },
+        {
+          "text": "Page to page",
+          "href": "/library/animation/#page-to-page"
+        },
+        {
+          "text": "Fade in on scroll",
+          "href": "/library/animation/#fade-in-on-scroll"
+        },
+        {
+          "text": "Count up",
+          "href": "/library/animation/#count-up"
+        }
       ]
     }
   ]
