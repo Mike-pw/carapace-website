@@ -40,7 +40,7 @@ const home = groups.find(({ names, inside }) => names.includes(block) || Object.
 const holder = Object.entries(home?.inside ?? {}).find(([, parts]) => parts.includes(block))?.[0];
 // The group leads to its part of the library's front page, and the page itself is the last step, with no link.
 const trail = [
-  ...(home ? [{ text: home.title, href: `/library/#${home.title.toLowerCase()}` }] : []),
+  ...(home ? [{ text: home.title, href: `/library/#${home.title.toLowerCase().replaceAll(' ', '-')}` }] : []),
   ...(holder ? [{ text: holder, href: `/library/${holder}/` }] : []),
   ...(block ? [{ text: block.replace(/-field$/, '').replaceAll('-', ' ') }] : []),
 ];

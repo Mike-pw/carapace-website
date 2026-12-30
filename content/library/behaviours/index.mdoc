@@ -1,0 +1,208 @@
+---
+title: behaviours
+description: What a visitor can do on a Carapace page with no script written. Tabs, a search box, sums, show and hide, fade in on scroll, and more.
+sectionLinks: true
+---
+
+# behaviours
+
+What a visitor can do on a page, with no script written. Each is a block or an option on one, so it is content like any other. With scripts off, every one still reads as a plain page.
+
+## Tabs
+
+[tab](/library/tab/) blocks, one after another.
+
+{% section %}
+{% tab label="By phone" %}
+Call the workshop between 9 and 5.
+{% /tab %}
+
+{% tab label="Online" %}
+Pick a day on the booking page.
+{% /tab %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% tab label="By phone" %}
+Call the workshop between 9 and 5.
+{% /tab %}
+
+{% tab label="Online" %}
+Pick a day on the booking page.
+{% /tab %}
+```
+
+## A search box over a list
+
+`filter` on a [grid](/library/grid/), a [stack](/library/stack/) or a [collection](/library/collection/). Its value is the box’s label.
+
+{% section %}
+{% grid columns=3 filter="Search the services" %}
+{% card %}
+**Tune-up.** Brakes and gears.
+{% /card %}
+
+{% card %}
+**Wheel build.** Laced by hand.
+{% /card %}
+
+{% card %}
+**Full service.** Everything, stripped and cleaned.
+{% /card %}
+{% /grid %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% grid columns=3 filter="Search the services" %}
+{% card %}
+**Tune-up.** Brakes and gears.
+{% /card %}
+
+{% card %}
+**Wheel build.** Laced by hand.
+{% /card %}
+
+{% card %}
+**Full service.** Everything, stripped and cleaned.
+{% /card %}
+{% /grid %}
+```
+
+## Sums
+
+[input](/library/input/), [calc](/library/calc/) and [output](/library/output/): a value the visitor sets, a formula, and the answer in a sentence. `visible` shows a block only while a formula is true.
+
+{% section %}
+{% input name="guests" label="Guests" value=10 min=1 /%}
+
+{% calc name="pizzas" formula="roundup(guests * 3 / 8)" /%}
+
+You need {% output value="pizzas" /%} pizzas.
+
+{% callout visible="guests > 20" %}
+Order a day ahead.
+{% /callout %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% input name="guests" label="Guests" value=10 min=1 /%}
+
+{% calc name="pizzas" formula="roundup(guests * 3 / 8)" /%}
+
+You need {% output value="pizzas" /%} pizzas.
+
+{% callout visible="guests > 20" %}
+Order a day ahead.
+{% /callout %}
+```
+
+## Show and hide
+
+The [details](/library/details/) block.
+
+{% section %}
+{% details summary="Can I change my booking?" %}
+Yes, up to a day before.
+{% /details %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% details summary="Can I change my booking?" %}
+Yes, up to a day before.
+{% /details %}
+```
+
+## A notice that can be closed
+
+`close` on a [callout](/library/callout/). It stays closed for that visitor until its words change.
+
+{% section %}
+{% callout type="note" close=true %}
+We are closed on public holidays.
+{% /callout %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% callout type="note" close=true %}
+We are closed on public holidays.
+{% /callout %}
+```
+
+## Fade in on scroll
+
+`reveal` on a [section](/library/section/), a [grid](/library/grid/) or a [figure](/library/figure/). It is decoration, so it is left out unless motion is asked for.
+
+```markdoc {% process=false %}
+{% grid columns=2 reveal=true %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+```
+
+## Figures that count up
+
+`count` on a [stat](/library/stat/).
+
+{% section %}
+{% grid columns=3 %}
+{% stat value="1,200" label="bikes repaired a year" count=true /%}
+
+{% stat value="38" label="years on Mill Lane" count=true /%}
+
+{% stat value="4.9" label="out of 5 from our customers" count=true /%}
+{% /grid %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% grid columns=3 %}
+{% stat value="1,200" label="bikes repaired a year" count=true /%}
+
+{% stat value="38" label="years on Mill Lane" count=true /%}
+
+{% stat value="4.9" label="out of 5 from our customers" count=true /%}
+{% /grid %}
+```
+
+## A row that scrolls
+
+The [carousel](/library/carousel/) block, with buttons to step through it.
+
+{% section %}
+{% carousel label="What customers say" %}
+{% quote by="Maya Okafor" %}
+Back on the road the same day.
+{% /quote %}
+
+{% quote by="Sam Reyes" %}
+Honest advice, and a fair price.
+{% /quote %}
+{% /carousel %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% carousel label="What customers say" %}
+{% quote by="Maya Okafor" %}
+Back on the road the same day.
+{% /quote %}
+
+{% quote by="Sam Reyes" %}
+Honest advice, and a fair price.
+{% /quote %}
+{% /carousel %}
+```
+
+## Also built in
+
+- **Pictures that open large**: the [gallery](/library/gallery/) block.
+- **A form that sends**: the [form](/library/form/) block.
+- **A Copy button on code**: every code block has one.
+- **Light and dark, picked by the visitor**: on the [theme](/library/theme/) page.
+
+## Something else
+
+A site can have a script of its own for what is not here. It is the site’s code, so it waits for the owner’s approval, and the check opens the page in a real browser to see that it works and calls no other site. The [developers](/docs/developers/) page has how.

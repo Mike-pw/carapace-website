@@ -169,6 +169,289 @@ ${fence('![A bike on a repair stand in the workshop](./workshop.jpg)')}
 `,
 };
 
+/** An example drawn in a frame, with its Markdoc under it. */
+const both = (markdoc) => ['{% section %}', markdoc.trimEnd(), '{% /section %}', '', fence(markdoc)].join('\n');
+
+// What a site has that is no block: its look, what moves, and what a visitor can do. The package's guides for agents hold the same facts.
+Object.assign(byHand, {
+  theme: `---
+title: theme
+description: A Carapace site's look is a short list of named values. Change one and every page and block follows, in light and in dark.
+sectionLinks: true
+---
+
+# theme
+
+A site’s look is a short list of named values: its colours, fonts, corners, space and speed. Every block reads them, so one change redraws every page. Two sites on the same blocks need not look alike.
+
+## Example
+
+Pick a look under **Try a look**, beside this page. The frame below is redrawn, and no block in it has changed.
+
+{% section %}
+### Tune-up {% badge label="Popular" tone="accent" /%}
+
+Brakes, gears and wheels checked, in a day.
+
+{% stack direction="row" gap="sm" %}
+{% button href="/library/button/" label="Book a day" /%}
+
+{% button href="/library/button/" label="See the prices" tone="plain" /%}
+{% /stack %}
+
+{% callout type="tip" %}
+Bring the bike before ten and ride it home the same day.
+{% /callout %}
+{% /section %}
+
+## How it is written
+
+The values go in \`src/styles/custom.css\`. Only the ones that change are written.
+
+\`\`\`css
+:root {
+  --accent: #2f6b3a;
+  --font-heading: Georgia, serif;
+  --radius: 0;
+}
+\`\`\`
+
+## The names
+
+{% table %}
+- Group
+- Names
+- What they change
+---
+- Brand
+- \`--accent\`, \`--on-accent\`, \`--accent-ink\`, \`--accent-soft\`
+- Buttons and the words on them, links, a pale wash.
+---
+- Surfaces
+- \`--paper\`, \`--paper-2\`, \`--line\`, \`--text\`, \`--muted\`, \`--ink\`, \`--band\`
+- The page, quiet boxes, borders, text, headings, the dark bands.
+---
+- Status
+- \`--note\`, \`--tip\`, \`--warn\`, \`--error\`
+- The four [callouts](/library/callout/), and a [badge](/library/badge/).
+---
+- Type
+- \`--font\`, \`--font-heading\`, \`--mono\`
+- Text, headings, code.
+---
+- Shape
+- \`--radius\`, \`--radius-sm\`
+- Corners.
+---
+- Space
+- \`--gap-sm\`, \`--gap-md\`, \`--gap-lg\`, \`--measure\`, \`--wide\`
+- Gaps, the width of a column of text, and the width of the page.
+---
+- Motion
+- \`--speed\`, \`--ease\`
+- How fast anything moves. See [motion](/library/motion/).
+{% /table %}
+
+## Light and dark
+
+Every site has both, and a visitor’s device picks. A colour is set once for light and once for dark.
+
+\`\`\`css
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #8fd19b;
+  }
+}
+\`\`\`
+
+A switch in the header, for a visitor to pick for themselves, is one line in \`content/site.json\`: \`"colourSwitch": true\`.
+
+## Fonts
+
+A font is a file in the site’s own folder, never a link to another site. Two files is the budget: one for headings, one for text.
+
+## What the check holds
+
+- **Text that can’t be read.** Text and what it sits on must reach 4.5 to 1, in light and in dark. The check names the pair.
+- **A name that is a typo**, such as \`--acent\`. That line would change nothing.
+`,
+  motion: `---
+title: motion
+description: What moves on a Carapace site with nothing written, how to make it faster, slower or still, and the four rules for motion of a site's own.
+sectionLinks: true
+---
+
+# motion
+
+A site moves a little with nothing written. All of it runs at the theme’s speed, and none of it runs for a visitor who has asked their device for less motion.
+
+## What moves
+
+Put the pointer over each, or open it.
+
+{% section %}
+{% stack direction="row" gap="sm" %}
+{% button href="/library/button/" label="The main button lifts" /%}
+
+{% button href="/library/button/" label="A plain one fades" tone="plain" /%}
+{% /stack %}
+
+{% grid columns=2 %}
+{% card href="/library/card/" %}
+### A card that is a link
+
+It lifts under the pointer.
+{% /card %}
+
+{% card %}
+### A card that is not
+
+It stays where it is.
+{% /card %}
+{% /grid %}
+
+{% details summary="A details fades open" %}
+Like this.
+{% /details %}
+{% /section %}
+
+One page also fades into the next, and a [carousel](/library/carousel/) glides between its items.
+
+## On scroll
+
+Two more are options on a block, for when motion is asked for. Both are on the [behaviours](/library/behaviours/) page: \`reveal\` fades a block in as it is scrolled to, and \`count\` runs a figure up to its value.
+
+## Faster, slower or still
+
+Two names in \`src/styles/custom.css\`. \`--speed: 0s\` turns all of it off.
+
+\`\`\`css
+:root {
+  --speed: 200ms;
+  --ease: ease-out;
+}
+\`\`\`
+
+The looks under **Try a look** differ in this too: one is slower and one is still.
+
+## Motion of a site’s own
+
+It goes in \`src/styles/custom.css\`. Four rules, and the check says nothing:
+
+1. Write the time as \`var(--speed)\`. Then it is 0 for a visitor who asks for less motion.
+2. Move \`opacity\`, \`transform\` or a colour. A width, a height or a position makes the page jump.
+3. Let it end. Nothing loops for ever.
+4. Start it from something the visitor does, such as the pointer over it.
+
+\`\`\`css
+.card img {
+  transition: transform var(--speed) var(--ease);
+}
+
+.card:hover img {
+  transform: scale(1.03);
+}
+\`\`\`
+`,
+  behaviours: `---
+title: behaviours
+description: What a visitor can do on a Carapace page with no script written. Tabs, a search box, sums, show and hide, fade in on scroll, and more.
+sectionLinks: true
+---
+
+# behaviours
+
+What a visitor can do on a page, with no script written. Each is a block or an option on one, so it is content like any other. With scripts off, every one still reads as a plain page.
+
+## Tabs
+
+[tab](/library/tab/) blocks, one after another.
+
+${both(registry.tab.example)}
+
+## A search box over a list
+
+\`filter\` on a [grid](/library/grid/), a [stack](/library/stack/) or a [collection](/library/collection/). Its value is the box’s label.
+
+${both(`{% grid columns=3 filter="Search the services" %}
+{% card %}
+**Tune-up.** Brakes and gears.
+{% /card %}
+
+{% card %}
+**Wheel build.** Laced by hand.
+{% /card %}
+
+{% card %}
+**Full service.** Everything, stripped and cleaned.
+{% /card %}
+{% /grid %}`)}
+
+## Sums
+
+[input](/library/input/), [calc](/library/calc/) and [output](/library/output/): a value the visitor sets, a formula, and the answer in a sentence. \`visible\` shows a block only while a formula is true.
+
+${both(registry.input.example)}
+
+## Show and hide
+
+The [details](/library/details/) block.
+
+${both(registry.details.example)}
+
+## A notice that can be closed
+
+\`close\` on a [callout](/library/callout/). It stays closed for that visitor until its words change.
+
+${both(`{% callout type="note" close=true %}
+We are closed on public holidays.
+{% /callout %}`)}
+
+## Fade in on scroll
+
+\`reveal\` on a [section](/library/section/), a [grid](/library/grid/) or a [figure](/library/figure/). It is decoration, so it is left out unless motion is asked for.
+
+${fence(`{% grid columns=2 reveal=true %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}`)}
+
+## Figures that count up
+
+\`count\` on a [stat](/library/stat/).
+
+${both(`{% grid columns=3 %}
+{% stat value="1,200" label="bikes repaired a year" count=true /%}
+
+{% stat value="38" label="years on Mill Lane" count=true /%}
+
+{% stat value="4.9" label="out of 5 from our customers" count=true /%}
+{% /grid %}`)}
+
+## A row that scrolls
+
+The [carousel](/library/carousel/) block, with buttons to step through it.
+
+${both(registry.carousel.example)}
+
+## Also built in
+
+- **Pictures that open large**: the [gallery](/library/gallery/) block.
+- **A form that sends**: the [form](/library/form/) block.
+- **A Copy button on code**: every code block has one.
+- **Light and dark, picked by the visitor**: on the [theme](/library/theme/) page.
+
+## Something else
+
+A site can have a script of its own for what is not here. It is the site’s code, so it waits for the owner’s approval, and the check opens the page in a real browser to see that it works and calls no other site. The [developers](/docs/developers/) page has how.
+`,
+});
+
 // The groups, and the blocks in each, from the most used to the least. The words are the ones other
 // libraries use, so nobody has to learn ours. A block the registry gains shows under "More" until it is placed.
 const placed = {
@@ -178,6 +461,8 @@ const placed = {
   Media: ['image', 'figure', 'gallery', 'carousel', 'embed', 'logos'],
   Data: ['table', 'stat', 'plan', 'timeline', 'collection', 'business'],
   Social: ['person', 'quote'],
+  // Not blocks: what the whole site has. Each is a page written above.
+  'Look and motion': ['theme', 'motion', 'behaviours'],
 };
 const known = (names) => names.filter((name) => Object.hasOwn(registry, name) || Object.hasOwn(byHand, name) || name.endsWith('-field'));
 const unplaced = Object.keys(registry).filter((name) => !Object.values(placed).flat().includes(name)).sort();
@@ -378,6 +663,9 @@ ${values
 const short = (text) => `${text.match(/^[^.:]+/)[0].trim()}.`;
 // Where the first sentence is still too long for a card, a shorter one written by hand.
 const shorter = {
+  theme: 'Colours, fonts, corners and space, set once.',
+  motion: 'What moves, and how fast.',
+  behaviours: 'What a visitor can do, with no script.',
   gallery: 'Pictures in a grid, cropped to one shape.',
   business: 'The business’s address, phone and hours.',
   steps: 'A numbered list drawn as steps.',
