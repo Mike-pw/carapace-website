@@ -13,7 +13,7 @@ A bordered box for one idea: title, text, optional link. One idea should stand a
 ## Example
 
 {% section %}
-{% card href="/pricing/" tone="accent" %}
+{% card href="/pricing/" tone="dark" %}
 ### Pricing
 
 Simple plans for small sites.
@@ -21,7 +21,7 @@ Simple plans for small sites.
 {% /section %}
 
 ```markdoc {% process=false %}
-{% card href="/pricing/" tone="accent" %}
+{% card href="/pricing/" tone="dark" %}
 ### Pricing
 
 Simple plans for small sites.
@@ -41,8 +41,12 @@ Simple plans for small sites.
 - link
 ---
 - `tone`
-- Use accent to make one card stand out from the others.
-- `"plain"` (default), `"accent"`
+- Use dark to make one card stand out from the others. `accent` is the old name for dark and still works.
+- `"plain"` (default), `"dark"`, `"accent"`
+---
+- `border`
+- On a plain card: `top` draws one rule above the words and no box, `none` draws nothing round them.
+- `"all"` (default), `"top"`, `"none"`
 ---
 - `span`
 - How many grid columns the card takes up. Only matters inside a grid.
@@ -83,7 +87,7 @@ What moves on this block. The [animation](/library/animation/) page has every on
 
 ## tone
 
-Use accent to make one card stand out from the others.
+Use dark to make one card stand out from the others. `accent` is the old name for dark and still works.
 
 ### "plain" (default)
 
@@ -103,6 +107,24 @@ Simple plans for small sites.
 {% /card %}
 ```
 
+### "dark"
+
+{% section %}
+{% card href="/pricing/" tone="dark" %}
+#### Pricing
+
+Simple plans for small sites.
+{% /card %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% card href="/pricing/" tone="dark" %}
+### Pricing
+
+Simple plans for small sites.
+{% /card %}
+```
+
 ### "accent"
 
 {% section %}
@@ -115,6 +137,64 @@ Simple plans for small sites.
 
 ```markdoc {% process=false %}
 {% card href="/pricing/" tone="accent" %}
+### Pricing
+
+Simple plans for small sites.
+{% /card %}
+```
+
+## border
+
+On a plain card: `top` draws one rule above the words and no box, `none` draws nothing round them.
+
+### "all" (default)
+
+{% section %}
+{% card href="/pricing/" tone="dark" border="all" %}
+#### Pricing
+
+Simple plans for small sites.
+{% /card %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% card href="/pricing/" tone="dark" border="all" %}
+### Pricing
+
+Simple plans for small sites.
+{% /card %}
+```
+
+### "top"
+
+{% section %}
+{% card href="/pricing/" tone="dark" border="top" %}
+#### Pricing
+
+Simple plans for small sites.
+{% /card %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% card href="/pricing/" tone="dark" border="top" %}
+### Pricing
+
+Simple plans for small sites.
+{% /card %}
+```
+
+### "none"
+
+{% section %}
+{% card href="/pricing/" tone="dark" border="none" %}
+#### Pricing
+
+Simple plans for small sites.
+{% /card %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% card href="/pricing/" tone="dark" border="none" %}
 ### Pricing
 
 Simple plans for small sites.

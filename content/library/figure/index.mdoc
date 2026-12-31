@@ -37,8 +37,8 @@ A picture, quote or table with a caption. Something needs a caption or credit th
 - Text
 ---
 - `reveal`
-- Fades the figure in when a visitor scrolls to it. Decoration: leave it out unless the person asks for motion.
-- `true` or `false`. Default `false`.
+- Brings the figure in when a visitor scrolls to it: `up` fades and lifts (`true` means it), `fade` only fades, `left` and `right` slide in, `zoom` grows a little. Decoration: only when the person asks.
+- `"up"`, `"fade"`, `"left"`, `"right"`, `"zoom"`
 {% /table %}
 
 \* Required.
@@ -56,3 +56,77 @@ What moves on this block. The [animation](/library/animation/) page has every on
 - The block fades in when it is scrolled to.
 - Set `reveal`
 {% /table %}
+
+## reveal
+
+Brings the figure in when a visitor scrolls to it: `up` fades and lifts (`true` means it), `fade` only fades, `left` and `right` slide in, `zoom` grows a little. Decoration: only when the person asks.
+
+### "up"
+
+{% section %}
+{% figure caption="Our workshop in 2026." reveal="up" %}
+![Two people repairing a bicycle](./workshop.jpg)
+{% /figure %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% figure caption="Our workshop in 2026." reveal="up" %}
+![Two people repairing a bicycle](./workshop.jpg)
+{% /figure %}
+```
+
+### "fade"
+
+{% section %}
+{% figure caption="Our workshop in 2026." reveal="fade" %}
+![Two people repairing a bicycle](./workshop.jpg)
+{% /figure %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% figure caption="Our workshop in 2026." reveal="fade" %}
+![Two people repairing a bicycle](./workshop.jpg)
+{% /figure %}
+```
+
+### "left"
+
+{% section %}
+{% figure caption="Our workshop in 2026." reveal="left" %}
+![Two people repairing a bicycle](./workshop.jpg)
+{% /figure %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% figure caption="Our workshop in 2026." reveal="left" %}
+![Two people repairing a bicycle](./workshop.jpg)
+{% /figure %}
+```
+
+### "right"
+
+{% section %}
+{% figure caption="Our workshop in 2026." reveal="right" %}
+![Two people repairing a bicycle](./workshop.jpg)
+{% /figure %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% figure caption="Our workshop in 2026." reveal="right" %}
+![Two people repairing a bicycle](./workshop.jpg)
+{% /figure %}
+```
+
+### "zoom"
+
+{% section %}
+{% figure caption="Our workshop in 2026." reveal="zoom" %}
+![Two people repairing a bicycle](./workshop.jpg)
+{% /figure %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% figure caption="Our workshop in 2026." reveal="zoom" %}
+![Two people repairing a bicycle](./workshop.jpg)
+{% /figure %}
+```

@@ -1,12 +1,12 @@
 ---
 title: button
-description: "The button block. A link drawn as a button. The page has one thing it wants people to do, such as Get started or Book a table. One or two on a page."
+description: "The button block. A link drawn as a button. Or, with `set`, a button that changes a value on the page."
 sectionLinks: true
 ---
 
 # button
 
-A link drawn as a button. The page has one thing it wants people to do, such as Get started or Book a table. One or two on a page. Any other link is a Markdown link.
+A link drawn as a button. Or, with `set`, a button that changes a value on the page. The page has one thing it wants people to do, such as Get started or Book a table. One or two on a page. Any other link is a Markdown link.
 
 [Options](#options) · [Animation](#animation)
 
@@ -46,8 +46,8 @@ A link drawn as a button. The page has one thing it wants people to do, such as 
 - What it does
 - Takes
 ---
-- `href`&nbsp;*
-- Where the button goes.
+- `href`
+- Where the button goes. Needed, unless the button has set.
 - link
 ---
 - `label`&nbsp;*
@@ -57,6 +57,14 @@ A link drawn as a button. The page has one thing it wants people to do, such as 
 - `tone`
 - Use plain for a second, quieter button beside the main one.
 - `"accent"` (default), `"plain"`
+---
+- `set`
+- The name of an `input` on the page that a press changes, in place of href. With `visible` on other blocks this makes steps, "show more" and a switch.
+- Text
+---
+- `to`
+- The formula for the new value, such as `step + 1`. Needed with set. The input’s min and max hold.
+- Text
 {% /table %}
 
 \* Required.
