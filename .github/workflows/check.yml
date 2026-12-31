@@ -33,7 +33,7 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
         run: |
-          node <<'NODE'
+          node --input-type=module <<'NODE'
           const started = Date.now();
           const url = process.env.ACTIONS_ID_TOKEN_REQUEST_URL;
           const bearer = process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN;
