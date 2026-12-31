@@ -8,6 +8,7 @@ on: pull_request
 permissions:
   contents: read
   pull-requests: write
+  id-token: write
 concurrency:
   group: check-${{ github.event.pull_request.number }}
   cancel-in-progress: true
@@ -25,6 +26,37 @@ jobs:
         with:
           node-version-file: .node-version
           cache: npm
+      # A measurement, never to be merged: what GitHub's signed token holds on a pull request run.
+      # The token itself is never printed.
+      - name: Measure the signed token
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          node <<'NODE'
+          const started = Date.now();
+          const url = process.env.ACTIONS_ID_TOKEN_REQUEST_URL;
+          const bearer = process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN;
+          if (!url || !bearer) { console.log('no token can be asked for on this run'); process.exit(0); }
+          const res = await fetch(`${url}&audience=carapace-guard`, { headers: { authorization: `Bearer ${bearer}` } });
+          const { value } = await res.json();
+          console.log(`::add-mask::${value}`);
+          const took = Date.now() - started;
+          const [head, body, sig] = value.split('.');
+          const read = (part) => JSON.parse(Buffer.from(part, 'base64url').toString());
+          const claims = read(body);
+          delete claims.jti;
+          console.log('asked and answered in ms:', took, 'status:', res.status, 'length:', value.length);
+          console.log('header:', JSON.stringify(read(head)));
+          console.log('signature bytes:', Buffer.from(sig, 'base64url').length);
+          console.log('lifetime in seconds:', claims.exp - claims.iat);
+          console.log('claims:', JSON.stringify(claims, null, 2));
+          console.log('GITHUB_SHA:', process.env.GITHUB_SHA, 'head sha:', process.env.HEAD_SHA, 'head repo:', process.env.HEAD_REPO);
+          const found = await (await fetch(`${claims.iss}/.well-known/openid-configuration`)).json();
+          console.log('discovery:', JSON.stringify({ jwks_uri: found.jwks_uri, algs: found.id_token_signing_alg_values_supported, claims: found.claims_supported }));
+          const keys = await (await fetch(found.jwks_uri)).json();
+          console.log('keys:', keys.keys.map(({ kid, alg, kty, use }) => `${kid} ${alg} ${kty} ${use}`).join(' | '));
+          NODE
       # Install scripts off: a new package can't run code here by being installed.
       - run: npm ci --no-audit --no-fund --ignore-scripts
       - name: List the files this change touches
