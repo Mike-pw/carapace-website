@@ -6,7 +6,7 @@ sectionLinks: true
 
 # grid
 
-Columns of equal or spanned items. Several items of the same kind sit side by side, such as cards, plans, people or stats.
+Columns of equal or spanned items. Several items of the same kind sit side by side, such as cards, plans, people or stats. For a picture beside words, two columns with `align="center"`: the picture, then a stack of the words.
 
 [Options](#options) · [Behaviours](#behaviours) · [Animation](#animation)
 
@@ -48,13 +48,17 @@ Columns of equal or spanned items. Several items of the same kind sit side by si
 - How many columns on a wide screen.
 - `3` (default), `2`, `4`
 ---
+- `align`
+- `center` lines the items up by their middles, such as a picture beside a few lines. `stretch` makes them one height.
+- `"stretch"` (default), `"center"`
+---
 - `filter`
 - A search box above the items, with this as its label, such as "Search the questions".
 - Text
 ---
 - `reveal`
-- Fades the items, one after the other, in when a visitor scrolls to it. Decoration: leave it out unless the person asks for motion.
-- `true` or `false`. Default `false`.
+- Brings the items, one after the other, in when a visitor scrolls to it: `up` fades and lifts (`true` means it), `fade` only fades, `left` and `right` slide in, `zoom` grows a little. Decoration: only when the person asks.
+- `"up"`, `"fade"`, `"left"`, `"right"`, `"zoom"`
 {% /table %}
 
 ## Behaviours
@@ -157,6 +161,196 @@ How many columns on a wide screen.
 
 ```markdoc {% process=false %}
 {% grid columns=4 %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+```
+
+## align
+
+`center` lines the items up by their middles, such as a picture beside a few lines. `stretch` makes them one height.
+
+### "stretch" (default)
+
+{% section %}
+{% grid columns=2 align="stretch" %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% grid columns=2 align="stretch" %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+```
+
+### "center"
+
+{% section %}
+{% grid columns=2 align="center" %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% grid columns=2 align="center" %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+```
+
+## reveal
+
+Brings the items, one after the other, in when a visitor scrolls to it: `up` fades and lifts (`true` means it), `fade` only fades, `left` and `right` slide in, `zoom` grows a little. Decoration: only when the person asks.
+
+### "up"
+
+{% section %}
+{% grid columns=2 reveal="up" %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% grid columns=2 reveal="up" %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+```
+
+### "fade"
+
+{% section %}
+{% grid columns=2 reveal="fade" %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% grid columns=2 reveal="fade" %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+```
+
+### "left"
+
+{% section %}
+{% grid columns=2 reveal="left" %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% grid columns=2 reveal="left" %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+```
+
+### "right"
+
+{% section %}
+{% grid columns=2 reveal="right" %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% grid columns=2 reveal="right" %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+```
+
+### "zoom"
+
+{% section %}
+{% grid columns=2 reveal="zoom" %}
+{% card %}
+**Starter.** For one site.
+{% /card %}
+
+{% card %}
+**Team.** For a few people.
+{% /card %}
+{% /grid %}
+{% /section %}
+
+```markdoc {% process=false %}
+{% grid columns=2 reveal="zoom" %}
 {% card %}
 **Starter.** For one site.
 {% /card %}

@@ -1,12 +1,12 @@
 ---
 title: hero
-description: "The hero block. The opening of a page: its heading, a line or two, a button, and a picture beside or under them."
+description: "The hero block. The opening of a page: its heading, a line or two, a button and a picture."
 sectionLinks: true
 ---
 
 # hero
 
-The opening of a page: its heading, a line or two, a button, and a picture beside or under them. A page, most often the home page, opens with what the site is for and the one thing to do next. Once a page, at its top, holding the page’s `# Heading`.
+The opening of a page: its heading, a line or two, a button and a picture. A page, most often the home page, opens with what the site is for and the one thing to do next. Once a page, at its top, holding the page’s `# Heading`.
 
 [Options](#options)
 
@@ -49,16 +49,20 @@ Repairs, parts and honest advice since 1987.
 - Text
 ---
 - `decorative`
-- True for a picture that adds nothing to the meaning. Then leave alt out.
+- True for a picture that adds no meaning. Then leave alt out.
 - `true` or `false`. Default `false`.
 ---
 - `layout`
-- Where the picture goes: `split` beside the words, `stacked` under them, `cover` behind them, darkened, from edge to edge.
+- The picture is beside the words with `split`, under them with `stacked`, behind them and edge to edge with `cover`.
 - `"split"` (default), `"stacked"`, `"cover"`
 ---
 - `focus`
-- The part of the picture to keep in view when it is cropped.
+- The part of the picture the crop keeps.
 - `"center"` (default), `"top"`, `"bottom"`, `"left"`, `"right"`
+---
+- `typed`
+- Writes the heading out letter by letter, once. Decoration: only when asked.
+- `true` or `false`. Default `false`.
 {% /table %}
 
 ## layout
