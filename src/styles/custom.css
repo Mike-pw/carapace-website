@@ -70,12 +70,12 @@
 }
 
 /* On a dark card the icon and the arrow keep the brand's colours. */
-.card-accent .icon {
+.card-dark .icon {
   color: var(--accent);
 }
 
-a.card-accent h2::after,
-a.card-accent h3::after {
+a.card-dark h2::after,
+a.card-dark h3::after {
   color: var(--accent-ink);
 }
 

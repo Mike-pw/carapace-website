@@ -17,6 +17,20 @@ import { registry as everyBlock } from '@carapace-cms/astro';
 // A block with a newer way to write it still builds, with a warning, and has no page here.
 const registry = Object.fromEntries(Object.entries(everyBlock).filter(([, block]) => !block.replacedBy));
 
+// A card's `accent` was the old word for `dark`, and the package is about to take it away. It is left out here
+// first, so no page of this site writes it on the day the package does. Take these lines out once the site is
+// on a package whose card has no `accent`.
+const cardTone = registry.card?.attributes.tone;
+if (cardTone?.values?.includes('accent')) {
+  registry.card = {
+    ...registry.card,
+    attributes: {
+      ...registry.card.attributes,
+      tone: { ...cardTone, values: cardTone.values.filter((value) => value !== 'accent'), description: cardTone.description.replace(' `accent` is the old name for dark and still works.', '') },
+    },
+  };
+}
+
 // The kinds of field are the build's own list. The package doesn't export it by name, so it is read from beside its entry file.
 const { fieldTypes } = await import(new URL('./form-fields.js', import.meta.resolve('@carapace-cms/astro')).href);
 
